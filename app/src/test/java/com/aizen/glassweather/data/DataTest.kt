@@ -91,4 +91,15 @@ class DataTest {
     private companion object {
         const val PRESSURE_3H_AGO = 1034.6 // hourly pressure_msl at 13:00, read from the fixture
     }
+
+    @Test fun nowcast() {
+        val now = 1_000_000_000_000L
+        val m = 60_000L
+        fun slots(vararg mm: Double) = mm.mapIndexed { i, v -> Nowcast.Slot(now + i * 15 * m, v) }
+        assertEquals(Nowcast.State.Dry, Nowcast.state(slots(0.0, 0.0, 0.05)))
+        assertEquals(Nowcast.State.StartsIn(30), Nowcast.state(slots(0.0, 0.0, 0.4, 0.8), now))
+        assertEquals(Nowcast.State.StopsIn(45), Nowcast.state(slots(0.5, 0.3, 0.2, 0.0), now))
+        assertEquals(Nowcast.State.AllWindow, Nowcast.state(slots(0.5, 0.3)))
+        assertEquals(Nowcast.State.Dry, Nowcast.state(emptyList()))
+    }
 }

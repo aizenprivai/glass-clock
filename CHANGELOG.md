@@ -3,6 +3,20 @@
 Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
 section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
+## 1.3
+- Detail tiles in glass, two by two:
+  - UV index with its level and a coloured scale, plus today's peak;
+  - wind compass whose arrow swings to the direction with a spring, speed, gusts;
+  - humidity bar and dew point;
+  - pressure gauge with a springy needle and the 3-hour trend (rising, falling, steady);
+  - sun arc with the sun at its place between sunrise and sunset, and the day length;
+  - moon drawn at its real phase, lit percentage, days to the next full moon;
+  - feels like, rain in the last 24 h and expected in the next 24 h, visibility.
+- "Rain, next 3 hours" card when rain is coming or falling: "Rain in 45 min" / "Rain stops in
+  20 min" and 15-minute bars that grow in.
+- Air quality card: European AQI with its band and gauge, PM2.5, PM10, NO₂, O₃, and pollen by
+  kind (grass, birch, alder, mugwort, ragweed, olive) with a four-step level, in Europe.
+
 ## 1.2
 - The sky is now a real photo for the weather (clear, partly cloudy, overcast, rain, storm, fog,
   snow, clear night, sunset), all CC0 from Wikimedia Commons. It drifts and zooms very slowly,
