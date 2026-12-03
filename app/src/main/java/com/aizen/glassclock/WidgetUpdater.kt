@@ -9,6 +9,7 @@ import android.content.Intent
 import android.os.BatteryManager
 import android.os.SystemClock
 import android.provider.AlarmClock
+import android.util.SizeF
 import android.widget.RemoteViews
 import java.time.Instant
 import java.time.LocalDateTime
@@ -36,13 +37,28 @@ object WidgetUpdater {
     }
 
     fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val views = build(context)
+        val views = responsive(context)
         ids.forEach { manager.updateAppWidget(it, views) }
     }
 
-    /** Full widget content; also used for the live preview in [MainActivity]. */
-    fun build(context: Context): RemoteViews {
-        val v = RemoteViews(context.packageName, R.layout.widget_glass_clock)
+    /**
+     * One layout per size: the launcher picks the largest entry that fits the widget,
+     * so resizing switches layouts without any code running.
+     */
+    private fun responsive(context: Context): RemoteViews = RemoteViews(
+        mapOf(
+            SizeF(110f, 100f) to build(context, R.layout.widget_small),   // 2×2
+            SizeF(220f, 40f) to build(context, R.layout.widget_compact),  // 4×1
+            SizeF(250f, 110f) to build(context, R.layout.widget_glass_clock), // 4×2+
+        )
+    )
+
+    /**
+     * Widget content for one layout; also used for the live preview in [MainActivity].
+     * Every layout shares the same view ids; actions on ids a layout lacks are skipped.
+     */
+    fun build(context: Context, layout: Int = R.layout.widget_glass_clock): RemoteViews {
+        val v = RemoteViews(context.packageName, layout)
 
         // Day progress: minutes since local midnight, out of 1440.
         val now = LocalTime.now()

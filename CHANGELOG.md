@@ -2,6 +2,13 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 3.1
+- Adaptive layouts: the widget switches by itself when resized.
+  - 4×2: full card (unchanged).
+  - 4×1: time, day + date + progress, weather.
+  - 2×2: day, time, date, progress, weather.
+- Widget can now be resized down to 4×1 and 2×2.
+
 ## 3.0
 - Right-column values (temperature, alarm, battery) in heavy system font, matching the bold clock.
 - Version shown at the bottom of the app.
