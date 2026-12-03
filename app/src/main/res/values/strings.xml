@@ -105,4 +105,18 @@
     <string name="choose_city">Choose a city instead</string>
     <string name="reorder">Reorder</string>
     <string name="delete">Remove</string>
+    <string name="tab_temp">Temperature</string>
+    <string name="tab_rain">Rain</string>
+    <string name="tab_wind">Wind</string>
+    <string name="tab_uv">UV</string>
+    <string name="legend_chance">Chance</string>
+    <string name="legend_amount">Amount</string>
+    <string name="legend_speed">Speed</string>
+    <string name="legend_gusts">Gusts</string>
+    <string name="tip_feels">feels %1$s</string>
+    <string name="tip_gusts">gusts %1$s</string>
+    <string name="hourly_limit">Hourly detail is available up to 7 days ahead</string>
+    <string name="feels_range">Feels like %1$s / %2$s</string>
+    <string name="rain_chance_max">Up to %1$d%% chance</string>
+    <string name="avg_day">Daily average</string>
 </resources>

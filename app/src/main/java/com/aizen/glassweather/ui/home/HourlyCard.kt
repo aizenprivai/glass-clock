@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.aizen.glassweather.R
 import com.aizen.glassweather.data.Forecast
 import com.aizen.glassweather.data.Units
+import com.aizen.glassweather.ui.components.Charts
 import com.aizen.glassweather.ui.components.GlassCard
 import com.aizen.glassweather.ui.components.TempColors
 import com.aizen.glassweather.ui.components.WeatherIcon
@@ -95,7 +96,6 @@ fun HourlyCard(f: Forecast, units: Units, system24h: Boolean, modifier: Modifier
 private fun TempCurve(values: List<Double>, celsius: List<Double>, progress: () -> Float, modifier: Modifier) {
     val measurer = rememberTextMeasurer()
     val style = TextStyle(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = Color.White)
-    val colors = remember(celsius) { celsius.map { TempColors.of(it) } }
     Canvas(modifier) {
         val col = ColW.toPx()
         val top = 24.dp.toPx()
@@ -106,26 +106,13 @@ private fun TempCurve(values: List<Double>, celsius: List<Double>, progress: () 
         val pts = values.mapIndexed { i, v ->
             Offset(col * (i + 0.5f), (top + (1 - (v - min) / range) * (size.height - top - bottom)).toFloat())
         }
-        val line = Path().apply {
-            moveTo(pts[0].x, pts[0].y)
-            for (i in 1 until pts.size) {
-                val a = pts[i - 1]
-                val b = pts[i]
-                val mx = (a.x + b.x) / 2
-                cubicTo(mx, a.y, mx, b.y, b.x, b.y)
-            }
-        }
-        val fill = Path().apply {
-            addPath(line)
-            lineTo(pts.last().x, size.height)
-            lineTo(pts.first().x, size.height)
-            close()
-        }
+        val line = Charts.smoothPath(pts)
+        val fill = Charts.fillUnder(line, pts, size.height)
         clipRect(right = size.width * progress()) {
             drawPath(fill, Brush.verticalGradient(listOf(Color(0x33FFFFFF), Color(0x00FFFFFF)), top, size.height))
             drawPath(
                 line,
-                if (colors.size > 1) Brush.horizontalGradient(colors, pts.first().x, pts.last().x) else Brush.linearGradient(listOf(colors[0], colors[0])),
+                Charts.tempBrush(celsius, pts.first().x, pts.last().x),
                 style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
             )
             pts.forEachIndexed { i, p ->

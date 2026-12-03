@@ -102,4 +102,18 @@
     <string name="choose_city">Choisir plutôt une ville</string>
     <string name="reorder">Réordonner</string>
     <string name="delete">Supprimer</string>
+    <string name="tab_temp">Température</string>
+    <string name="tab_rain">Pluie</string>
+    <string name="tab_wind">Vent</string>
+    <string name="tab_uv">UV</string>
+    <string name="legend_chance">Probabilité</string>
+    <string name="legend_amount">Quantité</string>
+    <string name="legend_speed">Vitesse</string>
+    <string name="legend_gusts">Rafales</string>
+    <string name="tip_feels">ressenti %1$s</string>
+    <string name="tip_gusts">rafales %1$s</string>
+    <string name="hourly_limit">Détail horaire disponible à 7 jours</string>
+    <string name="feels_range">Ressenti %1$s / %2$s</string>
+    <string name="rain_chance_max">Jusqu\'à %1$d %% de risque</string>
+    <string name="avg_day">Moyenne du jour</string>
 </resources>

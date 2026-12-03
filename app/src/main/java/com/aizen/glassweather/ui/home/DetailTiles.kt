@@ -49,6 +49,7 @@ import com.aizen.glassweather.R
 import com.aizen.glassweather.data.Forecast
 import com.aizen.glassweather.data.Moon
 import com.aizen.glassweather.data.Units
+import com.aizen.glassweather.ui.components.Charts
 import com.aizen.glassweather.ui.components.GlassCard
 import com.aizen.glassweather.ui.theme.Amber
 import com.aizen.glassweather.ui.theme.LocalReduceMotion
@@ -137,14 +138,14 @@ private fun DrawScope.scaleBar(colors: List<Color>, pos: Float) {
 @Composable
 private fun UvTile(f: Forecast, modifier: Modifier) {
     val uv = f.current.uv.takeUnless { it.isNaN() } ?: 0.0
-    val level = when { uv < 3 -> 0; uv < 6 -> 1; uv < 8 -> 2; uv < 11 -> 3; else -> 4 }
+    val level = Charts.uvLevel(uv)
     val g = grow(f.fetchedAt)
     Tile(stringResource(R.string.tile_uv), modifier) {
         Big(uv.roundToInt().toString())
         Text(stringArrayResource(R.array.uv_levels)[level], style = MaterialTheme.typography.titleSmall, color = Color.White)
         Spacer(Modifier.weight(1f))
         Canvas(Modifier.fillMaxWidth().height(14.dp)) {
-            scaleBar(listOf(Color(0xFF6BD66B), Color(0xFFFFE15A), Color(0xFFFF9F43), Color(0xFFFF5A5A), Color(0xFFB57BFF)), (uv / 11.0).toFloat() * g)
+            scaleBar(Charts.UvColors, (uv / 11.0).toFloat() * g)
         }
         f.today()?.uvMax?.takeUnless { it.isNaN() }?.let {
             Spacer(Modifier.height(6.dp))
@@ -352,7 +353,7 @@ private fun MoonTile(modifier: Modifier) {
 }
 
 /** Moon disc lit for [phase] (0 new … 0.5 full … 1): waxing lit on the right, waning on the left. */
-private fun DrawScope.drawMoonPhase(phase: Double) {
+internal fun DrawScope.drawMoonPhase(phase: Double) {
     val r = size.minDimension / 2
     val c = center
     drawCircle(Brush.radialGradient(listOf(Color(0x33DDE6FF), Color(0x00DDE6FF)), c, r * 1.5f), r * 1.5f, c)

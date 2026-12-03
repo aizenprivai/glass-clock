@@ -15,7 +15,7 @@ class Forecast(
     val fetchedAt: Long,
     val zone: ZoneId,
     val current: Current,
-    /** From 24 h ago to 48 h ahead. */
+    /** From 24 h ago to 7 days ahead. */
     val hourly: List<Hour>,
     /** 16 days, starting today. */
     val daily: List<Day>,
@@ -57,6 +57,19 @@ class Forecast(
     fun hoursOf(date: LocalDate): List<Hour> =
         hourly.filter { Instant.ofEpochMilli(it.time).atZone(zone).toLocalDate() == date }
 
+    /** Hourly summary of one day, or null when the hourly data doesn't reach it (beyond 7 days). */
+    class DayStats(val avgHumidity: Int, val precip: Double, val hours: Int)
+
+    fun dayStats(date: LocalDate): DayStats? {
+        val h = hoursOf(date)
+        if (h.size < 12) return null
+        return DayStats(
+            avgHumidity = Math.round(h.map { it.humidity }.average()).toInt(),
+            precip = h.sumOf { if (it.precipitation.isNaN()) 0.0 else it.precipitation },
+            hours = h.size,
+        )
+    }
+
     /** Precipitation over the past 24 h (mm). */
     fun past24hPrecip(now: Long = System.currentTimeMillis()): Double =
         hourly.filter { it.time in (now - 24 * HOUR) until now }.sumOf { it.precipitation }
@@ -83,7 +96,7 @@ class Forecast(
         fun url(lat: Double, lon: Double) =
             "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon" +
                 "&current=$CURRENT&hourly=$HOURLY&daily=$DAILY&minutely_15=precipitation" +
-                "&forecast_days=16&past_hours=24&forecast_hours=48&forecast_minutely_15=12" +
+                "&forecast_days=16&past_hours=24&forecast_hours=168&forecast_minutely_15=12" +
                 "&timezone=auto&timeformat=unixtime"
 
         fun parse(body: String, fetchedAt: Long): Forecast {

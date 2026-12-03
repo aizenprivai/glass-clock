@@ -244,11 +244,11 @@ internal fun PageContent(p: PageState, units: Units, onRefresh: () -> Unit, page
                 if (com.aizen.glassweather.data.Nowcast.state(com.aizen.glassweather.data.Nowcast.slots(f)) != com.aizen.glassweather.data.Nowcast.State.Dry) {
                     item(key = "nowcast") { NowcastCard(f, Modifier.appear(0)) }
                 }
-                item(key = "daily5") { DailyCard(f, units, system24, Modifier.appear(0), days = 5) }
+                item(key = "daily5") { DailyCard(f, units, p.place.id, Modifier.appear(0), days = 5) }
                 item(key = "hourly") { HourlyCard(f, units, system24, Modifier.appear(1)) }
                 item(key = "tiles") { DetailTiles(f, units, system24, Modifier.appear(2)) }
                 p.air?.let { air -> item(key = "air") { AirCard(air, Modifier.appear(3)) } }
-                item(key = "daily") { DailyCard(f, units, system24, Modifier.appear(3)) }
+                item(key = "daily") { DailyCard(f, units, p.place.id, Modifier.appear(3)) }
                 item(key = "credit") {
                     Text(stringResource(R.string.credit), style = MaterialTheme.typography.bodySmall, color = TextFaint,
                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))

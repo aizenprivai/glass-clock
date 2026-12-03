@@ -12,8 +12,8 @@ android {
         applicationId = "com.aizen.glassweather"
         minSdk = 31
         targetSdk = 35
-        versionCode = 140  // X*100 + Y
-        versionName = "1.4"
+        versionCode = 150  // X*100 + Y
+        versionName = "1.5"
     }
 
     // Fixed key, committed on purpose (public debug-style key, password "android"): every CI run

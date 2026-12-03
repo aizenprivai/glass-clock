@@ -3,6 +3,20 @@
 Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
 section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
+## 1.5
+- Day detail. Tap a day in the 5-day or 16-day card: its icon, name and temperature bar fly into
+  the header of a full-screen page for that day (sky photo of its weather).
+- Hour-by-hour charts for the next 7 days, with animated tabs: Temperature (curve coloured by
+  temperature, feels-like dashed, min/max marked), Rain (chance and amount), Wind (speed, gusts,
+  direction arrows every 3 h) and UV (bars by level). Night hours are shaded, a dotted line marks
+  "now" on today. Drag a finger across a chart to read each hour.
+- Strip of the 16 days at the top to switch day without going back; the page slides in the
+  direction of travel. Beyond 7 days, the summary only (hourly data stops there).
+- Summary tiles: rain total and peak chance, wind and gusts with direction, peak UV, sunrise and
+  sunset with day length, the Moon's phase that day, average humidity.
+- Back returns to the same city, at the same scroll position.
+- The forecast now fetches 7 days of hourly data (was 48 h).
+
 ## 1.4
 - Cities. "+" opens the city search (Open-Meteo geocoding, any language, results as you type);
   tap a result to add it and land on its page. "⋮ → Manage cities" opens the list.

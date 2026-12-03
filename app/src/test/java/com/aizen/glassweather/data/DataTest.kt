@@ -27,6 +27,19 @@ class DataTest {
         assertEquals(1796282704_000L, d0.sunrise)
     }
 
+    @Test fun dayStatsFromHourly() {
+        val f = Forecast.parse(res("forecast.json"), 0)
+        // Dec 3: 24 hourly humidities summing to 2087 → 86.96 → 87 %; no rain that day.
+        val d3 = f.dayStats(LocalDate.of(2026, 12, 3))!!
+        assertEquals(24, d3.hours)
+        assertEquals(87, d3.avgHumidity)
+        assertEquals(0.0, d3.precip, 1e-9)
+        // Dec 4: 2047 / 24 = 85.29 → 85 %.
+        assertEquals(85, f.dayStats(LocalDate.of(2026, 12, 4))!!.avgHumidity)
+        // Dec 2 has only its last 8 hours in the snapshot (0.2 + 0.1 mm): too few for a summary.
+        assertEquals(null, f.dayStats(LocalDate.of(2026, 12, 2)))
+    }
+
     @Test fun pressureTrendUsesThreeHoursAgo() {
         val f = Forecast.parse(res("forecast.json"), 0)
         val trend = f.pressureTrend(now = f.current.time)

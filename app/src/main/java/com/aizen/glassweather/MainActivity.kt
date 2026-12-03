@@ -9,6 +9,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.slideInVertically
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -22,7 +26,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import com.aizen.glassweather.ui.LocalAnimatedScope
 import com.aizen.glassweather.ui.LocalNav
+import com.aizen.glassweather.ui.LocalSharedScope
+import com.aizen.glassweather.ui.day.DayScreen
 import com.aizen.glassweather.ui.Nav
 import com.aizen.glassweather.ui.Screen
 import com.aizen.glassweather.ui.cities.CitiesScreen
@@ -48,9 +55,11 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * Home and the city list. The city list slides in from the right; back (or picking a city)
- * slides it away and, after a pick, the pager jumps to that city.
+ * Home, the city list and the day detail. The city list slides in from the right; a day opens
+ * with its row's icon, name and bar flying into the header. Home keeps its saved state (page,
+ * scroll) while another screen shows, so back lands where you were.
  */
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun AppRoot() {
     var screen by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
@@ -58,31 +67,65 @@ private fun AppRoot() {
     // The page that was showing, so coming back from the city list lands on it again.
     var lastPage by rememberSaveable { mutableStateOf<String?>(null) }
     val nav = remember { Nav { screen = it } }
+    val holder = rememberSaveableStateHolder()
     fun back() { jumpTo = lastPage; screen = Screen.Home }
     BackHandler(enabled = screen != Screen.Home) { back() }
     CompositionLocalProvider(LocalNav provides nav) {
-        AnimatedContent(
-            screen,
-            transitionSpec = {
-                val forward = targetState is Screen.Cities
-                (slideInHorizontally(tween(380)) { w -> if (forward) w else -w / 4 } + fadeIn(tween(380))) togetherWith
-                    (slideOutHorizontally(tween(380)) { w -> if (forward) -w / 4 else w } + fadeOut(tween(300)))
-            },
-            label = "screen",
-        ) { s ->
-            when (s) {
-                Screen.Home -> HomeScreen(jumpTo = jumpTo, onJumped = { jumpTo = null }, onPage = { lastPage = it })
-                is Screen.Cities -> CitiesScreen(
-                    search = s.search,
-                    onBack = { back() },
-                    onPick = { id -> jumpTo = id; screen = Screen.Home },
-                )
+        SharedTransitionLayout {
+            CompositionLocalProvider(LocalSharedScope provides this) {
+                AnimatedContent(
+                    screen,
+                    contentKey = { it::class },
+                    transitionSpec = {
+                        val day = targetState is Screen.Day || initialState is Screen.Day
+                        if (day) {
+                            val enter = targetState is Screen.Day
+                            (fadeIn(tween(350)) + if (enter) slideInVertically(tween(450)) { it / 12 } else fadeIn(tween(0))) togetherWith
+                                fadeOut(tween(250))
+                        } else {
+                            val forward = targetState is Screen.Cities
+                            (slideInHorizontally(tween(380)) { w -> if (forward) w else -w / 4 } + fadeIn(tween(380))) togetherWith
+                                (slideOutHorizontally(tween(380)) { w -> if (forward) -w / 4 else w } + fadeOut(tween(300)))
+                        }
+                    },
+                    label = "screen",
+                ) { s ->
+                    CompositionLocalProvider(LocalAnimatedScope provides this) {
+                        when (s) {
+                            Screen.Home -> holder.SaveableStateProvider("home") {
+                                HomeScreen(jumpTo = jumpTo, onJumped = { jumpTo = null }, onPage = { lastPage = it })
+                            }
+                            is Screen.Cities -> CitiesScreen(
+                                search = s.search,
+                                onBack = { back() },
+                                onPick = { id -> jumpTo = id; screen = Screen.Home },
+                            )
+                            is Screen.Day -> DayScreen(s, onBack = { back() })
+                        }
+                    }
+                }
             }
         }
     }
 }
 
-private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, Int>(
-    save = { when (it) { Screen.Home -> 0; is Screen.Cities -> if (it.search) 2 else 1 } },
-    restore = { when (it) { 1 -> Screen.Cities(false); 2 -> Screen.Cities(true); else -> Screen.Home } },
+/** Screens saved as text: "h", "c0"/"c1", "d|placeId|date|src". */
+private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, String>(
+    save = {
+        when (it) {
+            Screen.Home -> "h"
+            is Screen.Cities -> if (it.search) "c1" else "c0"
+            is Screen.Day -> "d|${it.placeId}|${it.date}|${it.src}"
+        }
+    },
+    restore = {
+        when {
+            it == "c0" -> Screen.Cities(false)
+            it == "c1" -> Screen.Cities(true)
+            it.startsWith("d|") -> it.split("|").let { p ->
+                if (p.size >= 4) Screen.Day(p.subList(1, p.size - 2).joinToString("|"), p[p.size - 2], p.last().toIntOrNull() ?: 16) else Screen.Home
+            }
+            else -> Screen.Home
+        }
+    },
 )
