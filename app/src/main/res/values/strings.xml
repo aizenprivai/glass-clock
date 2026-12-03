@@ -94,4 +94,12 @@
     <string name="fc_settings">Weather settings</string>
     <string name="fc_source" translatable="false">Open-Meteo.com · CC BY 4.0</string>
     <string name="main_forecast">Forecast</string>
+    <string name="rain_in">Rain in %1$d min</string>
+    <string name="rain_now">Rain starting</string>
+    <string name="rain_stops">Rain stops in %1$d min</string>
+    <string name="rain_channel">Rain alerts</string>
+    <string name="rain_amount">About %1$s mm in the next hour</string>
+    <string name="main_rain_alert">Rain alert</string>
+    <string name="main_rain_alert_desc">Notifies you when rain is expected within ~30 min. Off by default.</string>
+    <string name="main_rain_denied">Notifications are blocked for Glass Clock.</string>
 </resources>

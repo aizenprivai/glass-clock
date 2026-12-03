@@ -57,7 +57,7 @@ object InfoRows {
             return Row(R.drawable.ic_partly, "--°", c.getString(label), openApp(c))
         }
         val cur = f.current
-        val condition = c.getString(Wmo.label(cur.code))
+        val condition = RainSoon.label(c, f) ?: c.getString(Wmo.label(cur.code))
         // Min/max first: if the label is too long, the ellipsis eats the words, not the numbers.
         val label = f.today()?.takeIf { !it.min.isNaN() && !it.max.isNaN() }
             ?.let { "${Math.round(it.min)}°/${Math.round(it.max)}° · $condition" } ?: condition

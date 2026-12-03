@@ -33,8 +33,9 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         }
         return try {
             val body = withContext(Dispatchers.IO) { fetch(lat, lon) }
-            Forecast.parse(body, System.currentTimeMillis()) // reject garbage before storing it
+            val f = Forecast.parse(body, System.currentTimeMillis()) // rejects garbage before storing it
             Prefs.saveForecast(applicationContext, body)
+            RainSoon.maybeNotify(applicationContext, f)
             WidgetUpdater.updateAll(applicationContext)
             Result.success()
         } catch (e: Exception) {

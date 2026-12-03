@@ -81,4 +81,12 @@
     <string name="fc_empty">Pas encore de météo. Active la position automatique ou entre des coordonnées.</string>
     <string name="fc_settings">Réglages météo</string>
     <string name="main_forecast">Prévisions</string>
+    <string name="rain_in">Pluie dans %1$d min</string>
+    <string name="rain_now">Pluie imminente</string>
+    <string name="rain_stops">Fin de la pluie dans %1$d min</string>
+    <string name="rain_channel">Alertes pluie</string>
+    <string name="rain_amount">Environ %1$s mm dans l\'heure</string>
+    <string name="main_rain_alert">Alerte pluie</string>
+    <string name="main_rain_alert_desc">Te prévient quand la pluie arrive dans ~30 min. Désactivée par défaut.</string>
+    <string name="main_rain_denied">Les notifications sont bloquées pour Glass Clock.</string>
 </resources>

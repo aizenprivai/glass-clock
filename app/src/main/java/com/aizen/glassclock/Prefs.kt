@@ -47,6 +47,18 @@ object Prefs {
         sp(c).edit().clear().apply()
     }
 
+    fun rainAlert(c: Context) = sp(c).getBoolean("rain_alert", false)
+
+    fun setRainAlert(c: Context, on: Boolean) {
+        sp(c).edit().putBoolean("rain_alert", on).apply()
+    }
+
+    fun lastRainAlert(c: Context) = sp(c).getLong("rain_alert_last", 0)
+
+    fun setLastRainAlert(c: Context, at: Long) {
+        sp(c).edit().putLong("rain_alert_last", at).apply()
+    }
+
     /** City name for these coordinates (≈1 km grid), so the Geocoder isn't asked every time. */
     fun cachedCity(c: Context, lat: Double, lon: Double): String? =
         sp(c).getString(cityKey(lat, lon), null)

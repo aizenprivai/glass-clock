@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- Only if a widget row is set to "Next event"; asked from the customize screen. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Optional rain alert, asked only when the user turns it on. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Re-arm the 15-min refresh after a reboot (alarms are wiped). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

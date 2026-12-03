@@ -172,6 +172,25 @@
                 android:textColor="@color/text_primary" />
         </LinearLayout>
 
+        <Switch
+            android:id="@+id/rain_alert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/inter_semibold"
+            android:minHeight="48dp"
+            android:text="@string/main_rain_alert"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/main_rain_alert_desc"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
         <TextView
             android:id="@+id/status"
             android:layout_width="wrap_content"

@@ -116,7 +116,7 @@ class ForecastScreen(private val c: Context) {
             setPadding(dp(14), 0, dp(14), 0)
         })
         val nowText = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL }
-        nowText.addView(text(c.getString(Wmo.label(f.current.code)), 17f, R.color.text_primary, R.font.inter_semibold))
+        nowText.addView(text(RainSoon.label(c, f) ?: c.getString(Wmo.label(f.current.code)), 17f, R.color.text_primary, R.font.inter_semibold))
         f.today()?.let { nowText.addView(text("${Math.round(it.min)}° / ${Math.round(it.max)}°", 15f, R.color.text_secondary)) }
         now.addView(nowText)
         root.addView(now)

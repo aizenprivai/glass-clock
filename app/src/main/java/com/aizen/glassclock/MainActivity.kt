@@ -71,6 +71,14 @@ class MainActivity : Activity() {
                 refresh()
             }
         }
+        val rain = findViewById<Switch>(R.id.rain_alert)
+        rain.isChecked = Prefs.rainAlert(this) && RainSoon.canNotify(this)
+        rain.setOnClickListener {
+            if (!rain.isChecked) Prefs.setRainAlert(this, false)
+            else if (RainSoon.canNotify(this)) Prefs.setRainAlert(this, true)
+            else requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQ_NOTIF)
+        }
+
         autoStatus.setOnClickListener {
             if (Prefs.isAuto(this) && !Locator.hasBackground(this)) askBackground()
         }
@@ -108,6 +116,11 @@ class MainActivity : Activity() {
                 Toast.makeText(this, R.string.main_auto_denied, Toast.LENGTH_SHORT).show()
             }
             REQ_BG -> refresh()
+            REQ_NOTIF -> {
+                Prefs.setRainAlert(this, granted)
+                findViewById<Switch>(R.id.rain_alert).isChecked = granted
+                if (!granted) Toast.makeText(this, R.string.main_rain_denied, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -218,5 +231,6 @@ class MainActivity : Activity() {
     private companion object {
         const val REQ_FG = 1
         const val REQ_BG = 2
+        const val REQ_NOTIF = 3
     }
 }

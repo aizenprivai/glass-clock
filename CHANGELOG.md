@@ -2,6 +2,13 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 5.2
+- Short-term rain from 15-min data: the weather label becomes "Rain in 20 min" or "Rain stops in 30 min"
+  when relevant (widget and forecast screen).
+- Optional rain alert (off by default): a notification when rain is expected within ~30 min,
+  once per rain episode. Asks for notification permission only when turned on.
+- 15-min data is native over France/Central Europe and North America; interpolated elsewhere.
+
 ## 5.1
 - Forecast screen: now, next 12 hours (with rain chance) and next 7 days, plus the city name
   (platform Geocoder, cached).
