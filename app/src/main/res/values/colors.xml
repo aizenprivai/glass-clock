@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="card_fill">#A623262E</color>
-    <color name="card_stroke">#28FFFFFF</color>
+    <!-- Widget icon tint (vector drawables) and launch background. -->
     <color name="amber">#FFC85A</color>
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#96FFFFFF</color>
-    <color name="track">#28FFFFFF</color>
-    <color name="divider">#2DFFFFFF</color>
-    <color name="app_bg">#101114</color>
-    <color name="field_bg">#1C1E24</color>
-    <color name="rain">#FF7FB8FF</color>
+    <color name="sky_launch">#2D6FB8</color>
 </resources>

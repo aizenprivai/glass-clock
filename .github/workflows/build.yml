@@ -1,7 +1,7 @@
-name: Build APK
+name: Build Glass Weather
 on:
   push:
-    branches: [main]
+    branches: [glass-weather]
   workflow_dispatch:
 jobs:
   build:
@@ -14,30 +14,31 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle assembleRelease --no-daemon
+      - run: gradle testDebugUnitTest assembleRelease --no-daemon
 
-      # New versionName (no release vX.Y yet) = official release; otherwise test build.
+      # New versionName (no release weather-vX.Y yet) = official release; otherwise test build.
+      # Never marked "latest": that stays Glass Clock's (its update check reads releases/latest).
       - name: Release metadata
         id: meta
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
-          if ! gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if ! gh release view "weather-v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             {
               echo "official=true"
-              echo "tag=v$v"
-              echo "name=Glass Clock $v"
-              echo "apk=glass-clock-$v.apk"
+              echo "tag=weather-v$v"
+              echo "name=Glass Weather $v"
+              echo "apk=glass-weather-$v.apk"
             } >> "$GITHUB_OUTPUT"
             # Notes = this version's section of CHANGELOG.md
             awk -v v="$v" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
           else
             {
               echo "official=false"
-              echo "tag=build-$GITHUB_RUN_NUMBER"
-              echo "name=Test build $GITHUB_RUN_NUMBER ($v+)"
-              echo "apk=glass-clock-build-$GITHUB_RUN_NUMBER.apk"
+              echo "tag=weather-build-$GITHUB_RUN_NUMBER"
+              echo "name=Glass Weather test build $GITHUB_RUN_NUMBER ($v+)"
+              echo "apk=glass-weather-build-$GITHUB_RUN_NUMBER.apk"
             } >> "$GITHUB_OUTPUT"
             echo "Test build from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
           fi
@@ -46,7 +47,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: glass-clock-apk
+          name: glass-weather-apk
           path: ${{ runner.temp }}/*.apk
 
       - name: Publish release (easy phone download)
@@ -57,7 +58,7 @@ jobs:
           name: ${{ steps.meta.outputs.name }}
           body_path: notes.md
           prerelease: ${{ steps.meta.outputs.official != 'true' }}
-          make_latest: ${{ steps.meta.outputs.official == 'true' }}
+          make_latest: false
           files: ${{ runner.temp }}/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

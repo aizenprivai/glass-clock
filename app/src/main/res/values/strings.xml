@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Glass Clock</string>
-    <string name="widget_name" translatable="false">Glass Clock</string>
-    <string name="widget_description">Frosted-glass clock with weather, next alarm and battery</string>
-
-    <string name="placeholder_temp" translatable="false">--°</string>
-    <string name="placeholder_time" translatable="false">--:--</string>
-    <string name="placeholder_percent" translatable="false">--%</string>
-
-    <string name="label_battery">Battery</string>
-    <string name="label_charging">Charging</string>
-    <string name="label_next_alarm">Next alarm</string>
-    <string name="label_next_alarm_day">Next alarm · %1$s</string>
-    <string name="label_set_location">Set location</string>
-
+    <string name="app_name" translatable="false">Glass Weather</string>
     <string name="wx_clear">Clear</string>
     <string name="wx_mostly_clear">Mostly clear</string>
     <string name="wx_partly_cloudy">Partly cloudy</string>
@@ -25,105 +12,37 @@
     <string name="wx_freezing_rain">Freezing rain</string>
     <string name="wx_snow">Snow</string>
     <string name="wx_thunderstorm">Thunderstorm</string>
-    <string name="wx_unknown" translatable="false">—</string>
-
-    <string name="main_title" translatable="false">Glass Clock</string>
-    <string name="main_subtitle">Home-screen widget. No ads, no tracking.</string>
-    <string name="main_add_widget">Add widget to home screen</string>
-    <string name="main_add_unsupported">Your launcher can\'t pin widgets from an app. Long-press the home screen → Widgets → Glass Clock.</string>
-    <string name="main_location">Weather location</string>
-    <string name="main_lat">Latitude (e.g. 48.11)</string>
-    <string name="main_lon">Longitude (e.g. -1.68)</string>
-    <string name="main_save">Save &amp; refresh weather</string>
-    <string name="main_clear">Disable weather</string>
-    <string name="main_saved">Saved. Weather refreshes every 30 min.</string>
-    <string name="main_invalid">Invalid coordinates</string>
-    <string name="main_weather_now">Now: %1$s</string>
-    <string name="main_weather_off">Weather disabled</string>
-    <string name="main_hint">Tip: on HyperOS, set Glass Clock\'s battery saver to \"No restrictions\" (App info → Battery) so the widget keeps refreshing.</string>
-    <string name="label_locating">Locating…</string>
-    <string name="main_auto">Automatic location</string>
-    <string name="main_auto_desc">Uses the phone\'s approximate position (network/GPS). Nothing leaves the phone except the coordinates sent to Open-Meteo.</string>
-    <string name="main_auto_bg_ok">Automatic · follows you even when the app is closed</string>
-    <string name="main_auto_fg_only">Automatic · updates only when you open the app. Tap to allow \"All the time\".</string>
-    <string name="main_auto_denied">Location permission denied</string>
-    <string name="main_bg_title">Allow location all the time?</string>
-    <string name="main_bg_msg">So the weather follows you while the app is closed, choose \"Allow all the time\" on the next screen. Approximate location only, checked at most every 30 min.</string>
-    <string name="main_bg_go">Continue</string>
-    <string name="main_bg_later">Not now</string>
-    <string name="main_or_manual">Or enter coordinates manually</string>
-    <string name="main_version" translatable="false">Glass Clock %1$s</string>
-    <string name="cfg_title">Customize widget</string>
-    <string name="cfg_accent">Accent colour</string>
-    <string name="cfg_opacity">Card opacity · %1$d%%</string>
-    <string name="cfg_done">Done</string>
-    <string name="main_customize">Customize widget</string>
-    <string name="main_no_widget">Add the widget to your home screen first.</string>
-    <string name="main_pick_widget">Which widget?</string>
-    <string name="main_widget_n">Widget %1$d</string>
-    <string name="info_weather">Weather</string>
-    <string name="info_alarm">Next alarm</string>
-    <string name="info_battery">Battery</string>
-    <string name="info_sun">Sunrise / sunset</string>
-    <string name="info_calendar">Next event</string>
-    <string name="label_sunrise">Sunrise</string>
-    <string name="label_sunset">Sunset</string>
-    <string name="label_allow_calendar">Allow calendar</string>
-    <string name="label_no_events">No events</string>
-    <string name="cfg_rows">Info rows</string>
-    <string name="cfg_row_n">Row %1$d</string>
-    <string name="cfg_row_hint">Row 1 is also shown on the 4×1 and 2×2 sizes.</string>
-    <string name="cfg_time">Clock</string>
-    <string name="cfg_time_system">System</string>
-    <string name="cfg_time_24">24 h</string>
-    <string name="cfg_time_12">12 h</string>
-    <string name="cfg_date">Date format</string>
-    <string name="cfg_calendar_denied">Calendar access denied: the row will ask for it.</string>
-    <string name="cfg_theme">Theme</string>
-    <string name="cfg_theme_dark">Dark</string>
-    <string name="cfg_theme_light">Light</string>
-    <string name="cfg_theme_dynamic">Material You</string>
-    <string name="cfg_accent_dynamic">Material You takes its colours from your wallpaper.</string>
-    <string name="fc_title">Forecast</string>
-    <string name="fc_updated">Updated %1$s</string>
-    <string name="fc_hours">Next hours</string>
-    <string name="fc_days">Next 7 days</string>
-    <string name="fc_now">Now</string>
-    <string name="fc_today">Today</string>
-    <string name="fc_empty">No weather yet. Turn on automatic location or enter coordinates.</string>
-    <string name="fc_settings">Weather settings</string>
-    <string name="fc_source" translatable="false">Open-Meteo.com · CC BY 4.0</string>
-    <string name="main_forecast">Forecast</string>
     <string name="rain_in">Rain in %1$d min</string>
     <string name="rain_now">Rain starting</string>
     <string name="rain_stops">Rain stops in %1$d min</string>
     <string name="rain_channel">Rain alerts</string>
     <string name="rain_amount">About %1$s mm in the next hour</string>
-    <string name="main_rain_alert">Rain alert</string>
-    <string name="main_rain_alert_desc">Notifies you when rain is expected within ~30 min. Off by default.</string>
-    <string name="main_rain_denied">Notifications are blocked for Glass Clock.</string>
-    <string name="ww_name">Glass Weather</string>
-    <string name="ww_description">Weather now, today\'s range and the next 3 hours</string>
-    <string name="update_available">Update %1$s available · download</string>
-    <string name="cfg_glass">Glass effect</string>
-    <string name="cfg_glass_off">Off</string>
-    <string name="cfg_glass_subtle">Subtle</string>
-    <string name="cfg_glass_normal">Normal</string>
-    <string name="cfg_glass_strong">Strong</string>
-    <string name="cfg_follow_sun">Light follows the time of day</string>
-    <string name="cfg_follow_sun_hint">Reflection from the left in the morning, above at midday, from the right in the evening.</string>
-    <string name="ag_name">Glass Agenda</string>
-    <string name="ag_description">Your next events, on the same glass card</string>
-    <string name="ag_empty">Nothing planned this week</string>
-    <string name="ag_allow">Tap to allow calendar access</string>
-    <string name="ag_all_day">All day</string>
-    <string name="ag_tomorrow">Tomorrow</string>
-    <string name="ag_now">Now · until %s</string>
-    <string name="ag_more">+%d more</string>
-    <string name="ag_untitled">(No title)</string>
-    <string name="main_add_agenda">Add the agenda widget</string>
-    <string name="ag_sample1_title">Coffee with Sam</string>
-    <string name="ag_sample1_when">09:00 – 10:00</string>
-    <string name="ag_sample2_title">Gym</string>
-    <string name="ag_sample2_when">Tomorrow · 18:30 – 19:30</string>
+    <string name="now">Now</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="updated_ago">Updated %1$s</string>
+    <string name="just_now">just now</string>
+    <string name="minutes_ago">%1$d min ago</string>
+    <string name="hours_ago">%1$d h ago</string>
+    <string name="feels_like">Feels like %1$s</string>
+    <string name="hi_lo">H %1$s · L %2$s</string>
+    <string name="hourly_title">Next 48 hours</string>
+    <string name="daily_title">16-day forecast</string>
+    <string name="my_location">My location</string>
+    <string name="locating">Locating…</string>
+    <string name="perm_title">Weather where you are</string>
+    <string name="perm_body">Glass Weather uses your approximate position (no GPS precision, nothing leaves your phone except the coordinates sent to Open-Meteo).</string>
+    <string name="perm_button">Allow location</string>
+    <string name="perm_denied">Location access denied. You can allow it in the system settings.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="loading">Loading weather…</string>
+    <string name="offline">Offline — showing the last forecast</string>
+    <string name="load_error">Couldn\'t load the weather</string>
+    <string name="retry">Retry</string>
+    <string name="credit">Weather data: Open-Meteo.com (CC BY 4.0)</string>
+    <string name="day_rain">Rain %1$s</string>
+    <string name="day_wind">Wind %1$s</string>
+    <string name="day_uv">UV %1$s</string>
+    <string name="day_sun">%1$s – %2$s</string>
+    <string name="wx_unknown" translatable="false">—</string>
 </resources>

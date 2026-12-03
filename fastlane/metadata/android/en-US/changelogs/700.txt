@@ -1,1 +1,0 @@
-New Glass Agenda widget: the week's next events on the same glass card, with calendar colours. Updates as soon as the calendar changes.

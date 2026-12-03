@@ -1,1 +1,0 @@
-Optimised release build (R8): ~1 MB instead of 6.5 MB. Installs over previous versions.

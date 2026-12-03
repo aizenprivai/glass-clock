@@ -1,1 +1,0 @@
-Nouveau widget Glass Agenda : tes prochains événements de la semaine sur la même carte en verre, avec les couleurs des agendas. Se met à jour dès que l'agenda change.

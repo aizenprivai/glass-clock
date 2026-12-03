@@ -1,102 +1,17 @@
-# Changelog
+# Changelog — Glass Weather
 
-Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
-
-## 7.0
-- New **Glass Agenda** widget (4×2, resizable): the week's next events on the same glass card,
-  with each calendar's colour, all-day events, "Now · until 10:00", "Tomorrow · 09:00 – 10:00".
-  As many rows as the widget is tall, "+N more" below. Tap an event to open it, the header to
-  open the calendar.
-- Follows calendar edits and syncs within seconds through a job triggered by calendar changes
-  (no polling), plus the regular 15-min refresh and midnight.
-- Asks for calendar access only when you add it (app button "Add the agenda widget", or by
-  tapping the widget's message). Same theme, accent and glass as your clock widget.
-
-## 6.4
-- Glass strength setting in Customize: off, subtle, normal or strong.
-- The glass light follows the time of day (on by default, can be turned off): reflection from
-  the left in the morning, from above at midday, from the right in the evening, softer at night.
-  Moves with the regular 15-min refresh; no extra background work.
-
-## 6.3
-- Stylised "liquid glass" card on every widget: specular sheen at the top, luminous edge lit
-  from the top-left (with a faint back-light), soft inner glow and a gentle shadow towards the
-  bottom. Slightly lighter dark tint. Nothing to configure; subtler on the light theme.
-- Real blur of the wallpaper behind the card is still impossible in a widget (RemoteViews).
-
-## 6.2
-- Optimised release build (R8 + resource shrinking): the APK drops from ~6.5 MB to ~1.1 MB.
-- Still signed with the same key, so it installs over every previous version (no uninstall).
-- README with screenshots; fastlane/F-Droid-style metadata (EN/FR).
-
-## 6.1
-- Update check: opening the app (at most every 6 h, never in the background) looks for a newer
-  GitHub release and shows a "download" banner that opens the APK.
-- Works only once the repository is public; while private, GitHub answers 404 and nothing is shown.
-
-## 6.0
-- New widget: **Glass Weather** (2×2): temperature, condition (or "Rain in 20 min"), today's low/high
-  and the next 3 hours. Tap opens the forecast.
-- It borrows the look (theme, accent, opacity) of your first clock widget so both match.
-- Background refresh keeps running as long as either widget is on the home screen.
-
-## 5.2
-- Short-term rain from 15-min data: the weather label becomes "Rain in 20 min" or "Rain stops in 30 min"
-  when relevant (widget and forecast screen).
-- Optional rain alert (off by default): a notification when rain is expected within ~30 min,
-  once per rain episode. Asks for notification permission only when turned on.
-- 15-min data is native over France/Central Europe and North America; interpolated elsewhere.
-
-## 5.1
-- Forecast screen: now, next 12 hours (with rain chance) and next 7 days, plus the city name
-  (platform Geocoder, cached).
-- Tapping the widget's weather row opens it; also reachable from the app ("Forecast").
-- Opening it refreshes the weather if the last fetch is older than 10 min.
-
-## 5.0
-- Weather row shows today's low/high: `14°` · `9°/15° · Overcast`.
-- Night icons (moon, partly cloudy night) after sunset.
-- One Open-Meteo request now fetches current, hourly (24 h), daily (7 days) and 15-min rain data,
-  stored as one snapshot for every screen and widget.
-
-## 4.2
-- Themes per widget: Dark (original), Light (white glass, dark text, deeper accents) and Material You
-  (card, text and accent from the wallpaper's system palette).
-- Every colour of the card (fill, outline, divider, text, bar track) now follows the theme.
-
-## 4.1
-- Choose what each of the 3 rows shows: weather, next alarm, battery, sunrise/sunset, next calendar event.
-  Row 1 is also the row shown on the 4×1 and 2×2 sizes.
-- Next event: timed events from every visible calendar over the next 7 days (asks for calendar access only
-  when you pick it).
-- Sunrise/sunset from Open-Meteo, shows whichever comes next.
-- Clock: system, 24 h or 12 h. Date: 4 formats.
-
-## 4.0
-- Per-widget customisation: accent colour (amber, cyan, pink, green, white) and card opacity (40–90 %).
-- Open it from the app ("Customize widget") or, if the launcher supports it, long-press the widget.
-- Card fill and hairline are separate layers, so opacity never changes the outline.
-
-## 3.2
-- Day bar resets right after midnight (window alarm, no wake-up).
-- "Charging" shows up as soon as the phone is plugged in (charging-constrained job).
-- Weather older than 45 min is re-fetched on the next 15-min refresh.
-
-## 3.1
-- Adaptive layouts: the widget switches by itself when resized.
-  - 4×2: full card (unchanged).
-  - 4×1: time, day + date + progress, weather.
-  - 2×2: day, time, date, progress, weather.
-- Widget can now be resized down to 4×1 and 2×2.
-
-## 3.0
-- Right-column values (temperature, alarm, battery) in heavy system font, matching the bold clock.
-- Version shown at the bottom of the app.
-- Versioning: a new `versionName` publishes official release `vX.Y`; other pushes publish test builds (prereleases).
-
-## 1.1
-- Automatic weather location (coarse, no Play Services), optional background access.
-- Widget uses system fonts: the HyperOS launcher ignored Inter in RemoteViews.
+Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
+section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
 ## 1.0
-- First release: frosted-glass 4×2 clock card, day progress, next alarm, battery, Open-Meteo weather.
+- First version of Glass Weather, a full weather app that installs next to Glass Clock.
+- Animated sky behind everything, drawn live for the place's own time: dawn, day, dusk and night
+  colours; the sun travels along an arc from sunrise to sunset; moon and twinkling stars at night;
+  drifting cloud layers; rain slanted by the wind; snow; fog; lightning in storms.
+- Big temperature that counts up, condition, today's high/low and "feels like".
+- Next 48 hours: icons, rain chance, and a temperature curve that draws itself.
+- 16-day forecast with range bars on a common scale (coloured by temperature, growing in one after
+  the other); tap a day for rain, wind, UV, sunrise and sunset.
+- Pull to refresh, offline cache (last forecast shown instantly), compact header when scrolling.
+- Approximate location only (no GPS precision); data from Open-Meteo, no account, no ads.
+- Entrance animations are skipped when the system's "remove animations" is on.

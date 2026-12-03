@@ -1,30 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.GlassClock" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/app_bg</item>
-        <item name="android:statusBarColor">@color/app_bg</item>
-        <item name="android:navigationBarColor">@color/app_bg</item>
+    <!-- Only the window before Compose draws: a sky-blue background, transparent bars. -->
+    <style name="Theme.GlassWeather" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/sky_launch</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:colorAccent">@color/amber</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-    </style>
-
-    <style name="ConfigHeader">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">24dp</item>
-        <item name="android:fontFamily">@font/inter_semibold</item>
-        <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">@color/amber</item>
-        <item name="android:textSize">12sp</item>
-    </style>
-
-    <style name="ConfigRadio">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">48dp</item>
-        <item name="android:layout_marginEnd">16dp</item>
-        <item name="android:buttonTint">@color/amber</item>
-        <item name="android:fontFamily">@font/inter_medium</item>
-        <item name="android:textColor">@color/text_primary</item>
-        <item name="android:textSize">15sp</item>
     </style>
 </resources>

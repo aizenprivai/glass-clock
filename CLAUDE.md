@@ -1,3 +1,8 @@
+> **Branch `glass-weather`:** this branch is **Glass Weather**, a separate Compose weather app
+> (`com.aizen.glassweather`); the spec below is Glass Clock's (branch `main`). Plan:
+> versions 1.0–1.5 (base, detail tiles, cities, day charts, settings, widgets). Releases are
+> tagged `weather-vX.Y` and must never be marked "latest".
+
 # CLAUDE.md — Glass Clock (native Android home-screen widget)
 
 ## Goal

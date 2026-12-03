@@ -1,1 +1,0 @@
-Glass strength setting (off, subtle, normal, strong). The reflection follows the time of day: left in the morning, top at midday, right in the evening.
