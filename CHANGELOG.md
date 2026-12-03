@@ -2,6 +2,11 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 3.2
+- Day bar resets right after midnight (window alarm, no wake-up).
+- "Charging" shows up as soon as the phone is plugged in (charging-constrained job).
+- Weather older than 45 min is re-fetched on the next 15-min refresh.
+
 ## 3.1
 - Adaptive layouts: the widget switches by itself when resized.
   - 4×2: full card (unchanged).

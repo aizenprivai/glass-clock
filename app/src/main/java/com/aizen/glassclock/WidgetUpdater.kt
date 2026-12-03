@@ -23,8 +23,13 @@ import java.util.Locale
 object WidgetUpdater {
 
     const val ACTION_TICK = "com.aizen.glassclock.TICK"
+    const val ACTION_MIDNIGHT = "com.aizen.glassclock.MIDNIGHT"
+
+    /** Weather older than this gets a catch-up fetch on the next tick. */
+    private const val WEATHER_STALE_MS = 45L * 60_000L
 
     private const val REQ_TICK = 1
+    private const val REQ_MIDNIGHT = 2
     private const val REQ_CLOCK = 10
     private const val REQ_BATTERY = 11
     private const val REQ_WEATHER = 12
@@ -141,11 +146,45 @@ object WidgetUpdater {
             AlarmManager.INTERVAL_FIFTEEN_MINUTES,
             tickIntent(context)
         )
+        scheduleMidnight(context)
+        ChargeWorker.arm(context)
+    }
+
+    /**
+     * Non-wakeup alarm in a 5-min window after midnight so the day bar resets on time
+     * (ACTION_DATE_CHANGED isn't delivered to manifest receivers any more). Re-armed when it fires.
+     */
+    fun scheduleMidnight(context: Context) {
+        val am = context.getSystemService(AlarmManager::class.java) ?: return
+        val next = java.time.LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault())
+            .toInstant().toEpochMilli()
+        am.setWindow(AlarmManager.RTC, next, 5 * 60_000L, midnightIntent(context))
+    }
+
+    /** Periodic tick: redraw, re-arm the charge watcher, catch up on stale weather. */
+    fun onTick(context: Context) {
+        updateAll(context)
+        ChargeWorker.arm(context)
+        if (Prefs.weatherEnabled(context) &&
+            System.currentTimeMillis() - Prefs.lastFetch(context) > WEATHER_STALE_MS
+        ) {
+            WeatherWorker.schedule(context, refreshNow = true, replace = false)
+        }
     }
 
     fun cancelTicks(context: Context) {
-        context.getSystemService(AlarmManager::class.java)?.cancel(tickIntent(context))
+        context.getSystemService(AlarmManager::class.java)?.apply {
+            cancel(tickIntent(context))
+            cancel(midnightIntent(context))
+        }
+        ChargeWorker.cancel(context)
     }
+
+    private fun midnightIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, REQ_MIDNIGHT,
+        Intent(context, GlassClockWidget::class.java).setAction(ACTION_MIDNIGHT),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
 
     private fun tickIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
         context, REQ_TICK,

@@ -29,7 +29,8 @@ each CI build installs over the previous one.
 - RemoteViews can't blur: the "glass" is a translucent tint.
 - The widget uses system fonts (`sans-serif-black` / `sans-serif-medium`): the HyperOS launcher ignores
   `@font` resources in RemoteViews. Inter is still used inside the app.
-- Android 8+ no longer delivers `POWER_CONNECTED/DISCONNECTED` and `DATE_CHANGED` to manifest receivers,
-  so the "Charging" label and midnight reset follow the 15-min refresh.
+- Android 8+ no longer delivers `POWER_CONNECTED/DISCONNECTED` and `DATE_CHANGED` to manifest receivers:
+  a charging-constrained WorkManager job catches plug-in and a window alarm handles midnight. Unplugging
+  still follows the 15-min refresh.
 
 Inter font: SIL Open Font License (`docs/INTER-OFL.txt`).

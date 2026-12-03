@@ -58,6 +58,9 @@ object Prefs {
             .apply()
     }
 
+    /** Time of the last successful fetch, 0 if never. */
+    fun lastFetch(c: Context): Long = sp(c).getLong(WX_TIME, 0)
+
     fun weather(c: Context): Weather? {
         val s = sp(c)
         if (!s.contains(WX_TIME)) return null

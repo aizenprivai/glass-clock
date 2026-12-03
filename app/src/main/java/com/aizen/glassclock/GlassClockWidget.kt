@@ -38,13 +38,24 @@ class GlassClockWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         when (intent.action) {
-            WidgetUpdater.ACTION_TICK,
+            WidgetUpdater.ACTION_TICK -> WidgetUpdater.onTick(context)
+
+            WidgetUpdater.ACTION_MIDNIGHT -> {
+                WidgetUpdater.updateAll(context)
+                WidgetUpdater.scheduleMidnight(context)
+            }
+
             Intent.ACTION_POWER_CONNECTED,
             Intent.ACTION_POWER_DISCONNECTED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_DATE_CHANGED,
-            android.app.AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED -> WidgetUpdater.updateAll(context)
+            android.app.AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED -> {
+                WidgetUpdater.updateAll(context)
+                if (intent.action == Intent.ACTION_TIME_CHANGED || intent.action == Intent.ACTION_TIMEZONE_CHANGED) {
+                    WidgetUpdater.scheduleMidnight(context)
+                }
+            }
 
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED -> {

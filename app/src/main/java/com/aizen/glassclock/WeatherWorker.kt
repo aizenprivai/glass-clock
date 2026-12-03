@@ -73,7 +73,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
 
-        fun schedule(context: Context, refreshNow: Boolean) {
+        fun schedule(context: Context, refreshNow: Boolean, replace: Boolean = true) {
             if (!Prefs.weatherEnabled(context)) return
             val wm = WorkManager.getInstance(context)
             wm.enqueueUniquePeriodicWork(
@@ -86,7 +86,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             if (refreshNow) {
                 wm.enqueueUniqueWork(
                     NOW,
-                    ExistingWorkPolicy.REPLACE,
+                    if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP,
                     OneTimeWorkRequestBuilder<WeatherWorker>().setConstraints(constraints).build()
                 )
             }
