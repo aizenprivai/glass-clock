@@ -1,0 +1,31 @@
+# Glass Clock
+
+Native Android home-screen widget: a frosted-glass clock card (4×2). Free, no KWGT, no ads, no analytics.
+
+| Reference | Layout render (layoutlib) |
+|---|---|
+| <img src="docs/preview.png" width="260"> | <img src="docs/render.png" width="260"> |
+
+- **Time / day / date**: `TextClock`, ticks by itself.
+- **Day progress, battery, next alarm**: refreshed by a 15-min inexact, non-wakeup alarm + system broadcasts
+  (time/timezone change, next alarm change, boot).
+- **Weather** (optional): Open-Meteo, no API key, every 30 min via WorkManager. Enter lat/lon in the app.
+- **Taps**: time/alarm → clock app, battery → battery usage, weather → app settings.
+
+## Install
+1. Download the APK from [Releases](../../releases/latest).
+2. Allow installs from unknown sources, install.
+3. Open Glass Clock → *Add widget* (or long-press home → Widgets → Glass Clock).
+4. HyperOS: App info → Battery → **No restrictions**, otherwise refreshes may be delayed.
+
+## Build
+`gradle assembleDebug` (Gradle 8.9, JDK 17) or `./gradlew assembleDebug`. CI builds every push to `main`
+and publishes a release `build-N`. `app/debug.keystore` is a public debug key, committed on purpose so
+each CI build installs over the previous one.
+
+## Limits
+- RemoteViews can't blur: the "glass" is a translucent tint.
+- Android 8+ no longer delivers `POWER_CONNECTED/DISCONNECTED` and `DATE_CHANGED` to manifest receivers,
+  so the "Charging" label and midnight reset follow the 15-min refresh.
+
+Inter font: SIL Open Font License (`docs/INTER-OFL.txt`).

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="card_fill">#A61C1E24</color>
+    <color name="card_stroke">#28FFFFFF</color>
+    <color name="amber">#FFC85A</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#96FFFFFF</color>
+    <color name="track">#28FFFFFF</color>
+    <color name="divider">#2DFFFFFF</color>
+    <color name="app_bg">#101114</color>
+    <color name="field_bg">#1C1E24</color>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Glass Clock</string>
+    <string name="widget_name" translatable="false">Glass Clock</string>
+    <string name="widget_description">Frosted-glass clock with weather, next alarm and battery</string>
+
+    <string name="placeholder_temp" translatable="false">--°</string>
+    <string name="placeholder_time" translatable="false">--:--</string>
+    <string name="placeholder_percent" translatable="false">--%</string>
+
+    <string name="label_battery">Battery</string>
+    <string name="label_charging">Charging</string>
+    <string name="label_next_alarm">Next alarm</string>
+    <string name="label_next_alarm_day">Next alarm · %1$s</string>
+    <string name="label_set_location">Set location</string>
+
+    <string name="wx_clear">Clear</string>
+    <string name="wx_mostly_clear">Mostly clear</string>
+    <string name="wx_partly_cloudy">Partly cloudy</string>
+    <string name="wx_overcast">Overcast</string>
+    <string name="wx_fog">Fog</string>
+    <string name="wx_drizzle">Drizzle</string>
+    <string name="wx_rain">Rain</string>
+    <string name="wx_showers">Showers</string>
+    <string name="wx_freezing_rain">Freezing rain</string>
+    <string name="wx_snow">Snow</string>
+    <string name="wx_thunderstorm">Thunderstorm</string>
+    <string name="wx_unknown" translatable="false">—</string>
+
+    <string name="main_title" translatable="false">Glass Clock</string>
+    <string name="main_subtitle">Home-screen widget. No ads, no tracking.</string>
+    <string name="main_add_widget">Add widget to home screen</string>
+    <string name="main_add_unsupported">Your launcher can\'t pin widgets from an app. Long-press the home screen → Widgets → Glass Clock.</string>
+    <string name="main_location">Weather location</string>
+    <string name="main_lat">Latitude (e.g. 48.11)</string>
+    <string name="main_lon">Longitude (e.g. -1.68)</string>
+    <string name="main_save">Save &amp; refresh weather</string>
+    <string name="main_clear">Disable weather</string>
+    <string name="main_saved">Saved. Weather refreshes every 30 min.</string>
+    <string name="main_invalid">Invalid coordinates</string>
+    <string name="main_weather_now">Now: %1$s</string>
+    <string name="main_weather_off">Weather disabled</string>
+    <string name="main_hint">Tip: on HyperOS, set Glass Clock\'s battery saver to \"No restrictions\" (App info → Battery) so the widget keeps refreshing.</string>
+</resources>

@@ -1,0 +1,142 @@
+package com.aizen.glassclock
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.os.BatteryManager
+import android.os.SystemClock
+import android.provider.AlarmClock
+import android.widget.RemoteViews
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.util.Locale
+
+/** Builds the widget's RemoteViews and keeps the cheap periodic refresh armed. */
+object WidgetUpdater {
+
+    const val ACTION_TICK = "com.aizen.glassclock.TICK"
+
+    private const val REQ_TICK = 1
+    private const val REQ_CLOCK = 10
+    private const val REQ_BATTERY = 11
+    private const val REQ_WEATHER = 12
+
+    fun hasWidgets(context: Context): Boolean = ids(context).isNotEmpty()
+
+    fun updateAll(context: Context) {
+        val ids = ids(context)
+        if (ids.isNotEmpty()) update(context, AppWidgetManager.getInstance(context), ids)
+    }
+
+    fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        val views = build(context)
+        ids.forEach { manager.updateAppWidget(it, views) }
+    }
+
+    /** Full widget content; also used for the live preview in [MainActivity]. */
+    fun build(context: Context): RemoteViews {
+        val v = RemoteViews(context.packageName, R.layout.widget_glass_clock)
+
+        // Day progress: minutes since local midnight, out of 1440.
+        val now = LocalTime.now()
+        v.setProgressBar(R.id.day_progress, 1440, now.hour * 60 + now.minute, false)
+
+        bindBattery(context, v)
+        bindAlarm(context, v)
+        bindWeather(context, v)
+
+        v.setOnClickPendingIntent(R.id.clock_area, activityIntent(context, REQ_CLOCK, Intent(AlarmClock.ACTION_SHOW_ALARMS)))
+        v.setOnClickPendingIntent(R.id.alarm_row, activityIntent(context, REQ_CLOCK, Intent(AlarmClock.ACTION_SHOW_ALARMS)))
+        v.setOnClickPendingIntent(R.id.battery_row, activityIntent(context, REQ_BATTERY, Intent(Intent.ACTION_POWER_USAGE_SUMMARY)))
+        v.setOnClickPendingIntent(R.id.weather_row, activityIntent(context, REQ_WEATHER, Intent(context, MainActivity::class.java)))
+        return v
+    }
+
+    private fun bindBattery(context: Context, v: RemoteViews) {
+        val bm = context.getSystemService(BatteryManager::class.java)
+        val level = bm?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
+        val charging = bm?.isCharging == true
+        v.setTextViewText(R.id.battery_value, if (level in 0..100) "$level%" else "--%")
+        v.setTextViewText(
+            R.id.battery_label,
+            context.getString(if (charging) R.string.label_charging else R.string.label_battery)
+        )
+    }
+
+    private fun bindAlarm(context: Context, v: RemoteViews) {
+        val trigger = context.getSystemService(AlarmManager::class.java)?.nextAlarmClock?.triggerTime
+        if (trigger == null) {
+            v.setTextViewText(R.id.alarm_value, "--:--")
+            v.setTextViewText(R.id.alarm_label, context.getString(R.string.label_next_alarm))
+            return
+        }
+        val at = LocalDateTime.ofInstant(Instant.ofEpochMilli(trigger), ZoneId.systemDefault())
+        v.setTextViewText(R.id.alarm_value, at.format(DateTimeFormatter.ofPattern("HH:mm")))
+        // More than 24 h away: say which day, otherwise "07:00" would be misleading.
+        val label = if (trigger - System.currentTimeMillis() > 24L * 3600_000L) {
+            context.getString(
+                R.string.label_next_alarm_day,
+                at.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+            )
+        } else {
+            context.getString(R.string.label_next_alarm)
+        }
+        v.setTextViewText(R.id.alarm_label, label)
+    }
+
+    private fun bindWeather(context: Context, v: RemoteViews) {
+        val wx = Prefs.weather(context)
+        if (!Prefs.hasLocation(context) || wx == null) {
+            v.setTextViewText(R.id.weather_value, "--°")
+            v.setTextViewText(
+                R.id.weather_label,
+                context.getString(if (Prefs.hasLocation(context)) R.string.wx_unknown else R.string.label_set_location)
+            )
+            v.setImageViewResource(R.id.weather_icon, R.drawable.ic_partly)
+            return
+        }
+        v.setTextViewText(R.id.weather_value, "${Math.round(wx.temperature)}°")
+        v.setTextViewText(R.id.weather_label, context.getString(Wmo.label(wx.code)))
+        v.setImageViewResource(R.id.weather_icon, Wmo.icon(wx.code))
+    }
+
+    /**
+     * Inexact, non-wakeup repeating alarm: costs nothing while the screen is off
+     * (it's delivered when the phone wakes up anyway) and needs no exact-alarm permission.
+     */
+    fun scheduleTicks(context: Context) {
+        val am = context.getSystemService(AlarmManager::class.java) ?: return
+        am.setInexactRepeating(
+            AlarmManager.ELAPSED_REALTIME,
+            SystemClock.elapsedRealtime() + AlarmManager.INTERVAL_FIFTEEN_MINUTES,
+            AlarmManager.INTERVAL_FIFTEEN_MINUTES,
+            tickIntent(context)
+        )
+    }
+
+    fun cancelTicks(context: Context) {
+        context.getSystemService(AlarmManager::class.java)?.cancel(tickIntent(context))
+    }
+
+    private fun tickIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, REQ_TICK,
+        Intent(context, GlassClockWidget::class.java).setAction(ACTION_TICK),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    private fun activityIntent(context: Context, req: Int, intent: Intent): PendingIntent =
+        PendingIntent.getActivity(
+            context, req, intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+    private fun ids(context: Context): IntArray = AppWidgetManager.getInstance(context)
+        .getAppWidgetIds(ComponentName(context, GlassClockWidget::class.java))
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Horloge en verre dépoli : météo, prochaine alarme, batterie</string>
+    <string name="label_battery">Batterie</string>
+    <string name="label_charging">En charge</string>
+    <string name="label_next_alarm">Prochaine alarme</string>
+    <string name="label_next_alarm_day">Alarme · %1$s</string>
+    <string name="label_set_location">Définir le lieu</string>
+    <string name="wx_clear">Dégagé</string>
+    <string name="wx_mostly_clear">Plutôt dégagé</string>
+    <string name="wx_partly_cloudy">Partiellement nuageux</string>
+    <string name="wx_overcast">Couvert</string>
+    <string name="wx_fog">Brouillard</string>
+    <string name="wx_drizzle">Bruine</string>
+    <string name="wx_rain">Pluie</string>
+    <string name="wx_showers">Averses</string>
+    <string name="wx_freezing_rain">Pluie verglaçante</string>
+    <string name="wx_snow">Neige</string>
+    <string name="wx_thunderstorm">Orage</string>
+    <string name="main_subtitle">Widget d\'écran d\'accueil. Sans pub, sans pistage.</string>
+    <string name="main_add_widget">Ajouter le widget à l\'accueil</string>
+    <string name="main_add_unsupported">Ton launcher ne permet pas d\'épingler un widget depuis une app. Appui long sur l\'accueil → Widgets → Glass Clock.</string>
+    <string name="main_location">Lieu pour la météo</string>
+    <string name="main_lat">Latitude (ex. 48.11)</string>
+    <string name="main_lon">Longitude (ex. -1.68)</string>
+    <string name="main_save">Enregistrer et rafraîchir</string>
+    <string name="main_clear">Désactiver la météo</string>
+    <string name="main_saved">Enregistré. Météo rafraîchie toutes les 30 min.</string>
+    <string name="main_invalid">Coordonnées invalides</string>
+    <string name="main_weather_now">Actuellement : %1$s</string>
+    <string name="main_weather_off">Météo désactivée</string>
+    <string name="main_hint">Astuce : sur HyperOS, mets l\'économiseur de batterie de Glass Clock sur « Aucune restriction » (Infos appli → Batterie) pour que le widget continue de se rafraîchir.</string>
+</resources>
