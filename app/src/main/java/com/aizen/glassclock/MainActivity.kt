@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Button
@@ -52,6 +53,7 @@ class MainActivity : Activity() {
         if (!Prefs.isAuto(this)) fillFields()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
+        findViewById<Button>(R.id.customize).setOnClickListener { customize() }
         findViewById<Button>(R.id.save).setOnClickListener { saveLocation() }
         findViewById<Button>(R.id.clear).setOnClickListener {
             Prefs.clearLocation(this)
@@ -135,7 +137,8 @@ class MainActivity : Activity() {
     private fun refresh() {
         WidgetUpdater.updateAll(this)
         preview.removeAllViews()
-        val v = WidgetUpdater.build(this).apply(this, preview)
+        val cfg = widgetIds().firstOrNull()?.let { WidgetConfig.load(this, it) } ?: WidgetConfig()
+        val v = WidgetUpdater.build(this, R.layout.widget_glass_clock, cfg).apply(this, preview)
         preview.addView(v, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
@@ -178,6 +181,26 @@ class MainActivity : Activity() {
         WeatherWorker.schedule(this, refreshNow = true)
         Toast.makeText(this, R.string.main_saved, Toast.LENGTH_SHORT).show()
         refresh()
+    }
+
+    private fun widgetIds(): IntArray = AppWidgetManager.getInstance(this)
+        .getAppWidgetIds(ComponentName(this, GlassClockWidget::class.java))
+
+    /** HyperOS may not offer "customize" on long-press, so settings are reachable from here too. */
+    private fun customize() {
+        val ids = widgetIds()
+        when (ids.size) {
+            0 -> Toast.makeText(this, R.string.main_no_widget, Toast.LENGTH_SHORT).show()
+            1 -> openConfig(ids[0])
+            else -> AlertDialog.Builder(this)
+                .setTitle(R.string.main_pick_widget)
+                .setItems(Array(ids.size) { getString(R.string.main_widget_n, it + 1) }) { _, i -> openConfig(ids[i]) }
+                .show()
+        }
+    }
+
+    private fun openConfig(id: Int) {
+        startActivity(Intent(this, ConfigActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
     }
 
     private fun pinWidget() {

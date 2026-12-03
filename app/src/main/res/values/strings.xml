@@ -53,4 +53,12 @@
     <string name="main_bg_later">Not now</string>
     <string name="main_or_manual">Or enter coordinates manually</string>
     <string name="main_version" translatable="false">Glass Clock %1$s</string>
+    <string name="cfg_title">Customize widget</string>
+    <string name="cfg_accent">Accent colour</string>
+    <string name="cfg_opacity">Card opacity · %1$d%%</string>
+    <string name="cfg_done">Done</string>
+    <string name="main_customize">Customize widget</string>
+    <string name="main_no_widget">Add the widget to your home screen first.</string>
+    <string name="main_pick_widget">Which widget?</string>
+    <string name="main_widget_n">Widget %1$d</string>
 </resources>

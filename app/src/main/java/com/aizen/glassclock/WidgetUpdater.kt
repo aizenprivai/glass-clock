@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.BatteryManager
 import android.os.SystemClock
 import android.provider.AlarmClock
@@ -42,19 +43,18 @@ object WidgetUpdater {
     }
 
     fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        val views = responsive(context)
-        ids.forEach { manager.updateAppWidget(it, views) }
+        ids.forEach { manager.updateAppWidget(it, responsive(context, WidgetConfig.load(context, it))) }
     }
 
     /**
      * One layout per size: the launcher picks the largest entry that fits the widget,
      * so resizing switches layouts without any code running.
      */
-    private fun responsive(context: Context): RemoteViews = RemoteViews(
+    private fun responsive(context: Context, cfg: WidgetConfig): RemoteViews = RemoteViews(
         mapOf(
-            SizeF(110f, 100f) to build(context, R.layout.widget_small),   // 2×2
-            SizeF(220f, 40f) to build(context, R.layout.widget_compact),  // 4×1
-            SizeF(250f, 110f) to build(context, R.layout.widget_glass_clock), // 4×2+
+            SizeF(110f, 100f) to build(context, R.layout.widget_small, cfg),   // 2×2
+            SizeF(220f, 40f) to build(context, R.layout.widget_compact, cfg),  // 4×1
+            SizeF(250f, 110f) to build(context, R.layout.widget_glass_clock, cfg), // 4×2+
         )
     )
 
@@ -62,8 +62,13 @@ object WidgetUpdater {
      * Widget content for one layout; also used for the live preview in [MainActivity].
      * Every layout shares the same view ids; actions on ids a layout lacks are skipped.
      */
-    fun build(context: Context, layout: Int = R.layout.widget_glass_clock): RemoteViews {
+    fun build(
+        context: Context,
+        layout: Int = R.layout.widget_glass_clock,
+        cfg: WidgetConfig = WidgetConfig(),
+    ): RemoteViews {
         val v = RemoteViews(context.packageName, layout)
+        style(v, cfg)
 
         // Day progress: minutes since local midnight, out of 1440.
         val now = LocalTime.now()
@@ -79,6 +84,17 @@ object WidgetUpdater {
         v.setOnClickPendingIntent(R.id.weather_row, activityIntent(context, REQ_WEATHER, Intent(context, MainActivity::class.java)))
         return v
     }
+
+    /** Colours from the widget's config, applied through remotable tint setters (API 31). */
+    private fun style(v: RemoteViews, cfg: WidgetConfig) {
+        v.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(cfg.cardColor))
+        val accent = ColorStateList.valueOf(cfg.accentColor)
+        v.setTextColor(R.id.day, cfg.accentColor)
+        v.setColorStateList(R.id.day_progress, "setProgressTintList", accent)
+        for (icon in ICONS) v.setColorStateList(icon, "setImageTintList", accent)
+    }
+
+    private val ICONS = intArrayOf(R.id.weather_icon, R.id.alarm_icon, R.id.battery_icon)
 
     private fun bindBattery(context: Context, v: RemoteViews) {
         val bm = context.getSystemService(BatteryManager::class.java)

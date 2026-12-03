@@ -41,4 +41,12 @@
     <string name="main_bg_go">Continuer</string>
     <string name="main_bg_later">Plus tard</string>
     <string name="main_or_manual">Ou entre des coordonnées à la main</string>
+    <string name="cfg_title">Personnaliser le widget</string>
+    <string name="cfg_accent">Couleur d\'accent</string>
+    <string name="cfg_opacity">Opacité de la carte · %1$d %%</string>
+    <string name="cfg_done">Terminé</string>
+    <string name="main_customize">Personnaliser le widget</string>
+    <string name="main_no_widget">Ajoute d\'abord le widget à l\'écran d\'accueil.</string>
+    <string name="main_pick_widget">Quel widget ?</string>
+    <string name="main_widget_n">Widget %1$d</string>
 </resources>

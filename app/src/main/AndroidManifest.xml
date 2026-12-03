@@ -28,6 +28,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Widget settings: opened by the launcher (long-press → customize) or from MainActivity. -->
+        <activity
+            android:name=".ConfigActivity"
+            android:exported="true"
+            android:label="@string/cfg_title"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <receiver
             android:name=".GlassClockWidget"
             android:exported="true"

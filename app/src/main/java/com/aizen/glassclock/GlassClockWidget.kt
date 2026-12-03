@@ -24,6 +24,10 @@ class GlassClockWidget : AppWidgetProvider() {
         WidgetUpdater.update(context, manager, intArrayOf(id))
     }
 
+    override fun onDeleted(context: Context, ids: IntArray) {
+        ids.forEach { WidgetConfig.delete(context, it) }
+    }
+
     override fun onEnabled(context: Context) {
         WidgetUpdater.scheduleTicks(context)
         WeatherWorker.schedule(context, refreshNow = true)

@@ -8,7 +8,10 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/card_bg"
+    android:background="@drawable/card_fill"
+    android:backgroundTint="@color/card_fill"
+    android:foreground="@drawable/card_stroke"
+    android:foregroundTint="@color/card_stroke"
     android:clipToOutline="true"
     android:padding="18dp">
 

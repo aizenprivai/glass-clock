@@ -2,6 +2,11 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 4.0
+- Per-widget customisation: accent colour (amber, cyan, pink, green, white) and card opacity (40–90 %).
+- Open it from the app ("Customize widget") or, if the launcher supports it, long-press the widget.
+- Card fill and hairline are separate layers, so opacity never changes the outline.
+
 ## 3.2
 - Day bar resets right after midnight (window alarm, no wake-up).
 - "Charging" shows up as soon as the phone is plugged in (charging-constrained job).
