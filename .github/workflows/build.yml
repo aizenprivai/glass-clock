@@ -2,6 +2,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 jobs:
   build:
@@ -15,18 +16,46 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: gradle assembleDebug --no-daemon
-      - name: Rename APK
-        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/glass-clock-${{ github.run_number }}.apk
+
+      # Tag vX.Y = official release; anything else = test build (prerelease).
+      - name: Release metadata
+        id: meta
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            v="${GITHUB_REF_NAME#v}"
+            {
+              echo "official=true"
+              echo "tag=$GITHUB_REF_NAME"
+              echo "name=Glass Clock $v"
+              echo "apk=glass-clock-$v.apk"
+            } >> "$GITHUB_OUTPUT"
+            # Notes = this version's section of CHANGELOG.md
+            awk -v v="$v" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          else
+            {
+              echo "official=false"
+              echo "tag=build-$GITHUB_RUN_NUMBER"
+              echo "name=Test build $GITHUB_RUN_NUMBER"
+              echo "apk=glass-clock-build-$GITHUB_RUN_NUMBER.apk"
+            } >> "$GITHUB_OUTPUT"
+            echo "Test build from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
+          fi
+          [ -s notes.md ] || echo "No changelog entry." > notes.md
+          mv app/build/outputs/apk/debug/app-debug.apk "${{ runner.temp }}/$(grep '^apk=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+
       - uses: actions/upload-artifact@v4
         with:
           name: glass-clock-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: ${{ runner.temp }}/*.apk
+
       - name: Publish release (easy phone download)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: build-${{ github.run_number }}
-          name: Glass Clock build ${{ github.run_number }}
-          make_latest: true
-          files: app/build/outputs/apk/debug/*.apk
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.name }}
+          body_path: notes.md
+          prerelease: ${{ steps.meta.outputs.official != 'true' }}
+          make_latest: ${{ steps.meta.outputs.official == 'true' }}
+          files: ${{ runner.temp }}/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

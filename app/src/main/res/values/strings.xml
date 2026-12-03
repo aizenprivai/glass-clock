@@ -52,4 +52,5 @@
     <string name="main_bg_go">Continue</string>
     <string name="main_bg_later">Not now</string>
     <string name="main_or_manual">Or enter coordinates manually</string>
+    <string name="main_version" translatable="false">Glass Clock %1$s</string>
 </resources>

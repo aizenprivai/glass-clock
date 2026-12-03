@@ -45,6 +45,10 @@ class MainActivity : Activity() {
         auto = findViewById(R.id.auto)
         autoStatus = findViewById(R.id.auto_status)
 
+        findViewById<TextView>(R.id.version).text = getString(
+            R.string.main_version, packageManager.getPackageInfo(packageName, 0).versionName
+        )
+
         if (!Prefs.isAuto(this)) fillFields()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
