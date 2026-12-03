@@ -49,4 +49,22 @@
     <string name="main_no_widget">Ajoute d\'abord le widget à l\'écran d\'accueil.</string>
     <string name="main_pick_widget">Quel widget ?</string>
     <string name="main_widget_n">Widget %1$d</string>
+    <string name="info_weather">Météo</string>
+    <string name="info_alarm">Prochaine alarme</string>
+    <string name="info_battery">Batterie</string>
+    <string name="info_sun">Lever / coucher du soleil</string>
+    <string name="info_calendar">Prochain événement</string>
+    <string name="label_sunrise">Lever du soleil</string>
+    <string name="label_sunset">Coucher du soleil</string>
+    <string name="label_allow_calendar">Autoriser l\'agenda</string>
+    <string name="label_no_events">Aucun événement</string>
+    <string name="cfg_rows">Lignes d\'infos</string>
+    <string name="cfg_row_n">Ligne %1$d</string>
+    <string name="cfg_row_hint">La ligne 1 est aussi affichée en 4×1 et 2×2.</string>
+    <string name="cfg_time">Horloge</string>
+    <string name="cfg_time_system">Système</string>
+    <string name="cfg_time_24">24 h</string>
+    <string name="cfg_time_12">12 h</string>
+    <string name="cfg_date">Format de date</string>
+    <string name="cfg_calendar_denied">Accès à l\'agenda refusé : la ligne le redemandera.</string>
 </resources>

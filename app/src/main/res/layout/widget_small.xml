@@ -76,7 +76,7 @@
             android:progressDrawable="@drawable/progress_amber" />
 
         <include
-            layout="@layout/row_weather"
+            layout="@layout/row_slot1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp" />

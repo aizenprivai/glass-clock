@@ -126,17 +126,17 @@
             android:orientation="vertical">
 
             <include
-                layout="@layout/row_weather"
+                layout="@layout/row_slot1"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
             <include
-                layout="@layout/row_alarm"
+                layout="@layout/row_slot2"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
             <include
-                layout="@layout/row_battery"
+                layout="@layout/row_slot3"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />

@@ -61,4 +61,22 @@
     <string name="main_no_widget">Add the widget to your home screen first.</string>
     <string name="main_pick_widget">Which widget?</string>
     <string name="main_widget_n">Widget %1$d</string>
+    <string name="info_weather">Weather</string>
+    <string name="info_alarm">Next alarm</string>
+    <string name="info_battery">Battery</string>
+    <string name="info_sun">Sunrise / sunset</string>
+    <string name="info_calendar">Next event</string>
+    <string name="label_sunrise">Sunrise</string>
+    <string name="label_sunset">Sunset</string>
+    <string name="label_allow_calendar">Allow calendar</string>
+    <string name="label_no_events">No events</string>
+    <string name="cfg_rows">Info rows</string>
+    <string name="cfg_row_n">Row %1$d</string>
+    <string name="cfg_row_hint">Row 1 is also shown on the 4×1 and 2×2 sizes.</string>
+    <string name="cfg_time">Clock</string>
+    <string name="cfg_time_system">System</string>
+    <string name="cfg_time_24">24 h</string>
+    <string name="cfg_time_12">12 h</string>
+    <string name="cfg_date">Date format</string>
+    <string name="cfg_calendar_denied">Calendar access denied: the row will ask for it.</string>
 </resources>

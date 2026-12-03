@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One info row (icon + value + label), shared by every widget size. -->
+<!-- Info slot 3: icon + value + label; content chosen per widget (InfoRows). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/battery_row"
+    android:id="@+id/slot3_row"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
     <ImageView
-        android:id="@+id/battery_icon"
+        android:id="@+id/slot3_icon"
         android:layout_width="14dp"
         android:layout_height="14dp"
         android:layout_gravity="top"
@@ -23,7 +23,7 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/battery_value"
+            android:id="@+id/slot3_value"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-black"
@@ -34,7 +34,7 @@
             android:textSize="17sp" />
 
         <TextView
-            android:id="@+id/battery_label"
+            android:id="@+id/slot3_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"

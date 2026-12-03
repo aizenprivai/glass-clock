@@ -11,6 +11,7 @@ object Prefs {
     private const val WX_TEMP = "wx_temp"
     private const val WX_CODE = "wx_code"
     private const val WX_TIME = "wx_time"
+    private const val SUN = "sun"
 
     /** Readings older than this are hidden rather than shown as current. */
     private const val MAX_AGE_MS = 6L * 3600_000L
@@ -57,6 +58,14 @@ object Prefs {
             .putLong(WX_TIME, System.currentTimeMillis())
             .apply()
     }
+
+    /** Sunrise/sunset instants (epoch ms) for today and tomorrow, from the last fetch. */
+    fun saveSun(c: Context, times: List<Long>) {
+        sp(c).edit().putString(SUN, times.joinToString(",")).apply()
+    }
+
+    fun sun(c: Context): List<Long> =
+        sp(c).getString(SUN, null)?.split(',')?.mapNotNull { it.toLongOrNull() } ?: emptyList()
 
     /** Time of the last successful fetch, 0 if never. */
     fun lastFetch(c: Context): Long = sp(c).getLong(WX_TIME, 0)

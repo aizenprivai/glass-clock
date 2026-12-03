@@ -8,6 +8,8 @@
          access lets the 30-min refresh follow you when the app is closed. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Only if a widget row is set to "Next event"; asked from the customize screen. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Re-arm the 15-min refresh after a reboot (alarms are wiped). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

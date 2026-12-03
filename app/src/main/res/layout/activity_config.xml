@@ -49,6 +49,63 @@
             android:layout_height="40dp"
             android:layout_marginTop="4dp" />
 
+        <TextView
+            style="@style/ConfigHeader"
+            android:text="@string/cfg_rows" />
+
+        <LinearLayout
+            android:id="@+id/slots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/cfg_row_hint"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/ConfigHeader"
+            android:text="@string/cfg_time" />
+
+        <RadioGroup
+            android:id="@+id/time_format"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/time_system"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_time_system" />
+
+            <RadioButton
+                android:id="@+id/time_24"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_time_24" />
+
+            <RadioButton
+                android:id="@+id/time_12"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_time_12" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/ConfigHeader"
+            android:text="@string/cfg_date" />
+
+        <Spinner
+            android:id="@+id/date_format"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/field_bg"
+            android:paddingHorizontal="12dp" />
+
         <Button
             android:id="@+id/done"
             android:layout_width="match_parent"

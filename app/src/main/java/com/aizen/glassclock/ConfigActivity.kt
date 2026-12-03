@@ -1,16 +1,23 @@
 package com.aizen.glassclock
 
+import android.Manifest
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.RadioGroup
 import android.widget.SeekBar
+import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 
 /**
  * Per-widget settings. Opened by the launcher's "customize" action (reconfigurable widget)
@@ -38,6 +45,8 @@ class ConfigActivity : Activity() {
         cfg = WidgetConfig.load(this, widgetId)
 
         buildSwatches()
+        buildSlots()
+        buildFormats()
 
         findViewById<SeekBar>(R.id.opacity).apply {
             max = WidgetConfig.MAX_OPACITY - WidgetConfig.MIN_OPACITY
@@ -60,6 +69,73 @@ class ConfigActivity : Activity() {
             finish()
         }
         refresh()
+    }
+
+    private fun buildSlots() {
+        val container = findViewById<LinearLayout>(R.id.slots)
+        val names = InfoRows.Type.entries.map { getString(it.title) }
+        val d = resources.displayMetrics.density
+        for (i in 0 until 3) {
+            val label = TextView(this).apply {
+                text = getString(R.string.cfg_row_n, i + 1)
+                setTextColor(getColor(R.color.text_secondary))
+                textSize = 13f
+            }
+            container.addView(label, LinearLayout.LayoutParams(-2, -2).apply { topMargin = (10 * d).toInt() })
+            val spinner = Spinner(this).apply {
+                background = getDrawable(R.drawable.field_bg)
+                adapter = ArrayAdapter(this@ConfigActivity, android.R.layout.simple_spinner_dropdown_item, names)
+                setSelection(cfg.slots[i].ordinal, false)
+                onItemSelectedListener = onPick { pos ->
+                    val type = InfoRows.Type.entries[pos]
+                    if (type != cfg.slots[i]) {
+                        cfg = cfg.copy(slots = cfg.slots.toMutableList().also { it[i] = type })
+                        if (type == InfoRows.Type.CALENDAR && !InfoRows.hasCalendar(this@ConfigActivity)) {
+                            requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR), REQ_CALENDAR)
+                        }
+                        refresh()
+                    }
+                }
+            }
+            container.addView(spinner, LinearLayout.LayoutParams(-1, (48 * d).toInt()).apply { topMargin = (4 * d).toInt() })
+        }
+    }
+
+    private fun buildFormats() {
+        val group = findViewById<RadioGroup>(R.id.time_format)
+        val ids = intArrayOf(R.id.time_system, R.id.time_24, R.id.time_12)
+        group.check(ids[cfg.timeFormat.coerceIn(0, 2)])
+        group.setOnCheckedChangeListener { _, checked ->
+            cfg = cfg.copy(timeFormat = ids.indexOf(checked).coerceAtLeast(0)); refresh()
+        }
+
+        // Each date format shown as today's date in that format.
+        val today = java.time.LocalDate.now()
+        val samples = WidgetConfig.DATE_FORMATS.map {
+            today.format(java.time.format.DateTimeFormatter.ofPattern(it, java.util.Locale.getDefault()))
+        }
+        findViewById<Spinner>(R.id.date_format).apply {
+            adapter = ArrayAdapter(this@ConfigActivity, android.R.layout.simple_spinner_dropdown_item, samples)
+            setSelection(cfg.dateFormat, false)
+            onItemSelectedListener = onPick { pos ->
+                if (pos != cfg.dateFormat) { cfg = cfg.copy(dateFormat = pos); refresh() }
+            }
+        }
+    }
+
+    private fun onPick(f: (Int) -> Unit) = object : AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(p: AdapterView<*>?, v: View?, pos: Int, id: Long) = f(pos)
+        override fun onNothingSelected(p: AdapterView<*>?) {}
+    }
+
+    override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, perms, results)
+        if (code == REQ_CALENDAR) {
+            if (results.firstOrNull() != PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, R.string.cfg_calendar_denied, Toast.LENGTH_LONG).show()
+            }
+            refresh()
+        }
     }
 
     private fun buildSwatches() {
@@ -92,6 +168,10 @@ class ConfigActivity : Activity() {
             WidgetUpdater.build(this, R.layout.widget_glass_clock, cfg).apply(this, preview),
             FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         )
+    }
+
+    private companion object {
+        const val REQ_CALENDAR = 1
     }
 
     private fun resultIntent() = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)

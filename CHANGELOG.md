@@ -2,6 +2,14 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 4.1
+- Choose what each of the 3 rows shows: weather, next alarm, battery, sunrise/sunset, next calendar event.
+  Row 1 is also the row shown on the 4×1 and 2×2 sizes.
+- Next event: timed events from every visible calendar over the next 7 days (asks for calendar access only
+  when you pick it).
+- Sunrise/sunset from Open-Meteo, shows whichever comes next.
+- Clock: system, 24 h or 12 h. Date: 4 formats.
+
 ## 4.0
 - Per-widget customisation: accent colour (amber, cyan, pink, green, white) and card opacity (40–90 %).
 - Open it from the app ("Customize widget") or, if the launcher supports it, long-press the widget.

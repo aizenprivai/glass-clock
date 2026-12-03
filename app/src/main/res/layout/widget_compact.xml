@@ -106,7 +106,7 @@
             android:src="@drawable/divider_line" />
 
         <include
-            layout="@layout/row_weather"
+            layout="@layout/row_slot1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
