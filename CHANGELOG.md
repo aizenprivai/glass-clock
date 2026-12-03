@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 5.0
+- Weather row shows today's low/high: `14°` · `9°/15° · Overcast`.
+- Night icons (moon, partly cloudy night) after sunset.
+- One Open-Meteo request now fetches current, hourly (24 h), daily (7 days) and 15-min rain data,
+  stored as one snapshot for every screen and widget.
+
 ## 4.2
 - Themes per widget: Dark (original), Light (white glass, dark text, deeper accents) and Material You
   (card, text and accent from the wallpaper's system palette).

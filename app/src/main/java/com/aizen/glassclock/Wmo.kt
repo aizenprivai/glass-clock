@@ -17,9 +17,9 @@ object Wmo {
         else -> R.string.wx_unknown
     }
 
-    fun icon(code: Int): Int = when (code) {
-        0, 1 -> R.drawable.ic_sun
-        2 -> R.drawable.ic_partly
+    fun icon(code: Int, isDay: Boolean = true): Int = when (code) {
+        0, 1 -> if (isDay) R.drawable.ic_sun else R.drawable.ic_moon
+        2 -> if (isDay) R.drawable.ic_partly else R.drawable.ic_partly_night
         3 -> R.drawable.ic_cloud
         45, 48 -> R.drawable.ic_fog
         51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> R.drawable.ic_rain

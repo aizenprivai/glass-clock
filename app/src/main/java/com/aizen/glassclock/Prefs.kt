@@ -8,15 +8,11 @@ object Prefs {
     private const val LAT = "lat"
     private const val LON = "lon"
     private const val AUTO = "auto_location"
-    private const val WX_TEMP = "wx_temp"
-    private const val WX_CODE = "wx_code"
     private const val WX_TIME = "wx_time"
-    private const val SUN = "sun"
+    private const val WX_JSON = "wx_json"
 
     /** Readings older than this are hidden rather than shown as current. */
     private const val MAX_AGE_MS = 6L * 3600_000L
-
-    data class Weather(val temperature: Double, val code: Int, val fetchedAt: Long)
 
     private fun sp(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
@@ -51,30 +47,24 @@ object Prefs {
         sp(c).edit().clear().apply()
     }
 
-    fun saveWeather(c: Context, temperature: Double, code: Int) {
-        sp(c).edit()
-            .putLong(WX_TEMP, temperature.toRawBits())
-            .putInt(WX_CODE, code)
-            .putLong(WX_TIME, System.currentTimeMillis())
-            .apply()
+    /** Stores the raw Open-Meteo response; [forecast] parses it on demand. */
+    fun saveForecast(c: Context, json: String) {
+        sp(c).edit().putString(WX_JSON, json).putLong(WX_TIME, System.currentTimeMillis()).apply()
     }
-
-    /** Sunrise/sunset instants (epoch ms) for today and tomorrow, from the last fetch. */
-    fun saveSun(c: Context, times: List<Long>) {
-        sp(c).edit().putString(SUN, times.joinToString(",")).apply()
-    }
-
-    fun sun(c: Context): List<Long> =
-        sp(c).getString(SUN, null)?.split(',')?.mapNotNull { it.toLongOrNull() } ?: emptyList()
 
     /** Time of the last successful fetch, 0 if never. */
     fun lastFetch(c: Context): Long = sp(c).getLong(WX_TIME, 0)
 
-    fun weather(c: Context): Weather? {
+    /** Last forecast, or null if none / older than [MAX_AGE_MS] (then "current" would lie). */
+    fun forecast(c: Context): Forecast? {
         val s = sp(c)
-        if (!s.contains(WX_TIME)) return null
+        val json = s.getString(WX_JSON, null) ?: return null
         val at = s.getLong(WX_TIME, 0)
         if (System.currentTimeMillis() - at > MAX_AGE_MS) return null
-        return Weather(Double.fromBits(s.getLong(WX_TEMP, 0)), s.getInt(WX_CODE, -1), at)
+        return try {
+            Forecast.parse(json, at)
+        } catch (e: Exception) {
+            null
+        }
     }
 }

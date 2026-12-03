@@ -13,7 +13,6 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
@@ -33,9 +32,9 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
             return Result.success()
         }
         return try {
-            val r = withContext(Dispatchers.IO) { fetch(lat, lon) }
-            Prefs.saveWeather(applicationContext, r.temperature, r.code)
-            Prefs.saveSun(applicationContext, r.sun)
+            val body = withContext(Dispatchers.IO) { fetch(lat, lon) }
+            Forecast.parse(body, System.currentTimeMillis()) // reject garbage before storing it
+            Prefs.saveForecast(applicationContext, body)
             WidgetUpdater.updateAll(applicationContext)
             Result.success()
         } catch (e: Exception) {
@@ -44,14 +43,12 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         }
     }
 
-    private class Reading(val temperature: Double, val code: Int, val sun: List<Long>)
-
-    private fun fetch(lat: Double, lon: Double): Reading {
+    private fun fetch(lat: Double, lon: Double): String {
         val url = URL(
             String.format(
                 Locale.US,
-                "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f&current=temperature_2m,weather_code&daily=sunrise,sunset&forecast_days=2&timezone=auto&timeformat=unixtime",
-                lat, lon
+                "https://api.open-meteo.com/v1/forecast?latitude=%.4f&longitude=%.4f&%s",
+                lat, lon, Forecast.QUERY
             )
         )
         val conn = url.openConnection() as HttpURLConnection
@@ -59,21 +56,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
         conn.readTimeout = 10_000
         try {
             if (conn.responseCode != 200) error("HTTP ${conn.responseCode}")
-            val body = conn.inputStream.bufferedReader().use { it.readText() }
-            val json = JSONObject(body)
-            val current = json.getJSONObject("current")
-            // unixtime → instants, independent of the location's timezone
-            val daily = json.optJSONObject("daily")
-            val sun = mutableListOf<Long>()
-            if (daily != null) {
-                val rise = daily.getJSONArray("sunrise")
-                val set = daily.getJSONArray("sunset")
-                for (i in 0 until minOf(rise.length(), set.length())) {
-                    sun += rise.getLong(i) * 1000
-                    sun += set.getLong(i) * 1000
-                }
-            }
-            return Reading(current.getDouble("temperature_2m"), current.getInt("weather_code"), sun)
+            return conn.inputStream.bufferedReader().use { it.readText() }
         } finally {
             conn.disconnect()
         }

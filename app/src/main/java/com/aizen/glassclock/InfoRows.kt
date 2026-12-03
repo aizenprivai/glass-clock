@@ -47,8 +47,8 @@ object InfoRows {
     private fun openApp(c: Context) = Intent(c, MainActivity::class.java)
 
     private fun weather(c: Context): Row {
-        val wx = Prefs.weather(c)
-        if (!Prefs.hasLocation(c) || wx == null) {
+        val f = Prefs.forecast(c)
+        if (!Prefs.hasLocation(c) || f == null) {
             val label = when {
                 Prefs.hasLocation(c) -> R.string.wx_unknown
                 Prefs.isAuto(c) -> R.string.label_locating
@@ -56,7 +56,12 @@ object InfoRows {
             }
             return Row(R.drawable.ic_partly, "--°", c.getString(label), openApp(c))
         }
-        return Row(Wmo.icon(wx.code), "${Math.round(wx.temperature)}°", c.getString(Wmo.label(wx.code)), openApp(c))
+        val cur = f.current
+        val condition = c.getString(Wmo.label(cur.code))
+        // Min/max first: if the label is too long, the ellipsis eats the words, not the numbers.
+        val label = f.today()?.takeIf { !it.min.isNaN() && !it.max.isNaN() }
+            ?.let { "${Math.round(it.min)}°/${Math.round(it.max)}° · $condition" } ?: condition
+        return Row(Wmo.icon(cur.code, cur.isDay), "${Math.round(cur.temperature)}°", label, openApp(c))
     }
 
     private fun alarm(c: Context, cfg: WidgetConfig): Row {
@@ -85,16 +90,13 @@ object InfoRows {
     /** Next sunrise or sunset, whichever comes first, from the last weather fetch. */
     private fun sun(c: Context, cfg: WidgetConfig): Row {
         val now = System.currentTimeMillis()
-        val times = Prefs.sun(c)
-        val i = times.indexOfFirst { it > now }
-        if (i < 0) {
-            return Row(R.drawable.ic_sunrise, "--:--", c.getString(
+        val next = Prefs.forecast(c)?.sunEvents()?.firstOrNull { it.first > now }
+            ?: return Row(R.drawable.ic_sunrise, "--:--", c.getString(
                 if (Prefs.weatherEnabled(c)) R.string.label_sunrise else R.string.label_set_location), openApp(c))
-        }
-        val rise = i % 2 == 0 // list is rise, set, rise, set…
+        val rise = next.second
         return Row(
             if (rise) R.drawable.ic_sunrise else R.drawable.ic_sunset,
-            local(times[i]).format(timeFmt(c, cfg)),
+            local(next.first).format(timeFmt(c, cfg)),
             c.getString(if (rise) R.string.label_sunrise else R.string.label_sunset),
             openApp(c)
         )

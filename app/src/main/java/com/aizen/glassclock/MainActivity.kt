@@ -156,7 +156,7 @@ class MainActivity : Activity() {
             }
         )
 
-        val wx = Prefs.weather(this)
+        val wx = Prefs.forecast(this)?.current
         status.text = when {
             !Prefs.weatherEnabled(this) -> getString(R.string.main_weather_off)
             wx != null -> getString(
