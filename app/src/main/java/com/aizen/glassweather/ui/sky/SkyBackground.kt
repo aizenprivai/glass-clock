@@ -1,11 +1,17 @@
 package com.aizen.glassweather.ui.sky
 
+import android.graphics.RuntimeShader
+import android.os.Build
 import android.provider.Settings
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -16,12 +22,14 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import com.aizen.glassweather.data.Wmo.Sky
 import kotlin.math.PI
 import kotlin.math.floor
@@ -64,6 +72,12 @@ fun SkyBackground(
     val scene = remember(sky, intensity) { Scene.build(sky, intensity) }
     val (top, bottom) = SkyPalette.colors(sky, time)
 
+    // A shader that fails to compile or bind on some GPU falls back to the plain renderer.
+    var shaderBroken by remember { mutableStateOf(false) }
+    if (Build.VERSION.SDK_INT >= 33 && !LocalInspectionMode.current && !shaderBroken) {
+        RealisticSky(sky, time, modifier, intensity, wind, clock, top, bottom) { shaderBroken = true }
+        return
+    }
     Canvas(modifier.clipToBounds()) {
         val t by clock
         drawRect(Brush.verticalGradient(listOf(top, bottom)))
@@ -80,7 +94,70 @@ fun SkyBackground(
         if (scene.fog) drawFog(t)
         if (scene.drops > 0) drawRain(scene, t, wind, night)
         if (scene.flakes > 0) drawSnow(scene, t)
-        if (scene.storm) drawLightning(t)
+        if (scene.storm) drawLightning(t, flash = true)
+    }
+}
+
+/** How each kind of sky looks in the shader: cloud cover/darkness, rain, snow, fog. */
+private class Look(val cover: Float, val dark: Float, val rain: Float, val snow: Float, val fog: Float, val celestial: Float)
+
+private fun look(sky: Sky, intensity: Float) = when (sky) {
+    Sky.CLEAR -> Look(0.12f, 0f, 0f, 0f, 0f, 1f)
+    Sky.PARTLY -> Look(0.45f, 0.05f, 0f, 0f, 0f, 1f)
+    Sky.CLOUDY -> Look(0.85f, 0.3f, 0f, 0f, 0f, 0.35f)
+    Sky.FOG -> Look(0.6f, 0.15f, 0f, 0f, 0.8f, 0.25f)
+    Sky.DRIZZLE -> Look(0.88f, 0.45f, 0.25f + 0.2f * intensity, 0f, 0f, 0.15f)
+    Sky.RAIN -> Look(0.95f, 0.65f, 0.45f + 0.5f * intensity, 0f, 0f, 0.1f)
+    Sky.SNOW -> Look(0.85f, 0.2f, 0f, 0.4f + 0.5f * intensity, 0f, 0.15f)
+    Sky.STORM -> Look(1f, 0.9f, 0.9f, 0f, 0f, 0f)
+}
+
+/** Android 13+: the whole sky is one AGSL shader (see [SKY_SHADER]); the bolt stays a path on top. */
+@RequiresApi(33)
+@Composable
+private fun RealisticSky(
+    sky: Sky, time: SkyTime, modifier: Modifier, intensity: Float, wind: Float,
+    clock: State<Float>, top: Color, bottom: Color, onBroken: () -> Unit,
+) {
+    val shader = remember { runCatching { RuntimeShader(SKY_SHADER) }.getOrNull() }
+    if (shader == null) {
+        LaunchedEffect(Unit) { onBroken() }
+        return
+    }
+    val brush = remember(shader) { ShaderBrush(shader) }
+    val l = remember(sky, intensity) { look(sky, intensity) }
+    Canvas(modifier.clipToBounds()) {
+        val t by clock
+        val night = time.night
+        val sunA = ((0.65f - night) / 0.25f).coerceIn(0f, 1f) * l.celestial
+        val moonA = ((night - 0.45f) / 0.25f).coerceIn(0f, 1f) * l.celestial
+        val sun = sunCenter(time.sun)
+        val moon = moonCenter()
+        val flash = if (sky == Sky.STORM) lightningEnvelope(t) else 0f
+        try {
+            shader.setFloatUniform("res", size.width, size.height)
+            shader.setFloatUniform("time", t)
+            shader.setFloatUniform("night", night)
+            shader.setFloatUniform("golden", time.golden)
+            shader.setFloatUniform("sun", sun.x, sun.y)
+            shader.setFloatUniform("sunVis", sunA)
+            shader.setFloatUniform("moon", moon.x, moon.y)
+            shader.setFloatUniform("moonVis", moonA)
+            shader.setFloatUniform("cover", l.cover)
+            shader.setFloatUniform("dark", l.dark)
+            shader.setFloatUniform("rain", l.rain)
+            shader.setFloatUniform("snow", l.snow)
+            shader.setFloatUniform("fog", l.fog)
+            shader.setFloatUniform("flash", flash)
+            shader.setFloatUniform("wind", (wind / 60f).coerceIn(0f, 1f))
+            shader.setFloatUniform("skyTop", top.red, top.green, top.blue)
+            shader.setFloatUniform("skyBottom", bottom.red, bottom.green, bottom.blue)
+        } catch (e: IllegalArgumentException) {
+            onBroken()
+            return@Canvas
+        }
+        drawRect(brush)
+        if (flash > 0f) drawLightning(t, flash = false)
     }
 }
 
@@ -270,17 +347,22 @@ private fun DrawScope.drawSnow(s: Scene, t: Float) {
 }
 
 /** Double flash every ~7 s, with a bolt whose shape changes each time. */
-private fun DrawScope.drawLightning(t: Float) {
+private fun lightningEnvelope(t: Float): Float {
     val period = 7f
-    val cycle = floor(t / period).toInt()
-    val p = (t / period) - cycle
-    val env = when {
+    val p = (t / period) - floor(t / period)
+    return when {
         p < 0.035f -> 1f - p / 0.035f
         p in 0.08f..0.13f -> 0.7f * (1f - (p - 0.08f) / 0.05f)
         else -> 0f
     }
+}
+
+/** The bolt (and, when [flash], a full-screen flash for the plain renderer). */
+private fun DrawScope.drawLightning(t: Float, flash: Boolean) {
+    val cycle = floor(t / 7f).toInt()
+    val env = lightningEnvelope(t)
     if (env <= 0f) return
-    drawRect(Color.White.copy(alpha = 0.32f * env))
+    if (flash) drawRect(Color.White.copy(alpha = 0.32f * env))
     val r = Random(cycle)
     val path = Path()
     var x = size.width * (0.2f + r.nextFloat() * 0.6f)

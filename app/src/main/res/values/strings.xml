@@ -45,4 +45,11 @@
     <string name="day_uv">UV %1$s</string>
     <string name="day_sun">%1$s – %2$s</string>
     <string name="wx_unknown" translatable="false">—</string>
+    <string name="aqi_short">AQI %1$d</string>
+    <string name="add_city">Add a city</string>
+    <string name="more_options">More options</string>
+    <string name="refresh">Refresh</string>
+    <string name="cities_soon">Saved cities arrive in version 1.2</string>
+    <string name="cond_hi_lo" translatable="false">%1$s  %2$s / %3$s</string>
+    <string name="daily5_title">5-day forecast</string>
 </resources>

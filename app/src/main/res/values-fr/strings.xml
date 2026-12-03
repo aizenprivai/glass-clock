@@ -43,4 +43,10 @@
     <string name="day_wind">Vent %1$s</string>
     <string name="day_uv">UV %1$s</string>
     <string name="day_sun">%1$s – %2$s</string>
+    <string name="aqi_short">IQA %1$d</string>
+    <string name="add_city">Ajouter une ville</string>
+    <string name="more_options">Plus d’options</string>
+    <string name="refresh">Actualiser</string>
+    <string name="cities_soon">Les villes enregistrées arrivent en version 1.2</string>
+    <string name="daily5_title">Prévisions sur 5 jours</string>
 </resources>

@@ -56,7 +56,7 @@ fun GlassCard(
     title: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.glass().padding(16.dp)) {
+    Column(modifier.glass().raindrops(title?.hashCode() ?: 1).padding(16.dp)) {
         if (title != null) {
             Text(title.uppercase(), style = MaterialTheme.typography.labelMedium, color = TextDim)
             androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 10.dp))

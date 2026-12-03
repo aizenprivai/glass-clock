@@ -40,6 +40,23 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.aizen.glassweather.ui.components.LocalRain
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -129,12 +146,24 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
             }
             else -> HorizontalPager(pager, Modifier.fillMaxSize(), key = { pages.getOrNull(it)?.place?.id ?: it }) { i ->
                 pages.getOrNull(i)?.let { p ->
-                    PageContent(p, settings.units, onRefresh = { vm.refresh(p.place, force = true) })
+                    CompositionLocalProvider(LocalRain provides rainOf(p)) {
+                        PageContent(p, settings.units, onRefresh = { vm.refresh(p.place, force = true) }, pageCount = pages.size, pageIndex = i)
+                    }
                 }
             }
         }
 
-        if (pages.size > 1) PageDots(pages.size, pager.currentPage, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 6.dp))
+    }
+}
+
+/** How wet the glass cards look for this page's current weather. */
+private fun rainOf(p: PageState): Float {
+    val code = p.forecast?.current?.code ?: return 0f
+    return when (Wmo.sky(code)) {
+        Wmo.Sky.DRIZZLE -> 0.35f
+        Wmo.Sky.RAIN -> 0.55f + 0.45f * Wmo.intensity(code)
+        Wmo.Sky.STORM -> 1f
+        else -> 0f
     }
 }
 
@@ -153,7 +182,7 @@ private data class SkyKey(val sky: Wmo.Sky, val time: SkyTime, val intensity: Fl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PageContent(p: PageState, units: Units, onRefresh: () -> Unit) {
+internal fun PageContent(p: PageState, units: Units, onRefresh: () -> Unit, pageCount: Int = 1, pageIndex: Int = 0) {
     val context = LocalContext.current
     val system24 = remember { DateFormat.is24HourFormat(context) }
     val f = p.forecast
@@ -184,14 +213,15 @@ internal fun PageContent(p: PageState, units: Units, onRefresh: () -> Unit) {
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
                     start = 16.dp, end = 16.dp,
-                    top = insets.calculateTopPadding() + 24.dp,
+                    top = insets.calculateTopPadding() + 4.dp,
                     bottom = nav.calculateBottomPadding() + 24.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                item(key = "hero") { Hero(p, name, units, list) }
+                item(key = "hero") { Hero(p, name, units, list, pageCount, pageIndex, onRefresh) }
+                item(key = "daily5") { DailyCard(f, units, system24, Modifier.appear(0), days = 5) }
                 item(key = "hourly") { HourlyCard(f, units, system24, Modifier.appear(0)) }
-                item(key = "daily") { DailyCard(f, units, system24, Modifier.appear(1)) }
+                item(key = "daily") { DailyCard(f, units, system24, Modifier.appear(2)) }
                 item(key = "credit") {
                     Text(stringResource(R.string.credit), style = MaterialTheme.typography.bodySmall, color = TextFaint,
                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
@@ -218,9 +248,16 @@ internal fun PageContent(p: PageState, units: Units, onRefresh: () -> Unit) {
     }
 }
 
-/** Place, big temperature (counts up), condition; fades and shrinks as the list scrolls. */
+/**
+ * HyperOS-style hero over the sky: actions top-right, a huge ultra-thin temperature that fades
+ * towards its base, then the place (with page dots), condition with high/low and the air-quality
+ * pill. Lags, fades and shrinks a little as the list scrolls.
+ */
 @Composable
-private fun Hero(p: PageState, name: String, units: Units, list: LazyListState) {
+private fun Hero(
+    p: PageState, name: String, units: Units, list: LazyListState,
+    pageCount: Int, pageIndex: Int, onRefresh: () -> Unit,
+) {
     val f = p.forecast ?: return
     val context = LocalContext.current
     val target = Math.round(units.tempValue(f.current.temperature)).toInt()
@@ -230,39 +267,122 @@ private fun Hero(p: PageState, name: String, units: Units, list: LazyListState) 
         if (reduce) counter.snapTo(target.toFloat()) else counter.animateTo(target.toFloat(), tween(1100, easing = FastOutSlowInEasing))
     }
     val today = f.today()
+    val screenH = LocalConfiguration.current.screenHeightDp.dp
     Column(
-        Modifier.fillMaxWidth().padding(bottom = 8.dp).graphicsLayer {
-            // Parallax: the hero lags, fades and shrinks a little while scrolling.
+        Modifier.fillMaxWidth().height(screenH * 0.56f).graphicsLayer {
             val off = if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else size.height
             val k = (off / size.height.coerceAtLeast(1f)).coerceIn(0f, 1f)
             translationY = off * 0.45f
             alpha = 1f - k
-            scaleX = 1f - 0.08f * k
-            scaleY = 1f - 0.08f * k
         },
-        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (p.place.isCurrent) Text("➤ ", color = Amber, style = MaterialTheme.typography.titleMedium)
-            Text(name, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+        TopActions(onRefresh)
+        Spacer(Modifier.height(screenH * 0.06f))
+        Row(Modifier.padding(start = 4.dp)) {
+            val tempStyle = MaterialTheme.typography.displayLarge.copy(
+                fontSize = 148.sp, letterSpacing = (-8).sp, lineHeight = 148.sp,
+                brush = Brush.verticalGradient(listOf(Color.White, Color.White.copy(alpha = 0.92f), Color.White.copy(alpha = 0.45f))),
+                shadow = Shadow(Color(0x33000000), Offset(0f, 6f), 24f),
+            )
+            Text("${Math.round(counter.value)}", style = tempStyle)
+            Text("°", style = tempStyle.copy(fontSize = 64.sp, lineHeight = 64.sp), modifier = Modifier.padding(top = 18.dp))
         }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 8.dp)) {
+            Text(name, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Medium, shadow = SoftShadow), color = Color.White, maxLines = 1)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 9.dp, top = 6.dp)) {
+            if (p.place.isCurrent) {
+                LocationArrow(Modifier.size(10.dp))
+                Spacer(Modifier.size(6.dp))
+            }
+            if (pageCount > 1) PageDots(pageCount, pageIndex, Modifier)
+        }
+        Spacer(Modifier.height(12.dp))
+        val cond = stringResource(Wmo.label(f.current.code))
+        Text(
+            if (today != null) stringResource(R.string.cond_hi_lo, cond, units.temp(today.max), units.temp(today.min)) else cond,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Normal, shadow = SoftShadow),
+            color = Color.White, modifier = Modifier.padding(start = 8.dp),
+        )
+        p.air?.aqi?.let { aqi ->
+            Spacer(Modifier.height(12.dp))
+            AqiPill(aqi, Modifier.padding(start = 6.dp))
+        }
+        Spacer(Modifier.weight(1f))
         Text(
             if (p.failed) stringResource(R.string.offline)
-            else stringResource(R.string.updated_ago, Format.ago(context, f.fetchedAt)),
-            style = MaterialTheme.typography.bodySmall, color = if (p.failed) Amber else TextDim,
+            else stringResource(R.string.updated_ago, Format.ago(context, f.fetchedAt)) + " · " +
+                stringResource(R.string.feels_like, units.temp(f.current.apparent)),
+            style = MaterialTheme.typography.bodySmall.copy(shadow = SoftShadow), color = if (p.failed) Amber else TextDim,
+            modifier = Modifier.padding(start = 8.dp, bottom = 6.dp),
         )
-        Spacer(Modifier.height(10.dp))
-        WeatherIcon(f.current.code, f.current.isDay, 84.dp, animated = true)
-        Text("${Math.round(counter.value)}°", style = MaterialTheme.typography.displayLarge, color = Color.White)
-        Text(stringResource(Wmo.label(f.current.code)), style = MaterialTheme.typography.titleLarge, color = Color.White)
-        Spacer(Modifier.height(4.dp))
-        if (today != null) {
-            Text(stringResource(R.string.hi_lo, units.temp(today.max), units.temp(today.min)),
-                style = MaterialTheme.typography.bodyLarge, color = TextDim)
+    }
+}
+
+private val SoftShadow = Shadow(Color(0x40000000), Offset(0f, 2f), 8f)
+
+@Composable
+private fun TopActions(onRefresh: () -> Unit) {
+    val context = LocalContext.current
+    var menu by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        IconButton(onClick = {
+            android.widget.Toast.makeText(context, R.string.cities_soon, android.widget.Toast.LENGTH_SHORT).show()
+        }) { Icon(Icons.Rounded.Add, stringResource(R.string.add_city), tint = Color.White, modifier = Modifier.size(28.dp)) }
+        Box {
+            IconButton(onClick = { menu = true }) {
+                Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options), tint = Color.White, modifier = Modifier.size(26.dp))
+            }
+            DropdownMenu(menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.refresh)) }, onClick = { menu = false; onRefresh() })
+            }
         }
-        Text(stringResource(R.string.feels_like, units.temp(f.current.apparent)),
-            style = MaterialTheme.typography.bodyLarge, color = TextDim)
-        Spacer(Modifier.height(18.dp))
+    }
+}
+
+/** Translucent capsule "AQI 24" with a leaf tinted by the air-quality level. */
+@Composable
+private fun AqiPill(aqi: Int, modifier: Modifier) {
+    val level = com.aizen.glassweather.data.AirQuality.level(aqi)
+    val tint = listOf(Color(0xFF7BE495), Color(0xFFB8E06A), Color(0xFFFFD66B), Color(0xFFFFA062), Color(0xFFFF6B6B), Color(0xFFC77DFF))
+        .getOrElse(level) { Color(0xFFC77DFF) }
+    Row(
+        modifier.clip(CircleShape).background(Color(0x33FFFFFF)).padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Leaf(tint, Modifier.size(14.dp))
+        Spacer(Modifier.size(6.dp))
+        Text(stringResource(R.string.aqi_short, aqi), style = MaterialTheme.typography.labelLarge, color = Color.White)
+    }
+}
+
+@Composable
+private fun Leaf(color: Color, modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w * 0.15f, h * 0.9f)
+            cubicTo(w * 0.05f, h * 0.35f, w * 0.45f, h * 0.05f, w * 0.95f, h * 0.05f)
+            cubicTo(w * 0.95f, h * 0.55f, w * 0.65f, h * 0.95f, w * 0.15f, h * 0.9f)
+            close()
+        }
+        drawPath(path, color)
+        drawLine(Color(0x99000000), androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.9f),
+            androidx.compose.ui.geometry.Offset(w * 0.7f, h * 0.35f), strokeWidth = w * 0.08f)
+    }
+}
+
+/** Small navigation arrow shown when the page is the current location. */
+@Composable
+private fun LocationArrow(modifier: Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w, 0f); lineTo(w * 0.55f, h); lineTo(w * 0.45f, h * 0.55f); lineTo(0f, h * 0.45f); close()
+        }
+        drawPath(path, Color.White)
     }
 }
 

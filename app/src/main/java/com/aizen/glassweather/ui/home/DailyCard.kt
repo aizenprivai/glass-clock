@@ -61,17 +61,18 @@ import kotlinx.coroutines.delay
  * Tapping a day unfolds its details.
  */
 @Composable
-fun DailyCard(f: Forecast, units: Units, system24h: Boolean, modifier: Modifier = Modifier) {
-    val days = f.daily.filter { !it.min.isNaN() && !it.max.isNaN() }
+fun DailyCard(f: Forecast, units: Units, system24h: Boolean, modifier: Modifier = Modifier, days: Int = 16) {
+    val count = days
+    val days = f.daily.filter { !it.min.isNaN() && !it.max.isNaN() && !it.date.isBefore(LocalDate.now(f.zone)) }.take(count)
     if (days.isEmpty()) return
     val gMin = days.minOf { it.min }
     val gMax = days.maxOf { it.max }
     val today = LocalDate.now(f.zone)
     val context = LocalContext.current
     val timeFmt = remember(units, system24h) { units.timeFormatter(system24h) }
-    GlassCard(modifier, title = stringResource(R.string.daily_title)) {
+    GlassCard(modifier, title = if (count <= 5) stringResource(R.string.daily5_title) else stringResource(R.string.daily_title)) {
         days.forEachIndexed { i, d ->
-            var open by rememberSaveable(d.date.toString()) { mutableStateOf(false) }
+            var open by rememberSaveable(d.date.toString() + count) { mutableStateOf(false) }
             Column(Modifier.fillMaxWidth().clickable { open = !open }) {
                 Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(Format.dayLabel(context, d.date, today), style = MaterialTheme.typography.bodyLarge,
