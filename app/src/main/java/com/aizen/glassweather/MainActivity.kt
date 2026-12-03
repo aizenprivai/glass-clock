@@ -1,6 +1,7 @@
 package com.aizen.glassweather
 
 import android.graphics.Color
+import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
@@ -20,6 +21,8 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +33,7 @@ import com.aizen.glassweather.ui.LocalAnimatedScope
 import com.aizen.glassweather.ui.LocalNav
 import com.aizen.glassweather.ui.LocalSharedScope
 import com.aizen.glassweather.ui.day.DayScreen
+import com.aizen.glassweather.ui.settings.SettingsScreen
 import com.aizen.glassweather.ui.Nav
 import com.aizen.glassweather.ui.Screen
 import com.aizen.glassweather.ui.cities.CitiesScreen
@@ -39,16 +43,26 @@ import com.aizen.glassweather.ui.theme.LocalReduceMotion
 
 /** Single activity; everything is Compose. The sky goes edge to edge under the system bars. */
 class MainActivity : ComponentActivity() {
+    /** Page asked for by a notification tap (consumed by [AppRoot]). */
+    private val openPlace = mutableStateOf<String?>(null)
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(com.aizen.glassweather.work.Schedules.EXTRA_PLACE)?.let { openPlace.value = it }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         super.onCreate(savedInstanceState)
+        com.aizen.glassweather.work.Schedules.sync(this)
+        openPlace.value = intent?.getStringExtra(com.aizen.glassweather.work.Schedules.EXTRA_PLACE)
         val reduce = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         setContent {
             GlassWeatherTheme {
-                CompositionLocalProvider(LocalReduceMotion provides reduce) { AppRoot() }
+                CompositionLocalProvider(LocalReduceMotion provides reduce) { AppRoot(openPlace) }
             }
         }
     }
@@ -61,7 +75,7 @@ class MainActivity : ComponentActivity() {
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-private fun AppRoot() {
+private fun AppRoot(openPlace: MutableState<String?> = mutableStateOf(null)) {
     var screen by rememberSaveable(stateSaver = ScreenSaver) { mutableStateOf<Screen>(Screen.Home) }
     var jumpTo by rememberSaveable { mutableStateOf<String?>(null) }
     // The page that was showing, so coming back from the city list lands on it again.
@@ -70,6 +84,10 @@ private fun AppRoot() {
     val holder = rememberSaveableStateHolder()
     fun back() { jumpTo = lastPage; screen = Screen.Home }
     BackHandler(enabled = screen != Screen.Home) { back() }
+    // A notification was tapped: show that place's page.
+    LaunchedEffect(openPlace.value) {
+        openPlace.value?.let { id -> jumpTo = id; screen = Screen.Home; openPlace.value = null }
+    }
     CompositionLocalProvider(LocalNav provides nav) {
         SharedTransitionLayout {
             CompositionLocalProvider(LocalSharedScope provides this) {
@@ -83,7 +101,7 @@ private fun AppRoot() {
                             (fadeIn(tween(350)) + if (enter) slideInVertically(tween(450)) { it / 12 } else fadeIn(tween(0))) togetherWith
                                 fadeOut(tween(250))
                         } else {
-                            val forward = targetState is Screen.Cities
+                            val forward = targetState != Screen.Home
                             (slideInHorizontally(tween(380)) { w -> if (forward) w else -w / 4 } + fadeIn(tween(380))) togetherWith
                                 (slideOutHorizontally(tween(380)) { w -> if (forward) -w / 4 else w } + fadeOut(tween(300)))
                         }
@@ -101,6 +119,7 @@ private fun AppRoot() {
                                 onPick = { id -> jumpTo = id; screen = Screen.Home },
                             )
                             is Screen.Day -> DayScreen(s, onBack = { back() })
+                            Screen.Settings -> SettingsScreen(onBack = { back() })
                         }
                     }
                 }
@@ -109,11 +128,12 @@ private fun AppRoot() {
     }
 }
 
-/** Screens saved as text: "h", "c0"/"c1", "d|placeId|date|src". */
+/** Screens saved as text: "h", "s", "c0"/"c1", "d|placeId|date|src". */
 private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, String>(
     save = {
         when (it) {
             Screen.Home -> "h"
+            Screen.Settings -> "s"
             is Screen.Cities -> if (it.search) "c1" else "c0"
             is Screen.Day -> "d|${it.placeId}|${it.date}|${it.src}"
         }
@@ -122,6 +142,7 @@ private val ScreenSaver = androidx.compose.runtime.saveable.Saver<Screen, String
         when {
             it == "c0" -> Screen.Cities(false)
             it == "c1" -> Screen.Cities(true)
+            it == "s" -> Screen.Settings
             it.startsWith("d|") -> it.split("|").let { p ->
                 if (p.size >= 4) Screen.Day(p.subList(1, p.size - 2).joinToString("|"), p[p.size - 2], p.last().toIntOrNull() ?: 16) else Screen.Home
             }

@@ -11,6 +11,11 @@ data class Settings(
     val useLocation: Boolean = true,
     val rainAlert: Boolean = false,
     val morningSummary: Boolean = false,
+    /** Time of the morning summary (local). */
+    val morningHour: Int = 7,
+    val morningMinute: Int = 0,
+    /** Look for a newer release when the app opens. */
+    val updateCheck: Boolean = true,
     /** Ambient sky animations (can be turned off; also off when the system removes animations). */
     val animations: Boolean = true,
 )
@@ -46,6 +51,9 @@ object SettingsStore {
             useLocation = p.getBoolean("location", true),
             rainAlert = p.getBoolean("rain_alert", false),
             morningSummary = p.getBoolean("morning", false),
+            morningHour = p.getInt("morning_h", 7).coerceIn(0, 23),
+            morningMinute = p.getInt("morning_m", 0).coerceIn(0, 59),
+            updateCheck = p.getBoolean("update_check", true),
             animations = p.getBoolean("animations", true),
         )
     }
@@ -60,6 +68,9 @@ object SettingsStore {
             putBoolean("location", s.useLocation)
             putBoolean("rain_alert", s.rainAlert)
             putBoolean("morning", s.morningSummary)
+            putInt("morning_h", s.morningHour)
+            putInt("morning_m", s.morningMinute)
+            putBoolean("update_check", s.updateCheck)
             putBoolean("animations", s.animations)
         }.apply()
     }

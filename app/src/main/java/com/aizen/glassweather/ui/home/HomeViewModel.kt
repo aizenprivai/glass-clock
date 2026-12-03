@@ -8,6 +8,7 @@ import com.aizen.glassweather.data.Forecast
 import com.aizen.glassweather.data.Locator
 import com.aizen.glassweather.data.Place
 import com.aizen.glassweather.data.Repository
+import com.aizen.glassweather.data.UpdateCheck
 import com.aizen.glassweather.data.SettingsStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -49,6 +50,11 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     private val locating = MutableStateFlow(false)
     private val pageData = MutableStateFlow<Map<String, PageState>>(emptyMap())
 
+    private val _update = MutableStateFlow<UpdateCheck.Update?>(null)
+    /** A newer release to offer (not dismissed), or null. */
+    val update: StateFlow<UpdateCheck.Update?> = _update
+    private val versionCode = runCatching { app.packageManager.getPackageInfo(app.packageName, 0).longVersionCode }.getOrDefault(Long.MAX_VALUE)
+
     init {
         viewModelScope.launch {
             combine(
@@ -63,6 +69,7 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             }.collect { _state.value = it }
         }
         refreshAll(force = false)
+        checkUpdate()
         // Cities added from the city list get their weather right away.
         viewModelScope.launch {
             repo.saved.drop(1).collect { list -> list.filter { it.id !in pageData.value }.forEach { refresh(it, false) } }
@@ -77,6 +84,21 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
     ): List<Place> = buildList {
         if (useLocation && perm && cur != null) add(cur)
         addAll(saved)
+    }
+
+    /** At most every 6 h, when the app opens; silent offline. */
+    fun checkUpdate() {
+        val app = getApplication<Application>()
+        if (!SettingsStore.current(app).updateCheck) return
+        viewModelScope.launch {
+            val u = UpdateCheck.check(app, versionCode)
+            _update.value = u?.takeIf { it.code > UpdateCheck.dismissed(app) }
+        }
+    }
+
+    fun dismissUpdate() {
+        _update.value?.let { UpdateCheck.dismiss(getApplication(), it.code) }
+        _update.value = null
     }
 
     fun onPermissionChanged() {

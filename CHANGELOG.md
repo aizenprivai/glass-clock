@@ -3,6 +3,20 @@
 Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
 section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
+## 1.6
+- Settings screen (⋮ → Settings): units for temperature, wind, precipitation, pressure and time
+  format; sky animations; current location; notifications; updates; credits.
+- Rain notification (opt-in): a heads-up about 30 min before rain starts, once per shower, with
+  the amount expected in the first hour. Checked every ~30 min in the background.
+- Morning summary (opt-in) at the time you choose (7:00 by default): condition, low → high, rain,
+  and the wind when it's strong.
+- Both follow your last known position (updated when you open the app), or your first city; no
+  background location. Tapping one opens that place's page. The notification permission is asked
+  only when you turn one on. HyperOS may delay them unless the app's battery saver is set to
+  "No restrictions" (shortcut in Settings).
+- Update check when the app opens (at most every 6 h, can be turned off): a banner offers the new
+  version's APK; "Check now" in Settings.
+
 ## 1.5
 - Day detail. Tap a day in the 5-day or 16-day card: its icon, name and temperature bar fly into
   the header of a full-screen page for that day (sky photo of its weather).

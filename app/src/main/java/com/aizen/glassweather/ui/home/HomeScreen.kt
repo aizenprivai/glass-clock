@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -175,6 +176,31 @@ fun HomeScreen(vm: HomeViewModel = viewModel(), jumpTo: String? = null, onJumped
             }
         }
 
+        val update by vm.update.collectAsStateWithLifecycle()
+        AnimatedVisibility(
+            update != null, Modifier.align(Alignment.BottomCenter),
+            enter = slideInVertically { it } + fadeIn(), exit = slideOutVertically { it } + fadeOut(),
+        ) {
+            update?.let { u ->
+                UpdateBanner(u.version,
+                    onDownload = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) },
+                    onLater = { vm.dismissUpdate() })
+            }
+        }
+    }
+}
+
+/** "Glass Weather 1.7 is available" over the bottom of the home screen. */
+@Composable
+internal fun UpdateBanner(version: String, onDownload: () -> Unit, onLater: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp).glass().padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.update_available, version), style = MaterialTheme.typography.bodyMedium,
+            color = Color.White, modifier = Modifier.weight(1f))
+        androidx.compose.material3.TextButton(onClick = onLater) { Text(stringResource(R.string.update_later), color = TextDim) }
+        androidx.compose.material3.TextButton(onClick = onDownload) { Text(stringResource(R.string.update_download), color = Amber) }
     }
 }
 
@@ -360,6 +386,7 @@ private fun TopActions(onRefresh: () -> Unit) {
             }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.manage_cities)) }, onClick = { menu = false; nav.open(Screen.Cities(search = false)) })
+                DropdownMenuItem(text = { Text(stringResource(R.string.settings)) }, onClick = { menu = false; nav.open(Screen.Settings) })
                 DropdownMenuItem(text = { Text(stringResource(R.string.refresh)) }, onClick = { menu = false; onRefresh() })
             }
         }

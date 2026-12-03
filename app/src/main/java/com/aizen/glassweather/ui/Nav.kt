@@ -13,6 +13,7 @@ sealed interface Screen {
     data object Home : Screen
     /** City list; [search] opens with the search field focused (the "+" button). */
     data class Cities(val search: Boolean) : Screen
+    data object Settings : Screen
     /** One day of one place; [src] is the day count of the card it was opened from (shared-element key). */
     data class Day(val placeId: String, val date: String, val src: Int) : Screen
 }

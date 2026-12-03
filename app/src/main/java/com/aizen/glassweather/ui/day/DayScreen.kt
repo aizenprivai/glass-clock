@@ -294,7 +294,7 @@ private fun Tabs(tab: Tab, onTab: (Tab) -> Unit) {
     val pos by animateFloatAsState(tab.ordinal.toFloat(), spring(dampingRatio = 0.75f, stiffness = 500f), label = "tab")
     BoxWithConstraints(Modifier.fillMaxWidth().height(38.dp).clip(RoundedCornerShape(19.dp)).background(Color(0x1FFFFFFF))) {
         val w = maxWidth / 4
-        Box(Modifier.offset(x = w * pos).width(w).fillMaxHeight().padding(3.dp).clip(RoundedCornerShape(16.dp)).background(Color(0x40FFFFFF)))
+        Box(Modifier.offset { androidx.compose.ui.unit.IntOffset((w * pos).roundToPx(), 0) }.width(w).fillMaxHeight().padding(3.dp).clip(RoundedCornerShape(16.dp)).background(Color(0x40FFFFFF)))
         Row(Modifier.fillMaxSize()) {
             names.forEachIndexed { i, res ->
                 val on = i == tab.ordinal

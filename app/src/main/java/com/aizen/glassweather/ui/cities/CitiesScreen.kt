@@ -1,8 +1,5 @@
 package com.aizen.glassweather.ui.cities
 
-import android.Manifest
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -88,7 +85,6 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.aizen.glassweather.R
-import com.aizen.glassweather.data.Locator
 import com.aizen.glassweather.data.Place
 import com.aizen.glassweather.data.Repository
 import com.aizen.glassweather.data.SettingsStore
@@ -117,16 +113,11 @@ fun CitiesScreen(search: Boolean, onBack: () -> Unit, onPick: (placeId: String) 
     val saved by vm.saved.collectAsStateWithLifecycle()
     val s by vm.search.collectAsStateWithLifecycle()
     val settings by SettingsStore.get(context).collectAsStateWithLifecycle()
-    val askLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) SettingsStore.update(context) { it.copy(useLocation = true) }
-    }
+    val toggleLocation = com.aizen.glassweather.ui.rememberLocationToggle()
     val current = remember { Repository.get(context).lastCurrent() }
     CitiesContent(
         search, onBack, onPick, saved, s, settings.useLocation, current,
-        onToggleLocation = { on ->
-            if (on && !Locator.hasPermission(context)) askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-            else SettingsStore.update(context) { it.copy(useLocation = on) }
-        },
+        onToggleLocation = toggleLocation,
         units = settings.units, actions = vm,
     )
 }
