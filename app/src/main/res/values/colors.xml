@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="card_fill">#A61C1E24</color>
+    <color name="card_fill">#A623262E</color>
     <color name="card_stroke">#28FFFFFF</color>
     <color name="amber">#FFC85A</color>
     <color name="text_primary">#FFFFFF</color>

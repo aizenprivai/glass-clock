@@ -11,8 +11,8 @@ android {
         applicationId = "com.aizen.glassclock"
         minSdk = 31
         targetSdk = 35
-        versionCode = 602  // X*100 + Y
-        versionName = "6.2"
+        versionCode = 603  // X*100 + Y
+        versionName = "6.3"
     }
 
     // Fixed key, committed on purpose (public debug-style key, password "android"): every CI run

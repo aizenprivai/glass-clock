@@ -58,6 +58,7 @@ class WeatherWidget : AppWidgetProvider() {
             val p = cfg.palette(c)
             v.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(p.card))
             v.setColorStateList(R.id.widget_root, "setForegroundTintList", ColorStateList.valueOf(p.stroke))
+            v.setInt(R.id.glass, "setImageAlpha", p.glass)
             v.setTextColor(R.id.ww_temp, p.primary)
             v.setTextColor(R.id.ww_condition, p.accent)
             v.setTextColor(R.id.ww_range, p.secondary)

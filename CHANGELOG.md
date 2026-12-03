@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 6.3
+- Stylised "liquid glass" card on every widget: specular sheen at the top, luminous edge lit
+  from the top-left (with a faint back-light), soft inner glow and a gentle shadow towards the
+  bottom. Slightly lighter dark tint. Nothing to configure; subtler on the light theme.
+- Real blur of the wallpaper behind the card is still impossible in a widget (RemoteViews).
+
 ## 6.2
 - Optimised release build (R8 + resource shrinking): the APK drops from ~6.5 MB to ~1.1 MB.
 - Still signed with the same key, so it installs over every previous version (no uninstall).

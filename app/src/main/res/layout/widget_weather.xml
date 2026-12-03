@@ -8,10 +8,19 @@
     android:backgroundTint="@color/card_fill"
     android:clipToOutline="true"
     android:foreground="@drawable/card_stroke"
-    android:foregroundTint="@color/card_stroke"
-    android:padding="16dp">
+    android:foregroundTint="@color/card_stroke">
+
+    <!-- Glass sheen, edge light and inner shadow (drawable/glass_overlay.xml). -->
+    <ImageView
+        android:id="@+id/glass"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/glass_overlay" />
 
     <LinearLayout
+        android:padding="16dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
