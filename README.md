@@ -12,6 +12,7 @@ Native Android home-screen widget: a frosted-glass clock card (4×2). Free, no K
 - **Weather** (optional): Open-Meteo, no API key, every 30 min via WorkManager. Location is either automatic
   (coarse network/GPS fix via the platform `LocationManager`, no Play Services) or lat/lon typed in the app.
   Grant location *All the time* so it follows you while the app is closed; otherwise it updates when you open the app.
+- **Glass Weather** widget (2×2): now, today's range, next 3 hours.
 - **Taps**: time/alarm → clock app, battery → battery usage, weather → app settings.
 
 ## Install

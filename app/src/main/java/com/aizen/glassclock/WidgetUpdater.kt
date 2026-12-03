@@ -28,11 +28,26 @@ object WidgetUpdater {
     private const val REQ_CLOCK = 10
     private const val REQ_SLOT = 20
 
-    fun hasWidgets(context: Context): Boolean = ids(context).isNotEmpty()
+    /** Any of our widgets (clock or weather) on a home screen? */
+    fun hasWidgets(context: Context): Boolean =
+        ids(context).isNotEmpty() || WeatherWidget.ids(context).isNotEmpty()
 
+    /** Redraws every widget of both kinds. */
     fun updateAll(context: Context) {
         val ids = ids(context)
         if (ids.isNotEmpty()) update(context, AppWidgetManager.getInstance(context), ids)
+        WeatherWidget.updateAll(context)
+    }
+
+    /** Look of the first clock widget, borrowed by the weather widget so both match. */
+    fun firstClockConfig(context: Context): WidgetConfig =
+        ids(context).firstOrNull()?.let { WidgetConfig.load(context, it) } ?: WidgetConfig()
+
+    /** Called when the last widget of one kind goes: stop background work only if none are left. */
+    fun stopIfNoWidgets(context: Context) {
+        if (hasWidgets(context)) return
+        cancelTicks(context)
+        WeatherWorker.cancel(context)
     }
 
     fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {

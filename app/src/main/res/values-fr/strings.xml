@@ -89,4 +89,6 @@
     <string name="main_rain_alert">Alerte pluie</string>
     <string name="main_rain_alert_desc">Te prévient quand la pluie arrive dans ~30 min. Désactivée par défaut.</string>
     <string name="main_rain_denied">Les notifications sont bloquées pour Glass Clock.</string>
+    <string name="ww_name">Glass Météo</string>
+    <string name="ww_description">Météo actuelle, mini/maxi du jour et les 3 prochaines heures</string>
 </resources>

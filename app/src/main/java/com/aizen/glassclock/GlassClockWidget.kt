@@ -34,9 +34,8 @@ class GlassClockWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        // Last widget removed: stop every background wake-up.
-        WidgetUpdater.cancelTicks(context)
-        WeatherWorker.cancel(context)
+        // Last clock removed: stop background wake-ups unless a weather widget still needs them.
+        WidgetUpdater.stopIfNoWidgets(context)
     }
 
     override fun onReceive(context: Context, intent: Intent) {

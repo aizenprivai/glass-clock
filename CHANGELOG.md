@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 6.0
+- New widget: **Glass Weather** (2×2): temperature, condition (or "Rain in 20 min"), today's low/high
+  and the next 3 hours. Tap opens the forecast.
+- It borrows the look (theme, accent, opacity) of your first clock widget so both match.
+- Background refresh keeps running as long as either widget is on the home screen.
+
 ## 5.2
 - Short-term rain from 15-min data: the weather label becomes "Rain in 20 min" or "Rain stops in 30 min"
   when relevant (widget and forecast screen).

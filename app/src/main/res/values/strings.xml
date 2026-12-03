@@ -102,4 +102,6 @@
     <string name="main_rain_alert">Rain alert</string>
     <string name="main_rain_alert_desc">Notifies you when rain is expected within ~30 min. Off by default.</string>
     <string name="main_rain_denied">Notifications are blocked for Glass Clock.</string>
+    <string name="ww_name">Glass Weather</string>
+    <string name="ww_description">Weather now, today\'s range and the next 3 hours</string>
 </resources>
