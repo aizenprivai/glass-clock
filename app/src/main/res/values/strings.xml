@@ -104,4 +104,5 @@
     <string name="main_rain_denied">Notifications are blocked for Glass Clock.</string>
     <string name="ww_name">Glass Weather</string>
     <string name="ww_description">Weather now, today\'s range and the next 3 hours</string>
+    <string name="update_available">Update %1$s available · download</string>
 </resources>

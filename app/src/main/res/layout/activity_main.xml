@@ -29,6 +29,17 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
+        <Button
+            android:id="@+id/update_banner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/button_bg"
+            android:fontFamily="@font/inter_semibold"
+            android:textAllCaps="false"
+            android:textColor="#FF1C1E24"
+            android:visibility="gone" />
+
         <!-- Live preview: the real RemoteViews, applied over a sky gradient. -->
         <FrameLayout
             android:id="@+id/preview_frame"

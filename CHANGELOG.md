@@ -2,6 +2,11 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 6.1
+- Update check: opening the app (at most every 6 h, never in the background) looks for a newer
+  GitHub release and shows a "download" banner that opens the APK.
+- Works only once the repository is public; while private, GitHub answers 404 and nothing is shown.
+
 ## 6.0
 - New widget: **Glass Weather** (2×2): temperature, condition (or "Rain in 20 min"), today's low/high
   and the next 3 hours. Tap opens the forecast.

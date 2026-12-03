@@ -7,7 +7,9 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -18,6 +20,7 @@ import androidx.lifecycle.Observer
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import java.util.Locale
+import kotlin.concurrent.thread
 
 /** Minimal settings screen: live preview, "add widget", weather location (auto or manual). */
 class MainActivity : Activity() {
@@ -51,6 +54,7 @@ class MainActivity : Activity() {
         )
 
         if (!Prefs.isAuto(this)) fillFields()
+        checkForUpdate()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
         findViewById<Button>(R.id.customize).setOnClickListener { customize() }
@@ -197,6 +201,22 @@ class MainActivity : Activity() {
         WeatherWorker.schedule(this, refreshNow = true)
         Toast.makeText(this, R.string.main_saved, Toast.LENGTH_SHORT).show()
         refresh()
+    }
+
+    /** Background thread; shows a banner only if a newer release exists. */
+    private fun checkForUpdate() {
+        val code = packageManager.getPackageInfo(packageName, 0).longVersionCode
+        thread {
+            val u = UpdateCheck.check(this, code) ?: return@thread
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                findViewById<Button>(R.id.update_banner).apply {
+                    text = getString(R.string.update_available, u.version)
+                    visibility = View.VISIBLE
+                    setOnClickListener { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u.url))) }
+                }
+            }
+        }
     }
 
     private fun widgetIds(): IntArray = AppWidgetManager.getInstance(this)
