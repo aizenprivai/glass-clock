@@ -23,3 +23,8 @@ Download `glass-weather-X.Y.apk` from the `weather-v…` releases on the
 ## Build
 `gradle testDebugUnitTest assembleRelease` (Gradle 8.9, JDK 17). Compose is pinned to the BOM
 2024.12.01, the last line that builds with compileSdk 35 / AGP 8.7. See `CHANGELOG.md`.
+
+## Photo credits
+
+The sky backgrounds are CC0 photos from Wikimedia Commons; authors and links are in
+[`app/src/main/assets/CREDITS.md`](app/src/main/assets/CREDITS.md).

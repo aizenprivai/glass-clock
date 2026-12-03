@@ -3,6 +3,17 @@
 Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
 section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
+## 1.2
+- The sky is now a real photo for the weather (clear, partly cloudy, overcast, rain, storm, fog,
+  snow, clear night, sunset), all CC0 from Wikimedia Commons. It drifts and zooms very slowly,
+  faster in strong wind, and crossfades to night (graded darker and bluer, or a starry photo for
+  clear nights) and to a sunset on clear evenings, following the place's own sunrise/sunset.
+- Rain is drawn over it in three depths, thinner and subtler; soft near snowflakes; drifting fog;
+  lightning with flash and bolt. Bright photos get a light veil so white text stays readable.
+- Fixes the 1.1 sky on the Xiaomi 15T (square blocks, vertical seams, brown tint) and its lag: the
+  GPU shader is gone; drawing a photo costs almost nothing.
+- Droplets on the glass cards are recorded once; only the few sliding ones redraw each frame.
+
 ## 1.1
 - Realistic sky (Android 13+): the whole sky is now drawn by the GPU — volumetric clouds that
   slowly change shape, lit by the sun with bright tops, shaded bases and silver linings; sun glow

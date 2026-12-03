@@ -8,7 +8,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -38,10 +39,15 @@ fun Modifier.raindrops(seed: Int = 1): Modifier = composed {
             while (true) withFrameNanos { value = (it - start) / 1e9f }
         }
     }
-    drawWithContent {
-        drawContent()
-        val t by clock
-        drawDrops(drops, t)
+    drawWithCache {
+        // Drops that stay put are recorded once per size; only the sliding few redraw each frame.
+        val still = obtainGraphicsLayer().apply { record { drawDrops(drops, 0f, moving = false) } }
+        onDrawWithContent {
+            drawContent()
+            drawLayer(still)
+            val t by clock
+            drawDrops(drops, t, moving = true)
+        }
     }
 }
 
@@ -51,18 +57,19 @@ private class Drops(n: Int, r: Random) {
     val size = FloatArray(n) { val k = r.nextFloat(); 1.2f + k * k * k * 5.5f } // mostly tiny, a few big
     val stretch = FloatArray(n) { 1f + r.nextFloat() * 0.25f }
     /** Sliding speed (fraction of height per second); 0 = stays put. */
-    val slide = FloatArray(n) { i -> if (size[i] > 4.6f && r.nextFloat() < 0.6f) 0.012f + r.nextFloat() * 0.02f else 0f }
+    val slide = FloatArray(n) { i -> if (size[i] > 5f && r.nextFloat() < 0.45f) 0.012f + r.nextFloat() * 0.02f else 0f }
 
     companion object {
         fun make(seed: Int, rain: Float) = Drops((40 + 90 * rain).toInt(), Random(seed * 31 + 5))
     }
 }
 
-private fun DrawScope.drawDrops(d: Drops, t: Float) {
+private fun DrawScope.drawDrops(d: Drops, t: Float, moving: Boolean) {
     val dp = density
     for (i in d.x.indices) {
         val r = d.size[i] * dp
         val sliding = d.slide[i] > 0f
+        if (sliding != moving) continue
         val yy = if (sliding) (d.y[i] + t * d.slide[i]) % 1.15f - 0.05f else d.y[i]
         val c = Offset(d.x[i] * size.width, yy * size.height)
         val h = r * d.stretch[i] * (if (sliding) 1.2f else 1f)
