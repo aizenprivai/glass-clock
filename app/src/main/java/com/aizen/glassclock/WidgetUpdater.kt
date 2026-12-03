@@ -61,7 +61,7 @@ object WidgetUpdater {
         cfg: WidgetConfig = WidgetConfig(),
     ): RemoteViews {
         val v = RemoteViews(context.packageName, layout)
-        style(v, cfg)
+        style(context, v, cfg)
 
         // Day progress: minutes since local midnight, out of 1440.
         val now = LocalTime.now()
@@ -91,13 +91,22 @@ object WidgetUpdater {
         return v
     }
 
-    /** Colours from the widget's config, applied through remotable tint setters (API 31). */
-    private fun style(v: RemoteViews, cfg: WidgetConfig) {
-        v.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(cfg.cardColor))
-        val accent = ColorStateList.valueOf(cfg.accentColor)
-        v.setTextColor(R.id.day, cfg.accentColor)
-        v.setColorStateList(R.id.day_progress, "setProgressTintList", accent)
-        for (slot in SLOTS) v.setColorStateList(slot[1], "setImageTintList", accent)
+    /** Colours from the widget's theme, applied through remotable tint setters (API 31). */
+    private fun style(context: Context, v: RemoteViews, cfg: WidgetConfig) {
+        val p = cfg.palette(context)
+        v.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(p.card))
+        v.setColorStateList(R.id.widget_root, "setForegroundTintList", ColorStateList.valueOf(p.stroke))
+        v.setColorStateList(R.id.divider, "setImageTintList", ColorStateList.valueOf(p.divider))
+        v.setTextColor(R.id.day, p.accent)
+        v.setTextColor(R.id.time, p.primary)
+        v.setTextColor(R.id.date, p.secondary)
+        v.setColorStateList(R.id.day_progress, "setProgressTintList", ColorStateList.valueOf(p.accent))
+        v.setColorStateList(R.id.day_progress, "setProgressBackgroundTintList", ColorStateList.valueOf(p.track))
+        for (slot in SLOTS) {
+            v.setColorStateList(slot[1], "setImageTintList", ColorStateList.valueOf(p.accent))
+            v.setTextColor(slot[2], p.primary)
+            v.setTextColor(slot[3], p.secondary)
+        }
     }
 
     /** Per slot: row, icon, value, label view ids. */

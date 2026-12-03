@@ -2,6 +2,11 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 4.2
+- Themes per widget: Dark (original), Light (white glass, dark text, deeper accents) and Material You
+  (card, text and accent from the wallpaper's system palette).
+- Every colour of the card (fill, outline, divider, text, bar track) now follows the theme.
+
 ## 4.1
 - Choose what each of the 3 rows shows: weather, next alarm, battery, sunrise/sunset, next calendar event.
   Row 1 is also the row shown on the 4×1 and 2×2 sizes.

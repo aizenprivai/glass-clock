@@ -67,4 +67,9 @@
     <string name="cfg_time_12">12 h</string>
     <string name="cfg_date">Format de date</string>
     <string name="cfg_calendar_denied">Accès à l\'agenda refusé : la ligne le redemandera.</string>
+    <string name="cfg_theme">Thème</string>
+    <string name="cfg_theme_dark">Sombre</string>
+    <string name="cfg_theme_light">Clair</string>
+    <string name="cfg_theme_dynamic">Material You</string>
+    <string name="cfg_accent_dynamic">Material You prend ses couleurs dans ton fond d\'écran.</string>
 </resources>

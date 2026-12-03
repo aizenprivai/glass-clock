@@ -73,7 +73,8 @@
             android:maxHeight="3dp"
             android:minHeight="3dp"
             android:progress="660"
-            android:progressDrawable="@drawable/progress_amber" />
+            android:progressBackgroundTint="@color/track"
+                android:progressDrawable="@drawable/progress_amber" />
 
         <include
             layout="@layout/row_slot1"

@@ -44,6 +44,7 @@ class ConfigActivity : Activity() {
         opacityLabel = findViewById(R.id.opacity_label)
         cfg = WidgetConfig.load(this, widgetId)
 
+        buildTheme()
         buildSwatches()
         buildSlots()
         buildFormats()
@@ -101,6 +102,15 @@ class ConfigActivity : Activity() {
         }
     }
 
+    private fun buildTheme() {
+        val group = findViewById<RadioGroup>(R.id.theme)
+        val ids = intArrayOf(R.id.theme_dark, R.id.theme_light, R.id.theme_dynamic)
+        group.check(ids[cfg.theme.ordinal])
+        group.setOnCheckedChangeListener { _, checked ->
+            cfg = cfg.copy(theme = WidgetConfig.Theme.entries[ids.indexOf(checked).coerceAtLeast(0)]); refresh()
+        }
+    }
+
     private fun buildFormats() {
         val group = findViewById<RadioGroup>(R.id.time_format)
         val ids = intArrayOf(R.id.time_system, R.id.time_24, R.id.time_12)
@@ -155,12 +165,16 @@ class ConfigActivity : Activity() {
 
     private fun refresh() {
         val d = resources.displayMetrics.density
+        // Material You picks the accent itself: swatches are shown dimmed and inactive.
+        val dynamic = cfg.theme == WidgetConfig.Theme.DYNAMIC
         swatches.forEachIndexed { i, v ->
             v.background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
                 setColor(v.tag as Int)
-                if (i == cfg.accent) setStroke((3 * d).toInt(), 0xFFFFFFFF.toInt())
+                if (i == cfg.accent && !dynamic) setStroke((3 * d).toInt(), 0xFFFFFFFF.toInt())
             }
+            v.alpha = if (dynamic) 0.25f else 1f
+            v.isEnabled = !dynamic
         }
         opacityLabel.text = getString(R.string.cfg_opacity, cfg.opacity)
         preview.removeAllViews()

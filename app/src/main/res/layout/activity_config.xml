@@ -30,6 +30,32 @@
 
         <TextView
             style="@style/ConfigHeader"
+            android:text="@string/cfg_theme" />
+
+        <RadioGroup
+            android:id="@+id/theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/theme_dark"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_theme_dark" />
+
+            <RadioButton
+                android:id="@+id/theme_light"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_theme_light" />
+
+            <RadioButton
+                android:id="@+id/theme_dynamic"
+                style="@style/ConfigRadio"
+                android:text="@string/cfg_theme_dynamic" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/ConfigHeader"
             android:text="@string/cfg_accent" />
 
         <LinearLayout
