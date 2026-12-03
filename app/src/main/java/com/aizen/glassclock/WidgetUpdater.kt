@@ -28,15 +28,17 @@ object WidgetUpdater {
     private const val REQ_CLOCK = 10
     private const val REQ_SLOT = 20
 
-    /** Any of our widgets (clock or weather) on a home screen? */
+    /** Any of our widgets (clock, weather or agenda) on a home screen? */
     fun hasWidgets(context: Context): Boolean =
-        ids(context).isNotEmpty() || WeatherWidget.ids(context).isNotEmpty()
+        ids(context).isNotEmpty() || WeatherWidget.ids(context).isNotEmpty() ||
+            AgendaWidget.ids(context).isNotEmpty()
 
-    /** Redraws every widget of both kinds. */
+    /** Redraws every widget of every kind. */
     fun updateAll(context: Context) {
         val ids = ids(context)
         if (ids.isNotEmpty()) update(context, AppWidgetManager.getInstance(context), ids)
         WeatherWidget.updateAll(context)
+        AgendaWidget.updateAll(context)
     }
 
     /** Look of the first clock widget, borrowed by the weather widget so both match. */
@@ -48,6 +50,7 @@ object WidgetUpdater {
         if (hasWidgets(context)) return
         cancelTicks(context)
         WeatherWorker.cancel(context)
+        AgendaWorker.cancel(context)
     }
 
     fun update(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -163,6 +166,7 @@ object WidgetUpdater {
     fun onTick(context: Context) {
         updateAll(context)
         ChargeWorker.arm(context)
+        AgendaWorker.arm(context)
         if (Prefs.weatherEnabled(context) &&
             System.currentTimeMillis() - Prefs.lastFetch(context) > WEATHER_STALE_MS
         ) {

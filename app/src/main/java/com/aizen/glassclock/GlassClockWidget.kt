@@ -66,6 +66,7 @@ class GlassClockWidget : AppWidgetProvider() {
                 if (WidgetUpdater.hasWidgets(context)) {
                     WidgetUpdater.scheduleTicks(context)
                     WeatherWorker.schedule(context, refreshNow = true)
+                    AgendaWorker.arm(context)
                 }
                 WidgetUpdater.updateAll(context)
             }

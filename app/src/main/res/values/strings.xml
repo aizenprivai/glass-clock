@@ -112,4 +112,18 @@
     <string name="cfg_glass_strong">Strong</string>
     <string name="cfg_follow_sun">Light follows the time of day</string>
     <string name="cfg_follow_sun_hint">Reflection from the left in the morning, above at midday, from the right in the evening.</string>
+    <string name="ag_name">Glass Agenda</string>
+    <string name="ag_description">Your next events, on the same glass card</string>
+    <string name="ag_empty">Nothing planned this week</string>
+    <string name="ag_allow">Tap to allow calendar access</string>
+    <string name="ag_all_day">All day</string>
+    <string name="ag_tomorrow">Tomorrow</string>
+    <string name="ag_now">Now · until %s</string>
+    <string name="ag_more">+%d more</string>
+    <string name="ag_untitled">(No title)</string>
+    <string name="main_add_agenda">Add the agenda widget</string>
+    <string name="ag_sample1_title">Coffee with Sam</string>
+    <string name="ag_sample1_when">09:00 – 10:00</string>
+    <string name="ag_sample2_title">Gym</string>
+    <string name="ag_sample2_when">Tomorrow · 18:30 – 19:30</string>
 </resources>

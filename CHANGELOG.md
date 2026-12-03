@@ -2,6 +2,16 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 7.0
+- New **Glass Agenda** widget (4×2, resizable): the week's next events on the same glass card,
+  with each calendar's colour, all-day events, "Now · until 10:00", "Tomorrow · 09:00 – 10:00".
+  As many rows as the widget is tall, "+N more" below. Tap an event to open it, the header to
+  open the calendar.
+- Follows calendar edits and syncs within seconds through a job triggered by calendar changes
+  (no polling), plus the regular 15-min refresh and midnight.
+- Asks for calendar access only when you add it (app button "Add the agenda widget", or by
+  tapping the widget's message). Same theme, accent and glass as your clock widget.
+
 ## 6.4
 - Glass strength setting in Customize: off, subtle, normal or strong.
 - The glass light follows the time of day (on by default, can be turned off): reflection from

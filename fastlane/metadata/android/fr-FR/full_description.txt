@@ -5,6 +5,7 @@ Glass Clock pose une carte en verre dépoli sur ton écran d'accueil : grande ho
 * Météo Open-Meteo (sans compte ni clé), position automatique ou manuelle
 * « Pluie dans 20 min » et alerte pluie optionnelle
 * Écran de prévisions : 12 prochaines heures et 7 jours
-* Second widget : Glass Météo (2×2)
+* Widgets assortis : Glass Météo (2×2) et Glass Agenda (prochains événements)
+* Effet verre stylisé, intensité réglable, reflet qui suit l'heure
 
 Économe en batterie : pas de service au premier plan, rien ne tourne écran éteint. Sans pub, sans statistiques.

@@ -5,6 +5,7 @@ Glass Clock puts a frosted-glass card on your home screen: big clock, day and da
 * Weather from Open-Meteo (no account, no key), automatic or manual location
 * "Rain in 20 min" and an optional rain alert
 * Forecast screen: next 12 hours and 7 days
-* Second widget: Glass Weather (2×2)
+* Matching widgets: Glass Weather (2×2) and Glass Agenda (next events)
+* Stylised glass effect, adjustable strength, light that follows the time of day
 
 Battery friendly: no foreground service, no background work while the screen is off. No ads, no analytics.

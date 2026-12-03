@@ -57,7 +57,12 @@ class MainActivity : Activity() {
         checkForUpdate()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
+        if (intent.getBooleanExtra(EXTRA_ASK_CALENDAR, false)) askCalendar()
         findViewById<Button>(R.id.customize).setOnClickListener { customize() }
+        findViewById<Button>(R.id.add_agenda).setOnClickListener {
+            pinWidget(AgendaWidget::class.java)
+            askCalendar()
+        }
         findViewById<Button>(R.id.forecast).setOnClickListener {
             startActivity(Intent(this, ForecastActivity::class.java))
         }
@@ -120,6 +125,12 @@ class MainActivity : Activity() {
                 Toast.makeText(this, R.string.main_auto_denied, Toast.LENGTH_SHORT).show()
             }
             REQ_BG -> refresh()
+            REQ_CAL -> if (granted) {
+                AgendaWorker.arm(this)
+                WidgetUpdater.updateAll(this)
+            } else {
+                Toast.makeText(this, R.string.cfg_calendar_denied, Toast.LENGTH_LONG).show()
+            }
             REQ_NOTIF -> {
                 Prefs.setRainAlert(this, granted)
                 findViewById<Switch>(R.id.rain_alert).isChecked = granted
@@ -239,18 +250,26 @@ class MainActivity : Activity() {
         startActivity(Intent(this, ConfigActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id))
     }
 
-    private fun pinWidget() {
+    /** The agenda widget's "allow" message opens the app with [EXTRA_ASK_CALENDAR]. */
+    private fun askCalendar() {
+        if (!InfoRows.hasCalendar(this)) requestPermissions(arrayOf(Manifest.permission.READ_CALENDAR), REQ_CAL)
+    }
+
+    private fun pinWidget(provider: Class<*> = GlassClockWidget::class.java) {
         val awm = getSystemService(AppWidgetManager::class.java)
         if (awm != null && awm.isRequestPinAppWidgetSupported) {
-            awm.requestPinAppWidget(ComponentName(this, GlassClockWidget::class.java), null, null)
+            awm.requestPinAppWidget(ComponentName(this, provider), null, null)
         } else {
             Toast.makeText(this, R.string.main_add_unsupported, Toast.LENGTH_LONG).show()
         }
     }
 
-    private companion object {
-        const val REQ_FG = 1
-        const val REQ_BG = 2
-        const val REQ_NOTIF = 3
+    companion object {
+        /** Set by the agenda widget when calendar access is missing. */
+        const val EXTRA_ASK_CALENDAR = "ask_calendar"
+        private const val REQ_FG = 1
+        private const val REQ_BG = 2
+        private const val REQ_NOTIF = 3
+        private const val REQ_CAL = 4
     }
 }
