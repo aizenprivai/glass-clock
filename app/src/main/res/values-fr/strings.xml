@@ -47,7 +47,6 @@
     <string name="add_city">Ajouter une ville</string>
     <string name="more_options">Plus d’options</string>
     <string name="refresh">Actualiser</string>
-    <string name="cities_soon">Les villes enregistrées arrivent en version 1.2</string>
     <string name="daily5_title">Prévisions sur 5 jours</string>
     <string name="tile_uv">Indice UV</string>
     <string-array name="uv_levels"><item>Faible</item><item>Modéré</item><item>Élevé</item><item>Très élevé</item><item>Extrême</item></string-array>
@@ -87,4 +86,20 @@
     <string name="nowcast_title">Pluie dans les 3 h</string>
     <string name="rain_all">Pluie pendant les 3 prochaines heures</string>
     <string name="in_hours">+%1$d h</string>
+    <string name="cities_title">Villes</string>
+    <string name="search_hint">Rechercher une ville</string>
+    <string name="current_location">Position actuelle</string>
+    <string name="current_location_sub">Première page, position approximative</string>
+    <string name="city_added">Ajoutée</string>
+    <string name="city_removed">%1$s supprimée</string>
+    <string name="undo">Annuler</string>
+    <string name="no_results">Aucune ville trouvée</string>
+    <string name="search_error">Recherche impossible — vérifiez la connexion</string>
+    <string name="manage_cities">Gérer les villes</string>
+    <string name="no_places">Ajoutez une ville ou activez la position pour voir la météo.</string>
+    <string name="reorder_hint">Maintenez la poignée pour réordonner, balayez une ville pour la supprimer</string>
+    <string name="back">Retour</string>
+    <string name="choose_city">Choisir plutôt une ville</string>
+    <string name="reorder">Réordonner</string>
+    <string name="delete">Supprimer</string>
 </resources>

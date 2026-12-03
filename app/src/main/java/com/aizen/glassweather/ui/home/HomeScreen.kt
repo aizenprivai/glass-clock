@@ -57,6 +57,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.aizen.glassweather.ui.components.LocalRain
+import com.aizen.glassweather.ui.LocalNav
+import com.aizen.glassweather.ui.Screen
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -101,7 +103,7 @@ import com.aizen.glassweather.ui.theme.TextFaint
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun HomeScreen(vm: HomeViewModel = viewModel()) {
+fun HomeScreen(vm: HomeViewModel = viewModel(), jumpTo: String? = null, onJumped: () -> Unit = {}, onPage: (String) -> Unit = {}) {
     val context = LocalContext.current
     val state by vm.state.collectAsStateWithLifecycle()
     val settings by SettingsStore.get(context).collectAsStateWithLifecycle()
@@ -124,6 +126,16 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
     val pager = rememberPagerState { maxOf(1, pages.size) }
     val page = pages.getOrNull(pager.currentPage.coerceAtMost(pages.lastIndex.coerceAtLeast(0)))
     val f = page?.forecast
+    // Coming back from the city list on a chosen city: show its page.
+    LaunchedEffect(jumpTo, pages.map { it.place.id }) {
+        val i = pages.indexOfFirst { it.place.id == jumpTo }
+        if (jumpTo != null && i >= 0) {
+            pager.scrollToPage(i)
+            onJumped()
+        }
+    }
+    LaunchedEffect(page?.place?.id) { page?.place?.id?.let(onPage) }
+    val nav = LocalNav.current
 
     Box(Modifier.fillMaxSize().background(Color(0xFF2C6FB8))) {
         // Sky of the visible page; crossfades when swiping to another city or the weather changes.
@@ -135,10 +147,20 @@ fun HomeScreen(vm: HomeViewModel = viewModel()) {
         when {
             pages.isEmpty() && state.needsPermission -> PermissionView(
                 onAllow = { askLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
+                onCity = { nav.open(Screen.Cities(search = true)) },
                 onSettings = {
                     context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
                 },
             )
+            pages.isEmpty() && !settings.useLocation -> Centered {
+                Column(Modifier.glass().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.no_places), style = MaterialTheme.typography.bodyLarge, color = Color.White, textAlign = TextAlign.Center)
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = { nav.open(Screen.Cities(search = true)) }, colors = ButtonDefaults.buttonColors(containerColor = Amber)) {
+                        Text(stringResource(R.string.add_city), color = Color(0xFF1C1E24))
+                    }
+                }
+            }
             pages.isEmpty() -> Centered {
                 CircularProgressIndicator(color = Color.White)
                 Spacer(Modifier.height(16.dp))
@@ -328,17 +350,16 @@ private val SoftShadow = Shadow(Color(0x40000000), Offset(0f, 2f), 8f)
 
 @Composable
 private fun TopActions(onRefresh: () -> Unit) {
-    val context = LocalContext.current
+    val nav = LocalNav.current
     var menu by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        IconButton(onClick = {
-            android.widget.Toast.makeText(context, R.string.cities_soon, android.widget.Toast.LENGTH_SHORT).show()
-        }) { Icon(Icons.Rounded.Add, stringResource(R.string.add_city), tint = Color.White, modifier = Modifier.size(28.dp)) }
+        IconButton(onClick = { nav.open(Screen.Cities(search = true)) }) { Icon(Icons.Rounded.Add, stringResource(R.string.add_city), tint = Color.White, modifier = Modifier.size(28.dp)) }
         Box {
             IconButton(onClick = { menu = true }) {
                 Icon(Icons.Rounded.MoreVert, stringResource(R.string.more_options), tint = Color.White, modifier = Modifier.size(26.dp))
             }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.manage_cities)) }, onClick = { menu = false; nav.open(Screen.Cities(search = false)) })
                 DropdownMenuItem(text = { Text(stringResource(R.string.refresh)) }, onClick = { menu = false; onRefresh() })
             }
         }
@@ -426,7 +447,7 @@ private fun Centered(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun PermissionView(onAllow: () -> Unit, onSettings: () -> Unit) {
+private fun PermissionView(onAllow: () -> Unit, onCity: () -> Unit, onSettings: () -> Unit) {
     Centered {
         Column(Modifier.glass().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             WeatherIcon(2, true, 72.dp, animated = true)
@@ -438,7 +459,8 @@ private fun PermissionView(onAllow: () -> Unit, onSettings: () -> Unit) {
             Button(onClick = onAllow, colors = ButtonDefaults.buttonColors(containerColor = Amber)) {
                 Text(stringResource(R.string.perm_button), color = Color(0xFF1C1E24))
             }
-            OutlinedButton(onClick = onSettings) { Text(stringResource(R.string.open_settings), color = Color.White) }
+            OutlinedButton(onClick = onCity) { Text(stringResource(R.string.choose_city), color = Color.White) }
+            androidx.compose.material3.TextButton(onClick = onSettings) { Text(stringResource(R.string.open_settings), color = TextDim) }
         }
     }
 }

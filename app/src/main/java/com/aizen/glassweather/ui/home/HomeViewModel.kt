@@ -12,6 +12,7 @@ import com.aizen.glassweather.data.SettingsStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
 /** Weather of one page. [forecast] may be a cached snapshot while [loading]. */
@@ -62,6 +63,10 @@ class HomeViewModel(app: Application) : AndroidViewModel(app) {
             }.collect { _state.value = it }
         }
         refreshAll(force = false)
+        // Cities added from the city list get their weather right away.
+        viewModelScope.launch {
+            repo.saved.drop(1).collect { list -> list.filter { it.id !in pageData.value }.forEach { refresh(it, false) } }
+        }
     }
 
     private fun places(

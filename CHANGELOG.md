@@ -3,6 +3,17 @@
 Branch `glass-weather`. Bumping `versionName` publishes release `weather-vX.Y` with its `## X.Y`
 section as notes (never marked "latest", that stays Glass Clock's); other pushes are test builds.
 
+## 1.4
+- Cities. "+" opens the city search (Open-Meteo geocoding, any language, results as you type);
+  tap a result to add it and land on its page. "⋮ → Manage cities" opens the list.
+- City list: "Current location" with a switch (asks for the permission if needed), then your
+  cities with their current weather. Hold the handle and drag to reorder; swipe a city away to
+  remove it, with Undo. Tap a city to open its page.
+- Swipe between pages on the home screen; the page dots follow the order of the list. Coming
+  back from the list keeps the page you were on.
+- Works without location too: turn it off, or decline the permission and "Choose a city instead".
+- The city list slides in from the right; back slides it away.
+
 ## 1.3
 - Detail tiles in glass, two by two:
   - UV index with its level and a coloured scale, plus today's peak;
