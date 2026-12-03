@@ -1,0 +1,1 @@
+Build release optimisé (R8) : ~1 Mo au lieu de 6,5 Mo. S'installe par-dessus les versions précédentes.

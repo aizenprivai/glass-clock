@@ -11,12 +11,13 @@ android {
         applicationId = "com.aizen.glassclock"
         minSdk = 31
         targetSdk = 35
-        versionCode = 601  // X*100 + Y
-        versionName = "6.1"
+        versionCode = 602  // X*100 + Y
+        versionName = "6.2"
     }
 
-    // Fixed debug key, committed on purpose: every CI run signs with the same key,
-    // so a new APK installs over the previous one instead of failing.
+    // Fixed key, committed on purpose (public debug-style key, password "android"): every CI run
+    // signs with the same key, so a new APK installs over the previous one. Release builds keep
+    // using it so 6.2+ upgrades in place from the earlier debug builds.
     signingConfigs {
         getByName("debug") {
             storeFile = file("debug.keystore")
@@ -28,7 +29,11 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8: shrink + optimise code, drop unused resources.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 

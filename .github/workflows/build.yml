@@ -14,7 +14,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle assembleDebug --no-daemon
+      - run: gradle assembleRelease --no-daemon
 
       # New versionName (no release vX.Y yet) = official release; otherwise test build.
       - name: Release metadata
@@ -42,7 +42,7 @@ jobs:
             echo "Test build from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
           fi
           [ -s notes.md ] || echo "No changelog entry." > notes.md
-          mv app/build/outputs/apk/debug/app-debug.apk "${{ runner.temp }}/$(grep '^apk=' "$GITHUB_OUTPUT" | cut -d= -f2)"
+          mv app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/$(grep '^apk=' "$GITHUB_OUTPUT" | cut -d= -f2)"
 
       - uses: actions/upload-artifact@v4
         with:

@@ -2,6 +2,11 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 6.2
+- Optimised release build (R8 + resource shrinking): the APK drops from ~6.5 MB to ~1.1 MB.
+- Still signed with the same key, so it installs over every previous version (no uninstall).
+- README with screenshots; fastlane/F-Droid-style metadata (EN/FR).
+
 ## 6.1
 - Update check: opening the app (at most every 6 h, never in the background) looks for a newer
   GitHub release and shows a "download" banner that opens the APK.
