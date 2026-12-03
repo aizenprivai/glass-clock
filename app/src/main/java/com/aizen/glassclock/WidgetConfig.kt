@@ -15,6 +15,10 @@ data class WidgetConfig(
     /** Index into [DATE_FORMATS]. */
     val dateFormat: Int = 0,
     val theme: Theme = Theme.DARK,
+    /** Glass effect strength: [Glass.OFF], [Glass.SUBTLE], [Glass.NORMAL] or [Glass.STRONG]. */
+    val glass: Int = Glass.NORMAL,
+    /** Glass light moves with the time of day (left → top → right) instead of staying top-left. */
+    val followSun: Boolean = true,
 ) {
     enum class Theme { DARK, LIGHT, DYNAMIC }
 
@@ -94,6 +98,8 @@ data class WidgetConfig(
                 timeFormat = s.getInt("w${id}_time", 0),
                 dateFormat = s.getInt("w${id}_date", 0),
                 theme = Theme.entries.getOrNull(s.getInt("w${id}_theme", 0)) ?: Theme.DARK,
+                glass = s.getInt("w${id}_glass", Glass.NORMAL),
+                followSun = s.getBoolean("w${id}_sun", true),
             )
         }
 
@@ -107,6 +113,8 @@ data class WidgetConfig(
                 .putInt("w${id}_time", cfg.timeFormat)
                 .putInt("w${id}_date", cfg.dateFormat)
                 .putInt("w${id}_theme", cfg.theme.ordinal)
+                .putInt("w${id}_glass", cfg.glass)
+                .putBoolean("w${id}_sun", cfg.followSun)
                 .apply()
         }
 

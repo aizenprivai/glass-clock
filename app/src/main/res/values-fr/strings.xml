@@ -92,4 +92,11 @@
     <string name="ww_name">Glass Météo</string>
     <string name="ww_description">Météo actuelle, mini/maxi du jour et les 3 prochaines heures</string>
     <string name="update_available">Mise à jour %1$s disponible · télécharger</string>
+    <string name="cfg_glass">Effet verre</string>
+    <string name="cfg_glass_off">Aucun</string>
+    <string name="cfg_glass_subtle">Léger</string>
+    <string name="cfg_glass_normal">Normal</string>
+    <string name="cfg_glass_strong">Fort</string>
+    <string name="cfg_follow_sun">Le reflet suit l\'heure</string>
+    <string name="cfg_follow_sun_hint">Reflet à gauche le matin, en haut à midi, à droite le soir.</string>
 </resources>

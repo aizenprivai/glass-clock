@@ -10,14 +10,24 @@
     android:foreground="@drawable/card_stroke"
     android:foregroundTint="@color/card_stroke">
 
-    <!-- Glass sheen, edge light and inner shadow (drawable/glass_overlay.xml). -->
+    <!-- Glass sheen, edge light and inner shadow (drawable/glass_overlay_*.xml). -->
     <ImageView
         android:id="@+id/glass"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
-        android:src="@drawable/glass_overlay" />
+        android:src="@drawable/glass_overlay_left" />
+
+    <!-- Second copy of the glass, shown only for the "strong" setting. -->
+    <ImageView
+        android:id="@+id/glass2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/glass_overlay_left"
+        android:visibility="gone" />
 
     <LinearLayout
         android:padding="16dp"

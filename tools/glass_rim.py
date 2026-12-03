@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates res/drawable-xxhdpi/glass_rim.9.png: the card's luminous glass edge.
+"""Generates res/drawable-xxhdpi/glass_rim*.9.png: the card's luminous glass edge.
 
 A 9-patch so the 28dp corners stay round at any widget size. Light comes from the
 top-left: the rim is brightest where the edge faces it, with a faint back-light on
@@ -18,7 +18,14 @@ SIZE = 2 * R + 2               # content size (2 px stretchable middle)
 SS = 4                         # supersampling for anti-aliasing
 RIM = 1.0 * DENSITY            # crisp rim width, px
 GLOW = 7.0 * DENSITY           # inner glow falloff, px
-L = (-0.55, -0.83)             # direction towards the light (up, a bit left)
+# Light direction per variant (towards the light, screen coordinates: y grows downwards).
+# The widget picks one by time of day when "light follows the time" is on.
+VARIANTS = {
+    "glass_rim": (-0.55, -0.83),        # morning / fixed: up, a bit left
+    "glass_rim_top": (0.0, -1.0),       # midday: straight up
+    "glass_rim_right": (0.55, -0.83),   # evening: up, a bit right
+}
+L = VARIANTS["glass_rim"]
 
 
 def sample(x, y):
@@ -42,7 +49,7 @@ def sample(x, y):
     return min(1.0, light * 0.55 * math.exp(-(d - RIM) / (GLOW / 3)))
 
 
-def main():
+def render(name):
     img = Image.new("RGBA", (SIZE + 2, SIZE + 2), (0, 0, 0, 0))
     px = img.load()
     for y in range(SIZE):
@@ -54,10 +61,17 @@ def main():
     for k in (R + 1, R + 2):
         px[k, 0] = (0, 0, 0, 255)
         px[0, k] = (0, 0, 0, 255)
-    out = Path(__file__).resolve().parent.parent / "app/src/main/res/drawable-xxhdpi/glass_rim.9.png"
+    out = Path(__file__).resolve().parent.parent / f"app/src/main/res/drawable-xxhdpi/{name}.9.png"
     out.parent.mkdir(exist_ok=True)
     img.save(out)
     print(out)
+
+
+def main():
+    global L
+    for name, light in VARIANTS.items():
+        L = light
+        render(name)
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.Spinner
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 
@@ -48,6 +49,7 @@ class ConfigActivity : Activity() {
         buildSwatches()
         buildSlots()
         buildFormats()
+        buildGlass()
 
         findViewById<SeekBar>(R.id.opacity).apply {
             max = WidgetConfig.MAX_OPACITY - WidgetConfig.MIN_OPACITY
@@ -108,6 +110,19 @@ class ConfigActivity : Activity() {
         group.check(ids[cfg.theme.ordinal])
         group.setOnCheckedChangeListener { _, checked ->
             cfg = cfg.copy(theme = WidgetConfig.Theme.entries[ids.indexOf(checked).coerceAtLeast(0)]); refresh()
+        }
+    }
+
+    private fun buildGlass() {
+        val group = findViewById<RadioGroup>(R.id.glass)
+        val ids = intArrayOf(R.id.glass_off, R.id.glass_subtle, R.id.glass_normal, R.id.glass_strong)
+        group.check(ids[cfg.glass.coerceIn(ids.indices)])
+        group.setOnCheckedChangeListener { _, checked ->
+            cfg = cfg.copy(glass = ids.indexOf(checked).coerceAtLeast(0)); refresh()
+        }
+        findViewById<Switch>(R.id.follow_sun).apply {
+            isChecked = cfg.followSun
+            setOnCheckedChangeListener { _, on -> cfg = cfg.copy(followSun = on); refresh() }
         }
     }
 

@@ -105,4 +105,11 @@
     <string name="ww_name">Glass Weather</string>
     <string name="ww_description">Weather now, today\'s range and the next 3 hours</string>
     <string name="update_available">Update %1$s available · download</string>
+    <string name="cfg_glass">Glass effect</string>
+    <string name="cfg_glass_off">Off</string>
+    <string name="cfg_glass_subtle">Subtle</string>
+    <string name="cfg_glass_normal">Normal</string>
+    <string name="cfg_glass_strong">Strong</string>
+    <string name="cfg_follow_sun">Light follows the time of day</string>
+    <string name="cfg_follow_sun_hint">Reflection from the left in the morning, above at midday, from the right in the evening.</string>
 </resources>

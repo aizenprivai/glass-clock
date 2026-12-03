@@ -111,7 +111,7 @@ object WidgetUpdater {
         val p = cfg.palette(context)
         v.setColorStateList(R.id.widget_root, "setBackgroundTintList", ColorStateList.valueOf(p.card))
         v.setColorStateList(R.id.widget_root, "setForegroundTintList", ColorStateList.valueOf(p.stroke))
-        v.setInt(R.id.glass, "setImageAlpha", p.glass)
+        Glass.apply(v, cfg, p)
         v.setColorStateList(R.id.divider, "setImageTintList", ColorStateList.valueOf(p.divider))
         v.setTextColor(R.id.day, p.accent)
         v.setTextColor(R.id.time, p.primary)

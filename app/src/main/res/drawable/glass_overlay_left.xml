@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stylised "liquid glass" drawn over the card fill, under the content (real blur is
+  impossible in RemoteViews). Layers, bottom to top:
+  1. body: light at the top fading out by mid-height, a soft shadow towards the bottom;
+  2. specular lobe near the top-left, where the light hits (morning / fixed variant);
+  3. luminous edge + inner glow (9-patch, see tools/glass_rim.py).
+  White/black only: WidgetUpdater sets the strength per theme with setImageAlpha.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#38FFFFFF"
+                android:centerColor="#00FFFFFF"
+                android:centerY="0.48"
+                android:endColor="#22000000" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.18"
+                android:centerY="0.0"
+                android:gradientRadius="55%p"
+                android:startColor="#30FFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/glass_rim" />
+</layer-list>

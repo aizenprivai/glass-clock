@@ -77,6 +77,59 @@
 
         <TextView
             style="@style/ConfigHeader"
+            android:text="@string/cfg_glass" />
+
+        <RadioGroup
+            android:id="@+id/glass"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/glass_off"
+                style="@style/ConfigRadio"
+                android:layout_marginEnd="10dp"
+                android:text="@string/cfg_glass_off" />
+
+            <RadioButton
+                android:id="@+id/glass_subtle"
+                style="@style/ConfigRadio"
+                android:layout_marginEnd="10dp"
+                android:text="@string/cfg_glass_subtle" />
+
+            <RadioButton
+                android:id="@+id/glass_normal"
+                style="@style/ConfigRadio"
+                android:layout_marginEnd="10dp"
+                android:text="@string/cfg_glass_normal" />
+
+            <RadioButton
+                android:id="@+id/glass_strong"
+                style="@style/ConfigRadio"
+                android:layout_marginEnd="10dp"
+                android:text="@string/cfg_glass_strong" />
+        </RadioGroup>
+
+        <Switch
+            android:id="@+id/follow_sun"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:minHeight="48dp"
+            android:text="@string/cfg_follow_sun"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/cfg_follow_sun_hint"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/ConfigHeader"
             android:text="@string/cfg_rows" />
 
         <LinearLayout

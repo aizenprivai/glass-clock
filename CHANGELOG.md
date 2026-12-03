@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 6.4
+- Glass strength setting in Customize: off, subtle, normal or strong.
+- The glass light follows the time of day (on by default, can be turned off): reflection from
+  the left in the morning, from above at midday, from the right in the evening, softer at night.
+  Moves with the regular 15-min refresh; no extra background work.
+
 ## 6.3
 - Stylised "liquid glass" card on every widget: specular sheen at the top, luminous edge lit
   from the top-left (with a faint back-light), soft inner glow and a gentle shadow towards the

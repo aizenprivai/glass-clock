@@ -1,0 +1,1 @@
+Réglage de l'intensité du verre (aucun, léger, normal, fort). Le reflet suit l'heure : à gauche le matin, en haut à midi, à droite le soir.
