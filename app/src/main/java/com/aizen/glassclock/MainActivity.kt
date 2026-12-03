@@ -1,12 +1,16 @@
 package com.aizen.glassclock
 
+import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.Observer
@@ -14,16 +18,18 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import java.util.Locale
 
-/** Minimal settings screen: live preview, "add widget", weather coordinates. */
+/** Minimal settings screen: live preview, "add widget", weather location (auto or manual). */
 class MainActivity : Activity() {
 
     private lateinit var preview: FrameLayout
     private lateinit var lat: EditText
     private lateinit var lon: EditText
     private lateinit var status: TextView
+    private lateinit var auto: Switch
+    private lateinit var autoStatus: TextView
 
     private val weatherLive by lazy {
-        WorkManager.getInstance(this).getWorkInfosForUniqueWorkLiveData("weather_now")
+        WorkManager.getInstance(this).getWorkInfosForUniqueWorkLiveData(WeatherWorker.NOW)
     }
     private val weatherObserver = Observer<List<WorkInfo>> { infos ->
         if (infos.any { it.state == WorkInfo.State.SUCCEEDED }) refresh()
@@ -36,11 +42,10 @@ class MainActivity : Activity() {
         lat = findViewById(R.id.lat)
         lon = findViewById(R.id.lon)
         status = findViewById(R.id.status)
+        auto = findViewById(R.id.auto)
+        autoStatus = findViewById(R.id.auto_status)
 
-        Prefs.location(this)?.let { (la, lo) ->
-            lat.setText(String.format(Locale.US, "%.4f", la))
-            lon.setText(String.format(Locale.US, "%.4f", lo))
-        }
+        if (!Prefs.isAuto(this)) fillFields()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
         findViewById<Button>(R.id.save).setOnClickListener { saveLocation() }
@@ -49,6 +54,16 @@ class MainActivity : Activity() {
             WeatherWorker.cancel(this)
             lat.text.clear(); lon.text.clear()
             refresh()
+        }
+        auto.setOnClickListener {
+            if (auto.isChecked) enableAuto() else {
+                Prefs.setAuto(this, false)
+                fillFields()
+                refresh()
+            }
+        }
+        autoStatus.setOnClickListener {
+            if (Prefs.isAuto(this) && !Locator.hasBackground(this)) askBackground()
         }
 
         // Redraw when a weather fetch triggered from here finishes.
@@ -62,7 +77,55 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // While we're in the foreground the location is always readable: grab a fresh fix.
+        if (Prefs.isAuto(this) && Locator.hasPermission(this)) WeatherWorker.schedule(this, refreshNow = true)
         refresh()
+    }
+
+    private fun enableAuto() {
+        if (Locator.hasPermission(this)) {
+            onAutoGranted()
+        } else {
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), REQ_FG)
+        }
+    }
+
+    override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, results: IntArray) {
+        super.onRequestPermissionsResult(code, perms, results)
+        val granted = results.isNotEmpty() && results[0] == PackageManager.PERMISSION_GRANTED
+        when (code) {
+            REQ_FG -> if (granted) onAutoGranted() else {
+                auto.isChecked = false
+                Toast.makeText(this, R.string.main_auto_denied, Toast.LENGTH_SHORT).show()
+            }
+            REQ_BG -> refresh()
+        }
+    }
+
+    private fun onAutoGranted() {
+        Prefs.setAuto(this, true)
+        WeatherWorker.schedule(this, refreshNow = true)
+        refresh()
+        if (!Locator.hasBackground(this)) askBackground()
+    }
+
+    /** Android 11+ only grants "all the time" from its own settings page; explain first. */
+    private fun askBackground() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.main_bg_title)
+            .setMessage(R.string.main_bg_msg)
+            .setPositiveButton(R.string.main_bg_go) { _, _ ->
+                requestPermissions(arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), REQ_BG)
+            }
+            .setNegativeButton(R.string.main_bg_later, null)
+            .show()
+    }
+
+    private fun fillFields() {
+        Prefs.location(this)?.let { (la, lo) ->
+            lat.setText(String.format(Locale.US, "%.4f", la))
+            lon.setText(String.format(Locale.US, "%.4f", lo))
+        }
     }
 
     private fun refresh() {
@@ -72,13 +135,29 @@ class MainActivity : Activity() {
         preview.addView(v, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
+        val isAuto = Prefs.isAuto(this) && Locator.hasPermission(this)
+        if (Prefs.isAuto(this) && !isAuto) Prefs.setAuto(this, false) // permission revoked in settings
+        auto.isChecked = isAuto
+        lat.isEnabled = !isAuto
+        lon.isEnabled = !isAuto
+        findViewById<Button>(R.id.save).isEnabled = !isAuto
+        autoStatus.text = getString(
+            when {
+                !isAuto -> R.string.main_auto_desc
+                Locator.hasBackground(this) -> R.string.main_auto_bg_ok
+                else -> R.string.main_auto_fg_only
+            }
+        )
+
         val wx = Prefs.weather(this)
         status.text = when {
-            !Prefs.hasLocation(this) -> getString(R.string.main_weather_off)
+            !Prefs.weatherEnabled(this) -> getString(R.string.main_weather_off)
             wx != null -> getString(
                 R.string.main_weather_now,
                 "${Math.round(wx.temperature)}° · ${getString(Wmo.label(wx.code))}"
-            )
+            ) + (Prefs.location(this)?.let { (la, lo) ->
+                String.format(Locale.US, "  (%.2f, %.2f)", la, lo)
+            } ?: "")
             else -> getString(R.string.main_saved)
         }
     }
@@ -90,6 +169,7 @@ class MainActivity : Activity() {
             Toast.makeText(this, R.string.main_invalid, Toast.LENGTH_SHORT).show()
             return
         }
+        Prefs.setAuto(this, false)
         Prefs.setLocation(this, la, lo)
         WeatherWorker.schedule(this, refreshNow = true)
         Toast.makeText(this, R.string.main_saved, Toast.LENGTH_SHORT).show()
@@ -103,5 +183,10 @@ class MainActivity : Activity() {
         } else {
             Toast.makeText(this, R.string.main_add_unsupported, Toast.LENGTH_LONG).show()
         }
+    }
+
+    private companion object {
+        const val REQ_FG = 1
+        const val REQ_BG = 2
     }
 }

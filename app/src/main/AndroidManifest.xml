@@ -4,6 +4,10 @@
     <!-- Weather only (Open-Meteo, no key). Nothing else goes online. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Automatic weather location (coarse = city-level is plenty). Background
+         access lets the 30-min refresh follow you when the app is closed. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <!-- Re-arm the 15-min refresh after a reboot (alarms are wiped). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

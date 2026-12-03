@@ -61,6 +61,35 @@
             android:textColor="@color/amber"
             android:textSize="12sp" />
 
+        <Switch
+            android:id="@+id/auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/inter_semibold"
+            android:minHeight="48dp"
+            android:text="@string/main_auto"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/auto_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/main_auto_desc"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/inter_medium"
+            android:text="@string/main_or_manual"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
         <EditText
             android:id="@+id/lat"
             android:layout_width="match_parent"

@@ -7,6 +7,7 @@ object Prefs {
     private const val FILE = "glass_clock"
     private const val LAT = "lat"
     private const val LON = "lon"
+    private const val AUTO = "auto_location"
     private const val WX_TEMP = "wx_temp"
     private const val WX_CODE = "wx_code"
     private const val WX_TIME = "wx_time"
@@ -30,6 +31,20 @@ object Prefs {
         sp(c).edit().putLong(LAT, lat.toRawBits()).putLong(LON, lon.toRawBits())
             .remove(WX_TIME).apply()
     }
+
+    /** Location from a GPS/network fix: keeps the last weather reading. */
+    fun setFix(c: Context, lat: Double, lon: Double) {
+        sp(c).edit().putLong(LAT, lat.toRawBits()).putLong(LON, lon.toRawBits()).apply()
+    }
+
+    fun isAuto(c: Context) = sp(c).getBoolean(AUTO, false)
+
+    fun setAuto(c: Context, on: Boolean) {
+        sp(c).edit().putBoolean(AUTO, on).apply()
+    }
+
+    /** Weather is on when there's a location or we're allowed to find one. */
+    fun weatherEnabled(c: Context) = hasLocation(c) || isAuto(c)
 
     fun clearLocation(c: Context) {
         sp(c).edit().clear().apply()

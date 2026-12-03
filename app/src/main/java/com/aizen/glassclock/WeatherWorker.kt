@@ -23,7 +23,15 @@ import java.util.concurrent.TimeUnit
 class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
 
     override suspend fun doWork(): Result {
-        val (lat, lon) = Prefs.location(applicationContext) ?: return Result.success()
+        val ctx = applicationContext
+        if (Prefs.isAuto(ctx)) {
+            // Fresh fix if the system lets us; otherwise keep the last known coords.
+            Locator.current(ctx)?.let { Prefs.setFix(ctx, it.latitude, it.longitude) }
+        }
+        val (lat, lon) = Prefs.location(ctx) ?: run {
+            WidgetUpdater.updateAll(ctx)
+            return Result.success()
+        }
         return try {
             val (temp, code) = withContext(Dispatchers.IO) { fetch(lat, lon) }
             Prefs.saveWeather(applicationContext, temp, code)
@@ -59,14 +67,14 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ct
     companion object {
         private const val TAG = "GlassClockWeather"
         private const val PERIODIC = "weather_periodic"
-        private const val NOW = "weather_now"
+        const val NOW = "weather_now"
 
         private val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)
             .build()
 
         fun schedule(context: Context, refreshNow: Boolean) {
-            if (!Prefs.hasLocation(context)) return
+            if (!Prefs.weatherEnabled(context)) return
             val wm = WorkManager.getInstance(context)
             wm.enqueueUniquePeriodicWork(
                 PERIODIC,

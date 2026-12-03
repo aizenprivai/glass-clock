@@ -97,7 +97,13 @@ object WidgetUpdater {
             v.setTextViewText(R.id.weather_value, "--°")
             v.setTextViewText(
                 R.id.weather_label,
-                context.getString(if (Prefs.hasLocation(context)) R.string.wx_unknown else R.string.label_set_location)
+                context.getString(
+                    when {
+                        Prefs.hasLocation(context) -> R.string.wx_unknown
+                        Prefs.isAuto(context) -> R.string.label_locating
+                        else -> R.string.label_set_location
+                    }
+                )
             )
             v.setImageViewResource(R.id.weather_icon, R.drawable.ic_partly)
             return

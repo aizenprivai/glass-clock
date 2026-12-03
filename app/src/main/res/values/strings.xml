@@ -41,4 +41,15 @@
     <string name="main_weather_now">Now: %1$s</string>
     <string name="main_weather_off">Weather disabled</string>
     <string name="main_hint">Tip: on HyperOS, set Glass Clock\'s battery saver to \"No restrictions\" (App info → Battery) so the widget keeps refreshing.</string>
+    <string name="label_locating">Locating…</string>
+    <string name="main_auto">Automatic location</string>
+    <string name="main_auto_desc">Uses the phone\'s approximate position (network/GPS). Nothing leaves the phone except the coordinates sent to Open-Meteo.</string>
+    <string name="main_auto_bg_ok">Automatic · follows you even when the app is closed</string>
+    <string name="main_auto_fg_only">Automatic · updates only when you open the app. Tap to allow \"All the time\".</string>
+    <string name="main_auto_denied">Location permission denied</string>
+    <string name="main_bg_title">Allow location all the time?</string>
+    <string name="main_bg_msg">So the weather follows you while the app is closed, choose \"Allow all the time\" on the next screen. Approximate location only, checked at most every 30 min.</string>
+    <string name="main_bg_go">Continue</string>
+    <string name="main_bg_later">Not now</string>
+    <string name="main_or_manual">Or enter coordinates manually</string>
 </resources>
