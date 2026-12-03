@@ -2,7 +2,6 @@ name: Build APK
 on:
   push:
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
 jobs:
   build:
@@ -17,15 +16,17 @@ jobs:
         with: { gradle-version: '8.9' }
       - run: gradle assembleDebug --no-daemon
 
-      # Tag vX.Y = official release; anything else = test build (prerelease).
+      # New versionName (no release vX.Y yet) = official release; otherwise test build.
       - name: Release metadata
         id: meta
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            v="${GITHUB_REF_NAME#v}"
+          v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          if ! gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             {
               echo "official=true"
-              echo "tag=$GITHUB_REF_NAME"
+              echo "tag=v$v"
               echo "name=Glass Clock $v"
               echo "apk=glass-clock-$v.apk"
             } >> "$GITHUB_OUTPUT"
@@ -35,7 +36,7 @@ jobs:
             {
               echo "official=false"
               echo "tag=build-$GITHUB_RUN_NUMBER"
-              echo "name=Test build $GITHUB_RUN_NUMBER"
+              echo "name=Test build $GITHUB_RUN_NUMBER ($v+)"
               echo "apk=glass-clock-build-$GITHUB_RUN_NUMBER.apk"
             } >> "$GITHUB_OUTPUT"
             echo "Test build from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
@@ -52,6 +53,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: ${{ steps.meta.outputs.name }}
           body_path: notes.md
           prerelease: ${{ steps.meta.outputs.official != 'true' }}

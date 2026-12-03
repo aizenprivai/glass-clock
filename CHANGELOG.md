@@ -1,11 +1,11 @@
 # Changelog
 
-Each `## X.Y` section is used as the GitHub release notes for tag `vX.Y`.
+Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
 ## 3.0
 - Right-column values (temperature, alarm, battery) in heavy system font, matching the bold clock.
 - Version shown at the bottom of the app.
-- Versioning: `vX.Y` tags publish official releases; pushes to `main` publish test builds (prereleases).
+- Versioning: a new `versionName` publishes official release `vX.Y`; other pushes publish test builds (prereleases).
 
 ## 1.1
 - Automatic weather location (coarse, no Play Services), optional background access.
