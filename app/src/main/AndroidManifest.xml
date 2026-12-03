@@ -30,6 +30,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ForecastActivity"
+            android:exported="false"
+            android:label="@string/fc_title" />
+
         <!-- Widget settings: opened by the launcher (long-press → customize) or from MainActivity. -->
         <activity
             android:name=".ConfigActivity"

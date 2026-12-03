@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## 5.1
+- Forecast screen: now, next 12 hours (with rain chance) and next 7 days, plus the city name
+  (platform Geocoder, cached).
+- Tapping the widget's weather row opens it; also reachable from the app ("Forecast").
+- Opening it refreshes the weather if the last fetch is older than 10 min.
+
 ## 5.0
 - Weather row shows today's low/high: `14°` · `9°/15° · Overcast`.
 - Night icons (moon, partly cloudy night) after sunset.

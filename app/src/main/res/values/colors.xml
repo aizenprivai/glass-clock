@@ -9,4 +9,5 @@
     <color name="divider">#2DFFFFFF</color>
     <color name="app_bg">#101114</color>
     <color name="field_bg">#1C1E24</color>
+    <color name="rain">#FF7FB8FF</color>
 </resources>

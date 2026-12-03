@@ -72,4 +72,13 @@
     <string name="cfg_theme_light">Clair</string>
     <string name="cfg_theme_dynamic">Material You</string>
     <string name="cfg_accent_dynamic">Material You prend ses couleurs dans ton fond d\'écran.</string>
+    <string name="fc_title">Prévisions</string>
+    <string name="fc_updated">Mis à jour à %1$s</string>
+    <string name="fc_hours">Prochaines heures</string>
+    <string name="fc_days">7 prochains jours</string>
+    <string name="fc_now">Maint.</string>
+    <string name="fc_today">Aujourd\'hui</string>
+    <string name="fc_empty">Pas encore de météo. Active la position automatique ou entre des coordonnées.</string>
+    <string name="fc_settings">Réglages météo</string>
+    <string name="main_forecast">Prévisions</string>
 </resources>

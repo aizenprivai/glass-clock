@@ -63,6 +63,18 @@
             android:textColor="@color/text_primary"
             android:textSize="16sp" />
 
+        <Button
+            android:id="@+id/forecast"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/field_bg"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/main_forecast"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

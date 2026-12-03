@@ -54,6 +54,9 @@ class MainActivity : Activity() {
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
         findViewById<Button>(R.id.customize).setOnClickListener { customize() }
+        findViewById<Button>(R.id.forecast).setOnClickListener {
+            startActivity(Intent(this, ForecastActivity::class.java))
+        }
         findViewById<Button>(R.id.save).setOnClickListener { saveLocation() }
         findViewById<Button>(R.id.clear).setOnClickListener {
             Prefs.clearLocation(this)

@@ -84,4 +84,14 @@
     <string name="cfg_theme_light">Light</string>
     <string name="cfg_theme_dynamic">Material You</string>
     <string name="cfg_accent_dynamic">Material You takes its colours from your wallpaper.</string>
+    <string name="fc_title">Forecast</string>
+    <string name="fc_updated">Updated %1$s</string>
+    <string name="fc_hours">Next hours</string>
+    <string name="fc_days">Next 7 days</string>
+    <string name="fc_now">Now</string>
+    <string name="fc_today">Today</string>
+    <string name="fc_empty">No weather yet. Turn on automatic location or enter coordinates.</string>
+    <string name="fc_settings">Weather settings</string>
+    <string name="fc_source" translatable="false">Open-Meteo.com · CC BY 4.0</string>
+    <string name="main_forecast">Forecast</string>
 </resources>

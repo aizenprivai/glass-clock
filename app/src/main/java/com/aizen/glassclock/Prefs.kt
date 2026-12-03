@@ -47,6 +47,16 @@ object Prefs {
         sp(c).edit().clear().apply()
     }
 
+    /** City name for these coordinates (≈1 km grid), so the Geocoder isn't asked every time. */
+    fun cachedCity(c: Context, lat: Double, lon: Double): String? =
+        sp(c).getString(cityKey(lat, lon), null)
+
+    fun cacheCity(c: Context, lat: Double, lon: Double, name: String) {
+        sp(c).edit().putString(cityKey(lat, lon), name).apply()
+    }
+
+    private fun cityKey(lat: Double, lon: Double) = String.format(java.util.Locale.US, "city_%.2f_%.2f", lat, lon)
+
     /** Stores the raw Open-Meteo response; [forecast] parses it on demand. */
     fun saveForecast(c: Context, json: String) {
         sp(c).edit().putString(WX_JSON, json).putLong(WX_TIME, System.currentTimeMillis()).apply()

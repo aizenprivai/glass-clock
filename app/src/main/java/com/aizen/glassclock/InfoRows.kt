@@ -61,7 +61,8 @@ object InfoRows {
         // Min/max first: if the label is too long, the ellipsis eats the words, not the numbers.
         val label = f.today()?.takeIf { !it.min.isNaN() && !it.max.isNaN() }
             ?.let { "${Math.round(it.min)}°/${Math.round(it.max)}° · $condition" } ?: condition
-        return Row(Wmo.icon(cur.code, cur.isDay), "${Math.round(cur.temperature)}°", label, openApp(c))
+        return Row(Wmo.icon(cur.code, cur.isDay), "${Math.round(cur.temperature)}°", label,
+            Intent(c, ForecastActivity::class.java))
     }
 
     private fun alarm(c: Context, cfg: WidgetConfig): Row {
