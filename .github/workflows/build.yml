@@ -64,3 +64,10 @@ jobs:
           files: ${{ runner.temp }}/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Stable download link for the README: releases/download/weather-latest/glass-weather.apk
+      - name: Update weather-latest
+        if: steps.meta.outputs.official == 'true'
+        run: .github/scripts/weather-latest.sh "${{ steps.meta.outputs.tag }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

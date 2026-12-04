@@ -1,0 +1,15 @@
+name: Glass Weather latest link
+# Manual: (re)points the rolling release weather-latest at the newest official version.
+# build.yml does the same automatically after each official release.
+on:
+  workflow_dispatch:
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: .github/scripts/weather-latest.sh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

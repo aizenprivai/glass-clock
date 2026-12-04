@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases?q=weather-v&expanded=true"><img alt="Download" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=Glass%20Weather*&display_name=release&label=download&color=4FB3E8&style=flat-square"></a>
+  <a href="https://github.com/aizenprivai/glass-clock/releases/tag/weather-latest"><img alt="Download" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=weather-v*&display_name=tag&label=download&color=4FB3E8&style=flat-square"></a>
   <img alt="Android 12+" src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
   <img alt="Jetpack Compose" src="https://img.shields.io/badge/Jetpack-Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white">
   <img alt="Open-Meteo" src="https://img.shields.io/badge/data-Open--Meteo-FF8C42?style=flat-square">
@@ -64,7 +64,7 @@
 Not available: official weather warnings (Open-Meteo's free API doesn't provide them).
 
 ## Install
-1. Download `glass-weather-X.Y.apk` from the [`weather-v…` releases](../../releases?q=weather-v&expanded=true)
+1. Download the APK from the [latest Glass Weather release](https://github.com/aizenprivai/glass-clock/releases/tag/weather-latest) (direct APK: [glass-weather.apk](https://github.com/aizenprivai/glass-clock/releases/download/weather-latest/glass-weather.apk))
    (they're never marked "latest": that one is Glass Clock's).
 2. Allow installs from unknown sources and install; updates install over the previous version.
 3. For on-time notifications on HyperOS: App info → Battery saver → **No restrictions**.
