@@ -44,10 +44,7 @@ class Forecast(
         val windMax: Double, val gustsMax: Double, val windDir: Int,
     )
 
-    fun today(): Day? {
-        val d = LocalDate.now(zone)
-        return daily.firstOrNull { it.date == d } ?: daily.firstOrNull()
-    }
+    fun today(d: LocalDate = LocalDate.now(zone)): Day? = daily.firstOrNull { it.date == d } ?: daily.firstOrNull()
 
     /** Hours from the current one onwards. */
     fun upcomingHours(now: Long = System.currentTimeMillis()): List<Hour> =

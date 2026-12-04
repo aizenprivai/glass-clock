@@ -66,8 +66,21 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # Stable download link for the README: releases/download/weather-latest/glass-weather.apk
-      - name: Update weather-latest
+      - name: Prepare weather-latest
+        id: wl
         if: steps.meta.outputs.official == 'true'
         run: .github/scripts/weather-latest.sh "${{ steps.meta.outputs.tag }}"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish weather-latest
+        if: steps.meta.outputs.official == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: weather-latest
+          target_commitish: ${{ steps.wl.outputs.sha }}
+          name: Glass Weather — latest (${{ steps.wl.outputs.version }})
+          body: "Always the newest Glass Weather: the same APK as [${{ steps.wl.outputs.tag }}](https://github.com/${{ github.repository }}/releases/tag/${{ steps.wl.outputs.tag }})."
+          make_latest: false
+          files: ${{ steps.wl.outputs.apk }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

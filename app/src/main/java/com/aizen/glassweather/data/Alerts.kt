@@ -2,6 +2,7 @@ package com.aizen.glassweather.data
 
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
@@ -46,8 +47,8 @@ object Alerts {
     /** What the morning summary says, as numbers; the worker turns it into text. */
     class Morning(val code: Int, val min: Double, val max: Double, val precip: Double, val rainChance: Int, val windMax: Double?)
 
-    fun morning(f: Forecast): Morning? {
-        val d = f.today() ?: return null
+    fun morning(f: Forecast, date: LocalDate = LocalDate.now(f.zone)): Morning? {
+        val d = f.today(date) ?: return null
         return Morning(d.code, d.min, d.max, d.precipSum, d.rainChance, d.windMax.takeIf { it >= WINDY_KMH })
     }
 }

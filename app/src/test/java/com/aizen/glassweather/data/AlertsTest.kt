@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 
 /** Notification timing and wording inputs, and the update check's release choice. */
@@ -57,7 +58,7 @@ class AlertsTest {
 
     @Test fun morningFromFixture() {
         // Paris, 3 Dec 2026: overcast (3), 5.7 → 11.0 °C, 0 mm, 18 %, wind max 8 km/h (not windy).
-        val m = Alerts.morning(Forecast.parse(res("forecast.json"), 0))!!
+        val m = Alerts.morning(Forecast.parse(res("forecast.json"), 0), LocalDate.of(2026, 12, 3))!!
         assertEquals(3, m.code)
         assertEquals(5.7, m.min, 1e-9)
         assertEquals(11.0, m.max, 1e-9)
