@@ -2,6 +2,12 @@
 
 Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as notes; other pushes are test builds.
 
+## Unreleased (next: full clock app, see docs/ROADMAP.md)
+- Built against Android 16 (SDK 36); Compose added for the new app screens.
+- **Test Hyper Island** screen (main screen button): posts a Live Update and a classic countdown
+  notification to check what HyperOS shows. Developer tool for now.
+- Every branch gets a test build; unit tests (Robolectric) run in CI.
+
 ## 7.0
 - New **Glass Agenda** widget (4×2, resizable): the week's next events on the same glass card,
   with each calendar's colour, all-day events, "Now · until 10:00", "Tomorrow · 09:00 – 10:00".

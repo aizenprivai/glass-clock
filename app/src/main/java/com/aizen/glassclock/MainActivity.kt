@@ -57,6 +57,9 @@ class MainActivity : Activity() {
         checkForUpdate()
 
         findViewById<Button>(R.id.add_widget).setOnClickListener { pinWidget() }
+        findViewById<Button>(R.id.island_probe).setOnClickListener {
+            startActivity(Intent(this, com.aizen.glassclock.island.IslandProbeActivity::class.java))
+        }
         if (intent.getBooleanExtra(EXTRA_ASK_CALENDAR, false)) askCalendar()
         findViewById<Button>(R.id.customize).setOnClickListener { customize() }
         findViewById<Button>(R.id.add_agenda).setOnClickListener {

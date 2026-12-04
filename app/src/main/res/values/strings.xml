@@ -126,4 +126,35 @@
     <string name="ag_sample1_when">09:00 – 10:00</string>
     <string name="ag_sample2_title">Gym</string>
     <string name="ag_sample2_when">Tomorrow · 18:30 – 19:30</string>
+
+    <!-- Hyper Island probe (Phase 0) -->
+    <string name="island_channel">Hyper Island test</string>
+    <string name="island_title">Hyper Island test</string>
+    <string name="island_intro">Posts test notifications to see what your phone shows: island, status-bar chip or a plain notification.</string>
+    <string name="island_system">System</string>
+    <string name="island_android">Android</string>
+    <string name="island_hyperos">HyperOS</string>
+    <string name="island_device">Device</string>
+    <string name="island_notifications">Notifications allowed</string>
+    <string name="island_promotion">Live Updates allowed</string>
+    <string name="island_yes">yes</string>
+    <string name="island_no">no</string>
+    <string name="island_unsupported">not supported (Android 15 or older)</string>
+    <string name="island_tests">Tests</string>
+    <string name="island_allow">Allow notifications</string>
+    <string name="island_btn_live">Live Update · 5 min</string>
+    <string name="island_btn_classic">Classic notification · 5 min</string>
+    <string name="island_btn_stop">Stop the tests</string>
+    <string name="island_btn_settings">Live Updates settings</string>
+    <string name="island_report">What to report</string>
+    <string name="island_report_text">For each test, lock and unlock the phone, open another app, then note: does it appear in the Hyper Island at the top? As a small chip in the status bar? On the lock screen? Only in the notification shade?</string>
+    <string name="island_live_title">Glass Clock · Live Update</string>
+    <string name="island_classic_title">Glass Clock · classic notification</string>
+    <string name="island_live_text">Test countdown of %1$d min</string>
+    <string name="island_short">%1$d min</string>
+    <string name="island_stop">Stop</string>
+    <string name="island_posted">Notification posted</string>
+    <string name="island_blocked">Notifications are turned off for Glass Clock</string>
+    <string name="island_line">%1$s: %2$s</string>
+    <string name="main_island">Hyper Island test</string>
 </resources>

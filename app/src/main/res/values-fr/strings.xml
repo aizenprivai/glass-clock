@@ -113,4 +113,35 @@
     <string name="ag_sample1_when">09:00 – 10:00</string>
     <string name="ag_sample2_title">Sport</string>
     <string name="ag_sample2_when">Demain · 18:30 – 19:30</string>
+
+    <!-- Hyper Island probe (Phase 0) -->
+    <string name="island_channel">Test Hyper Island</string>
+    <string name="island_title">Test Hyper Island</string>
+    <string name="island_intro">Envoie des notifications de test pour voir ce que ton téléphone affiche : île, petite pastille dans la barre d’état ou simple notification.</string>
+    <string name="island_system">Système</string>
+    <string name="island_android">Android</string>
+    <string name="island_hyperos">HyperOS</string>
+    <string name="island_device">Appareil</string>
+    <string name="island_notifications">Notifications autorisées</string>
+    <string name="island_promotion">Live Updates autorisées</string>
+    <string name="island_yes">oui</string>
+    <string name="island_no">non</string>
+    <string name="island_unsupported">non pris en charge (Android 15 ou plus ancien)</string>
+    <string name="island_tests">Tests</string>
+    <string name="island_allow">Autoriser les notifications</string>
+    <string name="island_btn_live">Live Update · 5 min</string>
+    <string name="island_btn_classic">Notification classique · 5 min</string>
+    <string name="island_btn_stop">Arrêter les tests</string>
+    <string name="island_btn_settings">Réglages Live Updates</string>
+    <string name="island_report">Ce qu’il faut me dire</string>
+    <string name="island_report_text">Pour chaque test, verrouille puis déverrouille le téléphone, ouvre une autre app, puis note : est-ce que ça apparaît dans la Hyper Island en haut ? En petite pastille dans la barre d’état ? Sur l’écran de verrouillage ? Seulement dans le volet des notifications ?</string>
+    <string name="island_live_title">Glass Clock · Live Update</string>
+    <string name="island_classic_title">Glass Clock · notification classique</string>
+    <string name="island_live_text">Compte à rebours de test de %1$d min</string>
+    <string name="island_short">%1$d min</string>
+    <string name="island_stop">Arrêter</string>
+    <string name="island_posted">Notification envoyée</string>
+    <string name="island_blocked">Les notifications sont désactivées pour Glass Clock</string>
+    <string name="island_line">%1$s : %2$s</string>
+    <string name="main_island">Test Hyper Island</string>
 </resources>

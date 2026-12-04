@@ -74,6 +74,19 @@
             android:textColor="@color/text_primary"
             android:textSize="16sp" />
 
+        <!-- Phase 0: Hyper Island probe (developer screen). -->
+        <Button
+            android:id="@+id/island_probe"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/field_bg"
+            android:fontFamily="@font/inter_semibold"
+            android:text="@string/main_island"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
         <Button
             android:id="@+id/add_agenda"
             android:layout_width="match_parent"

@@ -1,11 +1,26 @@
-# CLAUDE.md — Glass Clock (native Android home-screen widget)
+# CLAUDE.md — Glass Clock (Android clock app + home-screen widgets)
 
 ## Goal
-Build a **native Android app whose only real purpose is a home-screen widget**: a frosted-glass clock card.
-Free, no KWGT, no ads. APK built by **GitHub Actions** and downloaded from the phone.
+Glass Clock started as a **native Android app whose only purpose was home-screen widgets** (frosted-glass
+clock, weather and agenda cards, v1–7). Since Dec 2026 it is becoming a **full clock app** that replaces
+HyperOS's Clock: alarms, timers, stopwatch, world clocks, with **Hyper Island** support, in the Glass style
+(`docs/STYLE_PROMPT.md`). Plan and phases: `docs/ROADMAP.md`. iPhone comes later (logic kept platform-free
+so it can be extracted).
+Free, no ads, no account, no tracking. APK built by **GitHub Actions** and downloaded from the phone.
 
-Target device: Xiaomi 15T, HyperOS (Android 15). minSdk 31, targetSdk/compileSdk 35.
-Language: **Kotlin**, classic `AppWidgetProvider` + `RemoteViews` (no Glance, keep deps minimal).
+Target device: Xiaomi 15T, **HyperOS 3.0 (Android 16)**. minSdk 31, targetSdk/compileSdk 36.
+Language: **Kotlin**. Widgets: classic `AppWidgetProvider` + `RemoteViews` (no Glance). App screens: **Jetpack
+Compose** (new screens only; the existing View-based settings screens stay until replaced).
+
+## Working agreement (set by the user)
+- Work in phases (`docs/ROADMAP.md`); each ends with a report (done, tested, missing, known bugs) and the
+  user's approval before the next one starts. Ask before adding/removing features or big dependencies.
+- Never claim something works without testing it; say what was only tested in Robolectric vs on the phone.
+- Hyper Island / HyperOS findings go in `docs/HYPEROS.md`.
+- Dependencies: keep them few. Allowed so far: WorkManager, androidx.core, Compose (BOM), activity-compose;
+  tests: JUnit, Robolectric, Roborazzi.
+
+The sections below are the original widget spec; they still apply to the widgets.
 
 ## Visual spec (match exactly)
 Widget = 4×2 cells, full width, sits above two 2×2 folders on a light-sky wallpaper.
@@ -112,16 +127,21 @@ Add `permissions: contents: write` at job level for the release step.
 Releases are easier than artifacts on mobile (artifacts download as zip and need login).
 
 ## Workflow for Claude
-1. Create the repo `aizenprivai/glass-clock` (public) if it doesn't exist: `gh repo create aizenprivai/glass-clock --public`.
-2. Scaffold everything above, commit, push to `main`.
+1. The repo exists (`aizenprivai/glass-clock`). Glass Weather lives on the `glass-weather` branch.
+2. Work on the session's branch; every pushed branch gets a test build (pre-release). Official
+   releases only come from `main` when `versionName` is bumped.
+   Local checks: `gradle testDebugUnitTest lintDebug assembleRelease` (Robolectric tests, no device);
+   `gradle recordRoborazziDebug` writes screen captures to `app/build/outputs/roborazzi/`.
 3. Watch the run: `gh run watch` / `gh run view --log-failed`; fix and re-push until green.
 4. Give the user the release URL: `https://github.com/aizenprivai/glass-clock/releases/latest`.
 5. Install on phone: download APK → allow install from unknown sources → long-press home → Widgets → Glass Clock.
 
 ## Constraints
-- Only RemoteViews-compatible views: FrameLayout, LinearLayout, RelativeLayout, TextView, TextClock, ImageView, ProgressBar.
+- (Widgets) Only RemoteViews-compatible views: FrameLayout, LinearLayout, RelativeLayout, TextView, TextClock, ImageView, ProgressBar.
 - No custom views, no ConstraintLayout in the widget layout.
-- HyperOS kills background work aggressively → never rely on a foreground service; TextClock + broadcasts + periodic refresh only.
+- HyperOS kills background work aggressively → widgets never rely on a foreground service; TextClock + broadcasts + periodic refresh only.
+  Alarms use `AlarmManager.setAlarmClock()` (exempt from Doze); live timers use self-counting chronometer
+  notifications / Android 16 Live Updates, not a polling service.
 - Keep it battery-friendly. No ads, no analytics, no internet permission unless weather is enabled.
 
 ## User

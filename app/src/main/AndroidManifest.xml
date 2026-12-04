@@ -14,6 +14,9 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Re-arm the 15-min refresh after a reboot (alarms are wiped). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Android 16 Live Updates: lets ongoing notifications (timers, stopwatch, snooze) be promoted
+         to the status-bar chip / Hyper Island. Normal permission, the user can still turn it off. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -47,6 +50,15 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+
+        <!-- Hyper Island probe (developer screen, Phase 0). -->
+        <activity
+            android:name=".island.IslandProbeActivity"
+            android:exported="false"
+            android:label="@string/island_title" />
+        <receiver
+            android:name=".island.IslandActionReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".GlassClockWidget"

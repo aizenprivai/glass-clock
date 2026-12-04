@@ -1,7 +1,9 @@
 name: Build APK
 on:
   push:
-    branches: [main]
+    # main: official releases and test builds. Other branches: test builds only (pre-releases),
+    # so work in progress can be installed on the phone before it is merged.
+    branches: ['**']
     # Docs-only changes don't need a build (or a test release).
     paths-ignore: ['README.md', 'docs/**', 'CHANGELOG.md', 'fastlane/**']
   workflow_dispatch:
@@ -15,8 +17,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.9' }
-      - run: gradle assembleRelease --no-daemon
+        with: { gradle-version: '8.14.3' }
+      - run: gradle testDebugUnitTest assembleRelease --no-daemon
 
       # New versionName (no release vX.Y yet) = official release; otherwise test build.
       - name: Release metadata
@@ -25,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           v=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
-          if ! gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && ! gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             {
               echo "official=true"
               echo "tag=v$v"
@@ -41,7 +43,7 @@ jobs:
               echo "name=Test build $GITHUB_RUN_NUMBER ($v+)"
               echo "apk=glass-clock-build-$GITHUB_RUN_NUMBER.apk"
             } >> "$GITHUB_OUTPUT"
-            echo "Test build from ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
+            echo "Test build from ${GITHUB_REF_NAME} @ ${GITHUB_SHA::7}: $(git log -1 --format=%s)" > notes.md
           fi
           [ -s notes.md ] || echo "No changelog entry." > notes.md
           mv app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/$(grep '^apk=' "$GITHUB_OUTPUT" | cut -d= -f2)"
