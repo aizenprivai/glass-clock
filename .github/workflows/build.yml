@@ -2,6 +2,8 @@ name: Build Glass Weather
 on:
   push:
     branches: [glass-weather]
+    # Docs-only changes don't need a build (or a test release).
+    paths-ignore: ['README.md', 'docs/**', 'CHANGELOG.md', 'fastlane/**']
   workflow_dispatch:
 jobs:
   build:
