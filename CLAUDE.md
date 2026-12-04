@@ -12,6 +12,12 @@ Target device: Xiaomi 15T, **HyperOS 3.0 (Android 16)**. minSdk 31, targetSdk/co
 Language: **Kotlin**. Widgets: classic `AppWidgetProvider` + `RemoteViews` (no Glance). App screens: **Jetpack
 Compose** (new screens only; the existing View-based settings screens stay until replaced).
 
+## Clock app layout
+`clock/domain` (pure rules: `AlarmSchedule`, timers, stopwatch), `clock/data` (`ClockStore`: JSON in
+device-protected prefs, StateFlows; `Cities`), `clock/alarm` (scheduler, receivers, `RingService`, `Ringer`,
+`AlarmActivity`), `clock/live` (Live Update notifications, actions, `Timers`/`Stopwatches`), `clock/ui`
+(`ClockActivity` = launcher, one file per tab, settings, reliability). `MainActivity` is now the widget screen.
+
 ## Working agreement (set by the user)
 - Work in phases (`docs/ROADMAP.md`); each ends with a report (done, tested, missing, known bugs) and the
   user's approval before the next one starts. Ask before adding/removing features or big dependencies.

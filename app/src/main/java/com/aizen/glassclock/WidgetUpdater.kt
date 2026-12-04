@@ -105,7 +105,7 @@ object WidgetUpdater {
             v.setTextViewText(ids[3], row.label)
             v.setOnClickPendingIntent(ids[0], activityIntent(context, REQ_SLOT + i, row.tap))
         }
-        v.setOnClickPendingIntent(R.id.clock_area, activityIntent(context, REQ_CLOCK, Intent(AlarmClock.ACTION_SHOW_ALARMS)))
+        v.setOnClickPendingIntent(R.id.clock_area, activityIntent(context, REQ_CLOCK, Intent(context, com.aizen.glassclock.clock.ui.ClockActivity::class.java).setAction(AlarmClock.ACTION_SHOW_ALARMS)))
         return v
     }
 

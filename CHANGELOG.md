@@ -12,6 +12,17 @@ Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as note
 - Background choice (Look → Background): Auto follows the time of day (day, sunset glow, night),
   or pick a fixed sky: clear, sunset, starry night, partly cloudy, cloudy, fog, rain, snow, storm.
   Not tied to the weather.
+- **Clock app** (new launcher icon target; widget settings move to Settings → Widgets):
+  - Alarms: days, label, ringtone, vibration, gradual volume, snooze length, skip the next one.
+    Rings with `setAlarmClock` (Doze-proof), over the lock screen, with a dawn animation; a backup ring
+    5 min later if nobody answers; re-armed after reboot (even before unlock), time or time-zone change.
+  - Timers: several at once, named, presets, +1 min; stopwatch with laps (best/worst);
+    world clocks with each city's sky.
+  - Live Updates (Hyper Island / status-bar chip) for running timers, the stopwatch and snoozed alarms,
+    with pause, +1 min and reset buttons.
+  - Reliability checklist for HyperOS (notifications, exact alarms, full screen, battery, autostart,
+    Live Updates) and a 2-minute test alarm.
+  - Other apps and assistants can set alarms and timers (`SET_ALARM`, `SET_TIMER`).
 
 ## 7.0
 - New **Glass Agenda** widget (4×2, resizable): the week's next events on the same glass card,

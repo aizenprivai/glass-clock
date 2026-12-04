@@ -66,7 +66,7 @@ object InfoRows {
     }
 
     private fun alarm(c: Context, cfg: WidgetConfig): Row {
-        val tap = Intent(AlarmClock.ACTION_SHOW_ALARMS)
+        val tap = Intent(c, com.aizen.glassclock.clock.ui.ClockActivity::class.java).setAction(AlarmClock.ACTION_SHOW_ALARMS)
         val trigger = c.getSystemService(AlarmManager::class.java)?.nextAlarmClock?.triggerTime
             ?: return Row(R.drawable.ic_alarm, "--:--", c.getString(R.string.label_next_alarm), tap)
         // More than 24 h away: say which day, otherwise "07:00" would be misleading.
