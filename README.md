@@ -45,8 +45,8 @@ Free, no KWGT. Kotlin, `AppWidgetProvider` + `RemoteViews`, one dependency (Work
   <img src="docs/screens/clock-widgets.webp" width="62%" alt="Clock, weather and agenda widgets">
 </p>
 <p align="center">
-  <img src="docs/screens/themes.png" width="40%" alt="Dark and light themes">
-  <img src="docs/screens/clock-forecast.webp" width="22%" alt="Forecast screen">
+  <img src="docs/screens/clock-themes.webp" width="48%" alt="Dark and light themes">
+  <img src="docs/screens/clock-forecast.webp" width="23%" alt="Forecast screen">
 </p>
 
 ### Features
