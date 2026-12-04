@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Glass Clock release" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=Glass%20Clock*&display_name=release&label=download&color=FFC85A&style=flat-square"></a>
-  <a href="../../releases?q=weather-v&expanded=true"><img alt="Glass Weather release" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=Glass%20Weather*&display_name=release&label=download&color=4FB3E8&style=flat-square"></a>
+  <a href="https://github.com/aizenprivai/glass-clock/releases/latest"><img alt="Glass Clock release" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=Glass%20Clock*&display_name=release&label=download&color=FFC85A&style=flat-square"></a>
+  <a href="https://github.com/aizenprivai/glass-clock/releases/tag/weather-latest"><img alt="Glass Weather release" src="https://img.shields.io/github/v/release/aizenprivai/glass-clock?filter=weather-v*&display_name=tag&label=download&color=4FB3E8&style=flat-square"></a>
   <img alt="Android 12+" src="https://img.shields.io/badge/Android-12%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
   <img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
   <img alt="No ads, no tracking" src="https://img.shields.io/badge/ads%20%26%20tracking-none-555?style=flat-square">
@@ -20,13 +20,13 @@
   <img src="docs/icons/glass-clock.png" width="96" alt="Glass Clock icon"><br>
   <h3>Glass Clock</h3>
   Home-screen widgets: a frosted-glass clock card, weather and agenda.<br><br>
-  <a href="../../releases/latest"><b>⬇ Download</b></a> · <a href="#glass-clock">More</a>
+  <a href="https://github.com/aizenprivai/glass-clock/releases/latest"><b>⬇ Download</b></a> · <a href="#glass-clock">More</a>
 </td>
 <td width="50%" valign="top" align="center">
   <img src="docs/icons/glass-weather.png" width="96" alt="Glass Weather icon"><br>
   <h3>Glass Weather</h3>
   A full weather app: real sky photos, glass cards, hour-by-hour charts.<br><br>
-  <a href="../../releases?q=weather-v&expanded=true"><b>⬇ Download</b></a> · <a href="#glass-weather">More</a>
+  <a href="https://github.com/aizenprivai/glass-clock/releases/download/weather-latest/glass-weather.apk"><b>⬇ Download</b></a> · <a href="#glass-weather">More</a>
 </td>
 </tr>
 </table>
@@ -66,7 +66,7 @@ Free, no KWGT. Kotlin, `AppWidgetProvider` + `RemoteViews`, one dependency (Work
 - **Update check** on app open.
 
 ### Install
-1. Download the APK from [Releases](../../releases/latest).
+1. Download the APK from [Releases](https://github.com/aizenprivai/glass-clock/releases/latest).
 2. Allow installs from unknown sources, install (updates install over the previous version).
 3. Open Glass Clock → *Add widget* (or long-press home → Widgets → Glass Clock / Glass Weather / Glass Agenda).
 4. HyperOS: App info → Battery → **No restrictions**, otherwise refreshes may be delayed.
@@ -124,7 +124,7 @@ places over real sky photos that follow the weather and the time of day, in glas
 - **Notifications** (opt-in): rain within ~30 min, morning summary at your chosen time.
 - **Settings**: units, 12/24 h, sky animations, update check.
 
-Download `glass-weather-X.Y.apk` from the [`weather-v…` releases](../../releases?q=weather-v&expanded=true)
+Download the APK from the [latest Glass Weather release](https://github.com/aizenprivai/glass-clock/releases/tag/weather-latest) (direct APK: [glass-weather.apk](https://github.com/aizenprivai/glass-clock/releases/download/weather-latest/glass-weather.apk))
 (they're never marked "latest": that one is Glass Clock's). Full details in the
 [Glass Weather README](../../tree/glass-weather#readme).
 
