@@ -155,6 +155,22 @@
     <string name="island_stop">Stop</string>
     <string name="island_posted">Notification posted</string>
     <string name="island_blocked">Notifications are turned off for Glass Clock</string>
-    <string name="island_line">%1$s: %2$s</string>
+    <string name="island_back">Back</string>
+    <string name="island_live_sub">Android 16 Live Update: may show in the Hyper Island or as a status-bar chip</string>
+    <string name="island_classic_sub">Plain countdown notification, for comparison</string>
     <string name="main_island">Hyper Island test</string>
+
+    <!-- App background (Glass style) -->
+    <string name="bg_section">Look</string>
+    <string name="bg_title">Background</string>
+    <string name="bg_auto">Auto (time of day)</string>
+    <string name="bg_clear_day">Clear sky</string>
+    <string name="bg_sunset">Sunset</string>
+    <string name="bg_clear_night">Starry night</string>
+    <string name="bg_partly">Partly cloudy</string>
+    <string name="bg_cloudy">Cloudy</string>
+    <string name="bg_fog">Fog</string>
+    <string name="bg_rain">Rain</string>
+    <string name="bg_snow">Snow</string>
+    <string name="bg_storm">Storm</string>
 </resources>

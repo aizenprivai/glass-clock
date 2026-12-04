@@ -17,7 +17,9 @@ Compose** (new screens only; the existing View-based settings screens stay until
   user's approval before the next one starts. Ask before adding/removing features or big dependencies.
 - Never claim something works without testing it; say what was only tested in Robolectric vs on the phone.
 - Hyper Island / HyperOS findings go in `docs/HYPEROS.md`.
-- Dependencies: keep them few. Allowed so far: WorkManager, androidx.core, Compose (BOM), activity-compose;
+- App screens reuse **Glass Weather's UI** (branch `glass-weather`): `ui/theme`, `ui/components` (glass card,
+  raindrops), `ui/sky` (photo sky). The background is the user's choice (`ui/sky/Backdrop.kt`), not the weather.
+- Dependencies: keep them few. Allowed so far: WorkManager, androidx.core, Compose (BOM, incl. material-icons-core), activity-compose;
   tests: JUnit, Robolectric, Roborazzi.
 
 The sections below are the original widget spec; they still apply to the widgets.

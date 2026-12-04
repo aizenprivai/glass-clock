@@ -4,7 +4,9 @@ import android.Manifest
 import android.app.Application
 import android.app.Notification
 import android.app.NotificationManager
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
+import com.aizen.glassclock.ui.sky.Backdrop
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -29,8 +31,10 @@ class IslandProbeTest {
     private val nm get() = app.getSystemService(NotificationManager::class.java)
 
     @Before
-    fun grant() {
+    fun setUp() {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        // "Remove animations": the sky and the drops draw one still frame, so the screen goes idle.
+        Settings.Global.putFloat(app.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
     }
 
     private fun posted(): List<Notification> = shadowOf(nm).allNotifications
@@ -84,9 +88,20 @@ class IslandProbeTest {
     }
 
     @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h891dp-xxhdpi")
     fun probeScreenRenders() {
         ActivityScenario.launch(IslandProbeActivity::class.java).use {
             captureScreenRoboImage("build/outputs/roborazzi/island_probe.png")
+        }
+    }
+
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h891dp-xxhdpi")
+    fun probeScreenRendersOnTheRainBackground() {
+        // Chosen background "Rain": rain photo, streaks, drops on the glass.
+        Backdrop.save(app, Backdrop.RAIN)
+        ActivityScenario.launch(IslandProbeActivity::class.java).use {
+            captureScreenRoboImage("build/outputs/roborazzi/island_probe_rain.png")
         }
     }
 }

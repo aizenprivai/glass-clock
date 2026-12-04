@@ -7,6 +7,11 @@ Bumping `versionName` publishes release `vX.Y` with its `## X.Y` section as note
 - **Test Hyper Island** screen (main screen button): posts a Live Update and a classic countdown
   notification to check what HyperOS shows. Developer tool for now.
 - Every branch gets a test build; unit tests (Robolectric) run in CI.
+- New app screens use Glass Weather's look: same glass cards, type and real sky photos
+  (rain, snow, fog, lightning drawn live; drops on the glass when it rains).
+- Background choice (Look → Background): Auto follows the time of day (day, sunset glow, night),
+  or pick a fixed sky: clear, sunset, starry night, partly cloudy, cloudy, fog, rain, snow, storm.
+  Not tied to the weather.
 
 ## 7.0
 - New **Glass Agenda** widget (4×2, resizable): the week's next events on the same glass card,
