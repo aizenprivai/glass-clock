@@ -26,7 +26,10 @@ a phone.**
 ## Results on the user's phone
 | Device | HyperOS | Live Updates allowed | Live Update shows in | Classic shows in |
 |---|---|---|---|---|
-| Xiaomi 15T | 3.0.311.0.WOEEUXM (Android 16) | ? | ? | ? |
+| Xiaomi 15T | 3.0.311.0.WOEEUXM (Android 16) | ? | Lock screen + shade, as a normal notification (segmented bar drawn); island/status bar: ? | Lock screen + shade; island/status bar: ? |
+
+Build 30, 4 Dec 2026 (lock-screen screenshot): both countdowns tick on their own (chronometer works), the
+ProgressStyle bar renders (5 segments). No sign yet that HyperOS 3.0 promotes the Live Update.
 
 ## HyperOS reliability notes (for Phase 2)
 - Autostart is off by default for sideloaded apps: alarms may not be re-armed after a reboot without it.
