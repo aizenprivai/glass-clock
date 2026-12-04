@@ -77,7 +77,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: weather-latest
-          target_commitish: ${{ steps.wl.outputs.sha }}
+          target_commitish: ${{ github.sha }}
           name: Glass Weather — latest (${{ steps.wl.outputs.version }})
           body: "Always the newest Glass Weather: the same APK as [${{ steps.wl.outputs.tag }}](https://github.com/${{ github.repository }}/releases/tag/${{ steps.wl.outputs.tag }})."
           make_latest: false

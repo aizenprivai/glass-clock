@@ -4,7 +4,8 @@
 # release, downloads its APK as glass-weather.apk and deletes the old weather-latest.
 # The next workflow step (softprops/action-gh-release) publishes it again.
 # Usage: weather-latest.sh [weather-vX.Y]   (default: the highest weather-vX.Y release)
-# Outputs (GITHUB_OUTPUT): tag, version, sha, apk.
+# Outputs (GITHUB_OUTPUT): tag, version, apk. The tag goes on the running commit: the
+# workflow token may not tag an older one (403).
 set -euo pipefail
 repo="$GITHUB_REPOSITORY"
 tag="${1:-}"
@@ -17,12 +18,10 @@ dir="$RUNNER_TEMP/weather-latest"
 rm -rf "$dir" && mkdir -p "$dir"
 gh release download "$tag" --repo "$repo" --pattern '*.apk' --dir "$dir"
 mv "$dir"/*.apk "$dir/glass-weather.apk"
-sha=$(gh api "repos/$repo/commits/$tag" --jq .sha)
 gh release delete weather-latest --repo "$repo" --cleanup-tag --yes 2>/dev/null || true
 {
   echo "tag=$tag"
   echo "version=${tag#weather-v}"
-  echo "sha=$sha"
   echo "apk=$dir/glass-weather.apk"
 } >> "$GITHUB_OUTPUT"
-echo "weather-latest -> $tag ($sha)"
+echo "weather-latest -> $tag"
