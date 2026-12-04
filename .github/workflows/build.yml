@@ -3,7 +3,7 @@ on:
   push:
     branches: [glass-weather]
     # Docs-only changes don't need a build (or a test release).
-    paths-ignore: ['README.md', 'docs/**', 'CHANGELOG.md', 'fastlane/**']
+    paths-ignore: ['README.md', 'docs/**', 'CHANGELOG.md', 'fastlane/**', '.github/scripts/**', '.github/workflows/weather-latest.yml']
   workflow_dispatch:
 jobs:
   build:

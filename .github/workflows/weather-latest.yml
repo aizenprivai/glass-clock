@@ -3,6 +3,9 @@ name: Glass Weather latest link
 # build.yml does the same automatically after each official release.
 on:
   workflow_dispatch:
+  push:
+    branches: [glass-weather]
+    paths: ['.github/scripts/weather-latest.sh', '.github/workflows/weather-latest.yml']
 jobs:
   link:
     runs-on: ubuntu-latest
